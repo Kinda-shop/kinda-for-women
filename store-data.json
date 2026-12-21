@@ -326,6 +326,20 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875060296_0.png",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875065268_1.png"
       ]
+    },
+    {
+      "id": 1797877061472,
+      "name": "تريننج ستاتي",
+      "price": 75,
+      "desc": "لون موكا",
+      "sizes": [
+        "M",
+        "XXL"
+      ],
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797877056835_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797877056835_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
