@@ -291,6 +291,24 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874922894_0.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874928025_1.jpg"
       ]
+    },
+    {
+      "id": 1797875018127,
+      "name": "بجامة ستاتي GL020",
+      "price": 55,
+      "desc": "لون موكا",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874986330_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874986330_0.jpg",
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874995712_1.jpg",
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875001184_2.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
