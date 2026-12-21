@@ -226,6 +226,22 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797427811968_0.jpg"
       ]
+    },
+    {
+      "id": 1797871291130,
+      "name": "بجامة ستاتي HM5114",
+      "price": 50,
+      "desc": "لون رمادي",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797871286200_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797871286200_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
