@@ -309,6 +309,23 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874995712_1.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875001184_2.jpg"
       ]
+    },
+    {
+      "id": 1797875069778,
+      "name": "بجامة ستاتي GL020",
+      "price": 55,
+      "desc": "لون أسود",
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875060296_0.png",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875060296_0.png",
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875065268_1.png"
+      ]
     }
   ],
   "whatsapp": "972597700074",
