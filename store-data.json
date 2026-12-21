@@ -340,6 +340,21 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797877056835_0.jpg"
       ]
+    },
+    {
+      "id": 1797877371440,
+      "name": "تريننج ستاتي GL024",
+      "price": 75,
+      "desc": "لون رمادي",
+      "sizes": [
+        "M",
+        "XL",
+        "XXL"
+      ],
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797877366304_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797877366304_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
