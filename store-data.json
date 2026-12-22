@@ -391,7 +391,7 @@
     {
       "id": 1797880110737,
       "name": "بلوزة هاي نيك بيسك GB18401",
-      "price": 30,
+      "price": 40,
       "desc": "لون اخضر",
       "sizes": [
         "One Size"
@@ -401,7 +401,8 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797890221608_0.png"
       ],
       "category": "",
-      "outOfStock": false
+      "outOfStock": false,
+      "lowStock": false
     },
     {
       "id": 1797972428796,
