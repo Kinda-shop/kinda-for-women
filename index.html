@@ -85,7 +85,7 @@
             <h2 id="bannerTitle" class="text-2xl font-black mb-2">تشكيلة الموسم الجديدة</h2>
             <p id="bannerDesc" class="text-pink-100 text-sm whitespace-pre-line">أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار</p>
             <div class="mt-4 inline-block bg-white text-pink-600 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
-                توصيل لجميع المناطق <span class="text-gray-800 font-normal mr-1">( التوصيل مجاني في نابلس )</span>
+                توصيل لكل فلسطين <span class="text-gray-800 font-normal mr-1">( التوصيل مجاني في نابلس )</span>
             </div>
         </div>
 
@@ -252,11 +252,12 @@
                     <div class="mb-2 bg-white p-2.5 rounded-lg border border-gray-200">
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">المقاسات المتوفرة:</label>
                         <div class="flex flex-wrap gap-3">
-                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="S" class="accent-pink-600"> S</label>
-                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="M" class="accent-pink-600"> M</label>
-                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="L" class="accent-pink-600"> L</label>
-                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XL" class="accent-pink-600"> XL</label>
-                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XXL" class="accent-pink-600"> XXL</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="One Size" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> One Size</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="S" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> S</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="M" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> M</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="L" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> L</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XL</label>
+                            <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XXL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XXL</label>
                         </div>
                     </div>
 
@@ -376,17 +377,18 @@
 
                 <label class="flex items-center gap-2 bg-red-50 border border-red-200 p-2.5 rounded-xl cursor-pointer">
                     <input type="checkbox" id="editProdOutOfStock" class="accent-red-600 w-4 h-4">
-                    <span class="text-xs font-bold text-red-700">انتهاء المخزون (تظليل الصورة + ✕ بيضاء + إخفاء المقاسات)</span>
+                    <span class="text-xs font-bold text-red-700">انتهاء المخزون (تظليل فاتح + ✕ + إخفاء المقاسات)</span>
                 </label>
 
                 <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
                     <label class="block text-xs font-bold text-gray-700 mb-1.5">المقاسات (تفعيل/إلغاء توفر كل مقاس):</label>
                     <div class="flex flex-wrap gap-3">
-                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="S" class="accent-pink-600"> S</label>
-                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="M" class="accent-pink-600"> M</label>
-                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="L" class="accent-pink-600"> L</label>
-                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="XL" class="accent-pink-600"> XL</label>
-                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="XXL" class="accent-pink-600"> XXL</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="One Size" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> One Size</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="S" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> S</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="M" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> M</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="L" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> L</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="XL" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> XL</label>
+                        <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="XXL" class="accent-pink-600" onchange="syncSizeMutualExclusion('editProdSize', this)"> XXL</label>
                     </div>
                 </div>
 
@@ -409,7 +411,7 @@
         const GITHUB_OWNER = 'basharhanini';
         const GITHUB_REPO = 'Kinda-for-women';
         const DATA_FILE = 'store-data.json';
-        const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+        const ALL_SIZES = ['One Size', 'S', 'M', 'L', 'XL', 'XXL'];
         const PAGE_SIZE = 40;
 
         let storeState = {
@@ -443,6 +445,50 @@
             if (p.images && Array.isArray(p.images) && p.images.length > 0) return p.images;
             if (p.image) return [p.image];
             return [''];
+        }
+
+        function syncSizeMutualExclusion(inputName, changedCheckbox) {
+            const boxes = [...document.querySelectorAll(`input[name="${inputName}"]`)];
+            const oneSizeBox = boxes.find(cb => cb.value === 'One Size');
+            if (!oneSizeBox) return;
+
+            if (changedCheckbox.value === 'One Size') {
+                if (changedCheckbox.checked) {
+                    boxes.forEach(cb => {
+                        if (cb.value !== 'One Size') {
+                            cb.checked = false;
+                            cb.disabled = true;
+                        }
+                    });
+                } else {
+                    boxes.forEach(cb => { cb.disabled = false; });
+                }
+            } else {
+                const anyOtherChecked = boxes.some(cb => cb.value !== 'One Size' && cb.checked);
+                if (anyOtherChecked) {
+                    oneSizeBox.checked = false;
+                    oneSizeBox.disabled = true;
+                } else {
+                    oneSizeBox.disabled = false;
+                }
+            }
+        }
+
+        function resetSizeCheckboxes(inputName, selectedList = []) {
+            const boxes = [...document.querySelectorAll(`input[name="${inputName}"]`)];
+            const hasOneSize = selectedList.includes('One Size');
+            const hasOther = selectedList.some(sz => sz !== 'One Size');
+
+            boxes.forEach(cb => {
+                cb.checked = selectedList.includes(cb.value);
+                if (hasOneSize) {
+                    cb.disabled = cb.value !== 'One Size';
+                } else if (hasOther) {
+                    cb.disabled = cb.value === 'One Size';
+                } else {
+                    cb.disabled = false;
+                }
+            });
         }
 
         async function loadStoreData() {
@@ -757,7 +803,7 @@
                 document.getElementById('newProdName').value = '';
                 document.getElementById('newProdPrice').value = '';
                 document.getElementById('newProdDesc').value = '';
-                document.querySelectorAll('input[name="prodSize"]').forEach(cb => cb.checked = false);
+                resetSizeCheckboxes('prodSize', []);
                 document.getElementById('newProdFile').value = '';
                 await syncStateToGithub();
             } catch (e) { showSync(false); }
@@ -775,9 +821,7 @@
             document.getElementById('editProdNewFiles').value = '';
 
             const prodSizes = prod.sizes || [];
-            document.querySelectorAll('input[name="editProdSize"]').forEach(cb => {
-                cb.checked = prodSizes.includes(cb.value);
-            });
+            resetSizeCheckboxes('editProdSize', prodSizes);
 
             editingProductImages = [...getProductImages(prod)].filter(Boolean);
             renderEditImagesList();
@@ -1014,6 +1058,7 @@
                 const isOut = Boolean(p.outOfStock);
                 const availSizes = Array.isArray(p.sizes) ? p.sizes : [];
                 const isLowStock = !isOut && availSizes.length === 1;
+                const displaySizes = [...new Set([...ALL_SIZES, ...availSizes])];
 
                 const thumbsHtml = imgs.length > 1 ? `
                     <div class="flex gap-1 px-2.5 pt-2 overflow-x-auto">
@@ -1024,7 +1069,7 @@
                 const sizesHtml = isOut ? '' : `
                     <div class="mt-2">
                         <div class="flex flex-wrap gap-1" id="sizes-${p.id}">
-                            ${ALL_SIZES.map(sz => {
+                            ${displaySizes.map(sz => {
                                 const available = availSizes.includes(sz);
                                 const active = available && (selectedSizes[p.id] ? selectedSizes[p.id] === sz : availSizes[0] === sz);
                                 if (!available) {
@@ -1040,8 +1085,8 @@
                     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-pink-100 flex flex-col justify-between">
                         <div>
                             <div class="relative">
-                                <img id="prod-main-img-${p.id}" src="${imgs[0]}" alt="${p.name}" class="w-full h-44 object-cover cursor-pointer ${isOut ? 'brightness-50' : ''}" onclick="openLightbox(${p.id})">
-                                ${isOut ? '<div class="absolute inset-0 bg-black/45 flex items-center justify-center pointer-events-none"><span class="text-white text-5xl font-black">✕</span></div>' : ''}
+                                <img id="prod-main-img-${p.id}" src="${imgs[0]}" alt="${p.name}" class="w-full h-44 object-cover cursor-pointer ${isOut ? 'brightness-105 contrast-75' : ''}" onclick="openLightbox(${p.id})">
+                                ${isOut ? '<div class="absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center pointer-events-none"><span class="text-gray-700 text-5xl font-black">✕</span></div>' : ''}
                                 ${isLowStock ? '<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">سينفذ قريباً</span>' : ''}
                                 <button type="button" onclick="shareProduct(${p.id})" class="absolute top-2 left-2 bg-white/90 hover:bg-white text-pink-600 text-[11px] font-bold px-2 py-1 rounded-full shadow">مشاركة</button>
                             </div>
@@ -1091,10 +1136,11 @@
             if (!prod || prod.outOfStock) return;
             let chosenSize = selectedSizes[id];
             if (!chosenSize && prod.sizes && prod.sizes.length > 0) chosenSize = prod.sizes[0];
-            const key = `${id}_${chosenSize || ''}`;
+            const desc = (prod.desc || '').trim();
+            const key = `${id}_${chosenSize || ''}_${desc}`;
             const exist = cart.find(item => item.key === key);
             if (exist) exist.qty++;
-            else cart.push({ ...prod, key, size: chosenSize || '', qty: 1 });
+            else cart.push({ ...prod, desc, key, size: chosenSize || '', qty: 1 });
             updateCartBadge();
             renderCart();
         }
@@ -1122,6 +1168,7 @@
                         <span class="font-bold">${item.name}</span>
                         ${item.size ? `<span class="bg-pink-100 text-pink-700 text-[10px] px-1.5 py-0.5 rounded mr-1">مقاس: ${item.size}</span>` : ''}
                         <span class="text-gray-500 text-xs mr-2">الكمية: (${item.qty})</span>
+                        ${item.desc ? `<div class="text-gray-500 text-[11px] mt-0.5">التفاصيل: ${item.desc}</div>` : ''}
                     </div>
                     <div class="flex items-center gap-3">
                         <span class="font-bold text-pink-600">${item.price * item.qty} شيقل</span>
@@ -1154,7 +1201,7 @@
             if (notes) text += `📝 *ملاحظات:* ${notes}%0A`;
             text += `%0A📦 *المنتجات:*%0A`;
             cart.forEach(item => {
-                text += `- *${item.name}* ${item.size ? `(مقاس: ${item.size})` : ''} × ${item.qty} = ${item.price * item.qty} شيقل%0A`;
+                text += `- *${item.name}* ${item.size ? `(مقاس: ${item.size})` : ''} ${item.desc ? `[التفاصيل: ${item.desc}]` : ''} × ${item.qty} = ${item.price * item.qty} شيقل%0A`;
             });
             const sub = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             const delivery = cityChoice === 'other' ? 20 : 0;
