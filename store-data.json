@@ -435,6 +435,23 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797972795220_1.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797972976834_0.jpg"
       ]
+    },
+    {
+      "id": 1797973176887,
+      "name": "طقم صوف 103",
+      "price": 120,
+      "category": "",
+      "desc": "لون أسود",
+      "sizes": [
+        "One Size"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797973165110_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797973165110_0.jpg",
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797973172671_1.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
