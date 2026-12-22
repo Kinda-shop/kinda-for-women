@@ -1,6 +1,9 @@
 {
   "categories": [],
-  "promoSlides": [],
+  "promoSlides": [
+    "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926161948_0.png",
+    "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926167737_1.png"
+  ],
   "products": [
     {
       "id": 1795207515932,
