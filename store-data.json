@@ -1,4 +1,9 @@
 {
+  "categories": [
+    "بلايز",
+    "أطفال"
+  ],
+  "promoSlides": [],
   "products": [
     {
       "id": 1795207515932,
@@ -386,5 +391,6 @@
     "desc": "إنتظروا كل جديد ❤"
   },
   "logoUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/logo.png",
-  "iconUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/app_icon.jpg"
+  "iconUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/app_icon.jpg",
+  "fbOgUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png"
 }
