@@ -375,7 +375,7 @@
     {
       "id": 1797880011628,
       "name": "بلوزة هاي نيك بيسك GB18401",
-      "price": 30,
+      "price": 40,
       "desc": "لون اوف وايت سكّري",
       "sizes": [
         "One Size"
@@ -385,7 +385,8 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797890206655_0.png"
       ],
       "category": "",
-      "outOfStock": false
+      "outOfStock": false,
+      "lowStock": false
     },
     {
       "id": 1797880110737,
