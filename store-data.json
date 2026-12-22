@@ -71,10 +71,12 @@
       "price": 50,
       "desc": "لون اسود",
       "sizes": [],
-      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797855164842_0.jpg",
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944393057_0.jpg",
       "images": [
-        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797855164842_0.jpg"
-      ]
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944393057_0.jpg"
+      ],
+      "category": "",
+      "outOfStock": false
     },
     {
       "id": 1795295353856,
