@@ -4,7 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kinda for women - كندة</title>
-    
+
+    <!-- وسوم معاينة الروابط (فيسبوك / واتساب / تويتر) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kinda for women - كندة">
+    <meta property="og:description" content="أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار - توصيل لجميع المناطق">
+    <meta id="ogImageMeta" property="og:image" content="https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="twitterImageMeta" name="twitter:image" content="https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png">
+
     <!-- إعدادات أيقونة الموقع عند حفظه على الشاشة الرئيسية للهاتف -->
     <link id="faviconLink" rel="icon" type="image/png" href="icon.png">
     <link id="appleIconLink" rel="apple-touch-icon" href="icon.png">
@@ -24,10 +34,10 @@
 
     <!-- Header -->
     <header class="bg-white shadow-sm sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
             <!-- Logo Area -->
-            <div class="flex items-center">
-                <img id="storeLogoImg" src="logo.png" alt="Kinda for women" class="h-12 object-contain hidden" onload="this.classList.remove('hidden'); document.getElementById('fallbackLogo').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('fallbackLogo').classList.remove('hidden');">
+            <div class="flex items-center min-w-0">
+                <img id="storeLogoImg" src="logo.png" alt="Kinda for women" class="h-11 object-contain hidden" onload="this.classList.remove('hidden'); document.getElementById('fallbackLogo').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('fallbackLogo').classList.remove('hidden');">
                 <div id="fallbackLogo" class="flex items-center space-x-2 space-x-reverse bg-pink-100/70 px-3 py-1.5 rounded-2xl border border-pink-200">
                     <span class="text-pink-600 text-lg">❤️</span>
                     <div>
@@ -36,22 +46,42 @@
                     </div>
                 </div>
             </div>
-            
-            <!-- Settings / Owner Trigger (Triple Tap) -->
-            <button id="settingsBtn" class="p-2 text-gray-400 hover:text-pink-600 transition focus:outline-none" title="الإعدادات">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-            </button>
+
+            <div class="flex items-center gap-2">
+                <!-- Cart Page Trigger -->
+                <button onclick="openCartPage()" class="relative bg-pink-50 hover:bg-pink-100 text-pink-600 p-2.5 rounded-xl border border-pink-200 transition" title="سلة المشتريات">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cartBadge" class="absolute -top-1.5 -left-1.5 bg-pink-600 text-white text-[10px] font-black min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow">0</span>
+                </button>
+
+                <!-- Settings / Owner Trigger (Triple Tap) -->
+                <button id="settingsBtn" class="p-2 text-gray-400 hover:text-pink-600 transition focus:outline-none" title="الإعدادات">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full">
-        
+
+        <!-- Auto-Rotating Promo Slider (Same height feel as Hero Banner) -->
+        <div id="promoSlider" class="relative h-44 sm:h-48 rounded-2xl overflow-hidden shadow-md mb-4 bg-pink-200 border border-pink-100">
+            <img id="promoSliderImg" src="" alt="عروض كندة" class="w-full h-full object-cover hidden transition-opacity duration-500">
+            <div id="promoSliderPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-pink-700 bg-gradient-to-r from-pink-100 to-rose-100 p-4 text-center">
+                <span class="text-sm font-bold">مساحة الصور الدعائية</span>
+                <span class="text-xs text-pink-500 mt-1">أضف صوراً من لوحة التحكم لتتنقل تلقائياً</span>
+            </div>
+            <div id="promoDots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+        </div>
+
         <!-- Hero / Season Section -->
-        <div id="seasonBanner" class="bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl p-6 text-white text-center shadow-md mb-8 relative">
+        <div id="seasonBanner" class="bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl p-6 text-white text-center shadow-md mb-6 relative">
             <h2 id="bannerTitle" class="text-2xl font-black mb-2">تشكيلة الموسم الجديدة</h2>
             <p id="bannerDesc" class="text-pink-100 text-sm whitespace-pre-line">أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار</p>
             <div class="mt-4 inline-block bg-white text-pink-600 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
@@ -59,71 +89,95 @@
             </div>
         </div>
 
-        <!-- Products Grid -->
-        <h3 class="text-lg font-bold text-gray-800 mb-4 border-r-4 border-pink-500 pr-2">المنتجات المتوفرة</h3>
-        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
+        <!-- Search, Category & Price Filter -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100 mb-6 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="text" id="searchInput" oninput="currentPage = 1; renderProducts();" placeholder="ابحث عن منتج، لون، أو فئة..." class="flex-1 p-2.5 bg-pink-50/50 border border-pink-200 rounded-xl text-sm focus:outline-none focus:border-pink-500">
+                <select id="priceSortSelect" onchange="currentPage = 1; renderProducts();" class="p-2.5 bg-white border border-pink-200 rounded-xl text-sm font-medium focus:outline-none focus:border-pink-500">
+                    <option value="default">ترتيب الأسعار: الافتراضي</option>
+                    <option value="low-high">السعر: من الأقل إلى الأعلى</option>
+                    <option value="high-low">السعر: من الأعلى إلى الأقل</option>
+                </select>
+            </div>
+            <div id="categoryChips" class="flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Products Grid (Strictly 2 items per row) -->
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-800 border-r-4 border-pink-500 pr-2">المنتجات المتوفرة</h3>
+            <span id="productsCountLabel" class="text-xs text-gray-500"></span>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-2 gap-4 mb-6">
             <p class="text-gray-400 text-sm col-span-full text-center py-6">جاري تحميل المنتجات...</p>
         </div>
 
-        <!-- Cart Section -->
-        <div class="bg-white rounded-2xl shadow-sm p-5 border border-pink-100 mb-10">
-            <h3 class="text-lg font-bold text-gray-800 mb-3">سلة المشتريات</h3>
-            <div id="cartItems" class="divide-y divide-gray-100 mb-4">
-                <p class="text-gray-400 text-sm py-2">السلة فارغة حالياً</p>
-            </div>
-            
-            <div class="border-t pt-3 mb-4 space-y-2">
-                <div class="flex justify-between text-sm text-gray-600">
-                    <span>المجموع الفرعي:</span>
-                    <span id="subTotal">0 شيقل</span>
-                </div>
-                <div class="flex justify-between text-sm text-gray-600">
-                    <span>تكلفة التوصيل:</span>
-                    <span id="deliveryCost">0 شيقل</span>
-                </div>
-                <div class="flex justify-between font-bold text-base text-gray-800 pt-1 border-t">
-                    <span>المبلغ الإجمالي:</span>
-                    <span id="grandTotal" class="text-pink-600">0 شيقل</span>
-                </div>
-            </div>
-
-            <!-- Checkout Form -->
-            <div class="space-y-3 bg-pink-50/50 p-4 rounded-xl border border-pink-100">
-                <h4 class="font-bold text-sm text-gray-700">معلومات التوصيل</h4>
-                <input type="text" id="customerName" placeholder="الاسم الكامل" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500">
-                <input type="tel" id="customerPhone" placeholder="رقم الهاتف" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500">
-                
-                <!-- City Selection -->
-                <div>
-                    <label class="block text-xs font-bold text-gray-600 mb-1">المدينة:</label>
-                    <div class="space-y-2">
-                        <label class="flex items-center space-x-2 space-x-reverse bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
-                            <input type="radio" name="cityChoice" value="nablus" checked class="text-pink-600 focus:ring-pink-500" onchange="updateDelivery()">
-                            <span class="text-sm font-medium">نابلس <span class="text-xs text-green-600 font-bold mr-1">(توصيل مجاني 😘)</span></span>
-                        </label>
-                        <label class="flex items-center space-x-2 space-x-reverse bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
-                            <input type="radio" name="cityChoice" value="other" class="text-pink-600 focus:ring-pink-500" onchange="updateDelivery()">
-                            <span class="text-sm font-medium">بقية المدن <span class="text-xs text-pink-600 font-bold mr-1">(رسوم توصيل 20 شيقل)</span></span>
-                        </label>
-                    </div>
-                </div>
-
-                <textarea id="customerAddress" placeholder="العنوان بالتفصيل (الشارع، البناية، الطابق...)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
-                
-                <!-- بند ملاحظات عامة إضافية للطلب -->
-                <textarea id="orderNotes" placeholder="ملاحظات إضافية للطلب (اختياري - مثل: وقت التوصيل المناسب...)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
-                
-                <button onclick="sendOrderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition text-sm shadow-sm flex items-center justify-center space-x-2 space-x-reverse">
-                    <span>إرسال الطلب عبر الواتساب</span>
-                </button>
-            </div>
-        </div>
+        <!-- Pagination -->
+        <div id="paginationBar" class="flex justify-center items-center gap-2 mb-8 flex-wrap"></div>
     </main>
 
     <!-- Footer -->
     <footer class="bg-white border-t py-4 text-center text-xs text-gray-500">
         جميع الحقوق محفوظة © Kinda for women 2026
     </footer>
+
+    <!-- Cart Page Modal -->
+    <div id="cartPageModal" class="fixed inset-0 bg-pink-50 z-50 hidden overflow-y-auto">
+        <div class="max-w-2xl mx-auto min-h-screen flex flex-col bg-white shadow-lg">
+            <div class="sticky top-0 bg-white border-b px-4 py-3 flex justify-between items-center z-10">
+                <h3 class="font-black text-lg text-pink-600">🛍️ سلة المشتريات</h3>
+                <button onclick="closeCartPage()" class="bg-pink-50 text-pink-600 hover:bg-pink-100 px-3 py-1.5 rounded-xl text-xs font-bold">العودة للمتجر →</button>
+            </div>
+
+            <div class="p-5 flex-grow space-y-5">
+                <div id="cartItems" class="divide-y divide-gray-100">
+                    <p class="text-gray-400 text-sm py-2">السلة فارغة حالياً</p>
+                </div>
+
+                <div class="border-t pt-3 space-y-2">
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>المجموع الفرعي:</span>
+                        <span id="subTotal">0 شيقل</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>تكلفة التوصيل:</span>
+                        <span id="deliveryCost">0 شيقل</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-base text-gray-800 pt-1 border-t">
+                        <span>المبلغ الإجمالي:</span>
+                        <span id="grandTotal" class="text-pink-600">0 شيقل</span>
+                    </div>
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="space-y-3 bg-pink-50/60 p-4 rounded-2xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700">معلومات التوصيل</h4>
+                    <input type="text" id="customerName" placeholder="الاسم الكامل" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500">
+                    <input type="tel" id="customerPhone" placeholder="رقم الهاتف" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500">
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">المدينة:</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2 space-x-reverse bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                                <input type="radio" name="cityChoice" value="nablus" checked class="text-pink-600 focus:ring-pink-500" onchange="updateDelivery()">
+                                <span class="text-sm font-medium">نابلس <span class="text-xs text-green-600 font-bold mr-1">(توصيل مجاني 😘)</span></span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse bg-white p-2.5 rounded-lg border border-gray-200 cursor-pointer">
+                                <input type="radio" name="cityChoice" value="other" class="text-pink-600 focus:ring-pink-500" onchange="updateDelivery()">
+                                <span class="text-sm font-medium">بقية المدن <span class="text-xs text-pink-600 font-bold mr-1">(رسوم توصيل 20 شيقل)</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <textarea id="customerAddress" placeholder="العنوان بالتفصيل (الشارع، البناية، الطابق...)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
+                    <textarea id="orderNotes" placeholder="ملاحظات إضافية للطلب (اختياري)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
+
+                    <button onclick="sendOrderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition text-sm shadow-sm">
+                        إرسال الطلب عبر الواتساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Image Lightbox Modal -->
     <div id="lightboxModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden p-4" onclick="closeLightbox()">
@@ -140,7 +194,6 @@
             <h3 class="font-bold text-lg mb-1 text-gray-800">إدخال الرمز السري</h3>
             <p class="text-xs text-gray-500 mb-4">أدخل الأرقام للوصول للوحة التحكم</p>
             <div id="pinDisplay" class="bg-gray-100 p-3 rounded-xl text-2xl font-mono tracking-widest mb-4 h-12 flex items-center justify-center text-pink-600"></div>
-            
             <div class="grid grid-cols-3 gap-2 mb-4">
                 <button onclick="pressPin('1')" class="bg-gray-50 hover:bg-gray-100 p-3 rounded-xl font-bold text-lg">1</button>
                 <button onclick="pressPin('2')" class="bg-gray-50 hover:bg-gray-100 p-3 rounded-xl font-bold text-lg">2</button>
@@ -158,49 +211,44 @@
         </div>
     </div>
 
-    <!-- Owner Dashboard Modal -->
+    <!-- Owner Dashboard Modal (2 Pages/Tabs) -->
     <div id="adminModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden overflow-y-auto p-4">
         <div class="bg-white rounded-2xl p-6 w-full max-w-lg shadow-xl max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4 border-b pb-2">
+            <div class="flex justify-between items-center mb-3 border-b pb-2">
                 <h3 class="font-bold text-lg text-pink-600">لوحة تحكم المالك</h3>
                 <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 gap-2 mb-4 bg-pink-50 p-1 rounded-xl">
+                <button id="tabProductsBtn" onclick="switchAdminTab('products')" class="bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition">المنتجات والفئات</button>
+                <button id="tabSettingsBtn" onclick="switchAdminTab('settings')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition">بقية الإعدادات والبنر</button>
             </div>
 
             <div id="syncStatus" class="hidden mb-4 p-3 rounded-xl text-xs font-bold text-center bg-blue-50 text-blue-700 border border-blue-200">
                 جاري المزامنة والرفع إلى GitHub... ⏳
             </div>
 
-            <div class="space-y-5">
-                <!-- GitHub Token Setup -->
-                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
-                    <h4 class="font-bold text-sm text-gray-800 mb-1">🔗 مفتاح الربط التلقائي مع GitHub</h4>
-                    <p class="text-[11px] text-gray-500 mb-2">ضعه مرة واحدة لرفع الصور وحفظ المنتجات تلقائياً لجميع الزبائن</p>
-                    <input type="password" id="githubTokenInput" placeholder="الصق رمز ghp_... هنا" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
-                    <button onclick="saveGithubToken()" class="bg-gray-800 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ مفتاح الربط</button>
+            <!-- Page 1: Products & Categories -->
+            <div id="adminTabProducts" class="space-y-5">
+                <!-- Categories Management -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-2">🏷️ إدارة الفئات</h4>
+                    <div class="flex gap-2 mb-2">
+                        <input type="text" id="newCategoryInput" placeholder="مثال: بجامات، بلايز، أطفال..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-sm">
+                        <button onclick="addCategory()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
+                    </div>
+                    <div id="adminCategoriesList" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
-                <!-- Upload Logo Directly -->
+                <!-- Add Product -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-2">🖼️ رفع شعار المتجر (داخل الموقع)</h4>
-                    <input type="file" id="logoFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <button onclick="uploadLogoToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد شعار الموقع</button>
-                </div>
-
-                <!-- Upload App Icon Directly -->
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-2">📱 رفع أيقونة الشاشة الرئيسية للهاتف</h4>
-                    <p class="text-[11px] text-gray-500 mb-2">هذه الأيقونة ستظهر فقط على شاشة الهاتف عند حفظ الموقع</p>
-                    <input type="file" id="iconFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <button onclick="uploadAppIconToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد أيقونة الهاتف</button>
-                </div>
-
-                <!-- Add Product with Studio Upload -->
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-2">➕ إضافة منتج جديد (من الاستوديو)</h4>
+                    <h4 class="font-bold text-sm text-gray-700 mb-2">➕ إضافة منتج جديد</h4>
                     <input type="text" id="newProdName" placeholder="اسم المنتج" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
                     <input type="number" id="newProdPrice" placeholder="السعر (بالشيقل)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
-                    <textarea id="newProdDesc" placeholder="تفاصيل المنتج أو لونه (مثال: لون رمادي بنقاط وردية)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></textarea>
-                    
+                    <select id="newProdCategory" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></select>
+                    <textarea id="newProdDesc" placeholder="تفاصيل المنتج أو لونه" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></textarea>
+
                     <div class="mb-2 bg-white p-2.5 rounded-lg border border-gray-200">
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">المقاسات المتوفرة:</label>
                         <div class="flex flex-wrap gap-3">
@@ -212,18 +260,65 @@
                         </div>
                     </div>
 
-                    <label class="block text-xs text-gray-600 mb-1">اختر صور المنتج من الهاتف (يمكن اختيار أكثر من صورة):</label>
+                    <label class="block text-xs text-gray-600 mb-1">اختر صور المنتج (يمكن اختيار أكثر من صورة):</label>
                     <input type="file" id="newProdFile" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-3 cursor-pointer block">
                     <button onclick="addProductWithImage()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm">رفع الصور وإضافة المنتج</button>
                 </div>
 
-                <!-- Existing Products List (Edit & Delete) -->
+                <!-- Existing Products List -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200">
                     <h4 class="font-bold text-sm text-gray-700 mb-2">📦 إدارة المنتجات الحالية (تعديل / حذف)</h4>
                     <div id="adminProductsList" class="space-y-2 max-h-60 overflow-y-auto"></div>
                 </div>
+            </div>
 
-                <!-- Banner Customizer -->
+            <!-- Page 2: Other Settings & Promo Slider -->
+            <div id="adminTabSettings" class="space-y-5 hidden">
+                <!-- Promo Slider Images -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎞️ صور المساحة الدعائية العلوية</h4>
+                    <p class="text-[11px] text-gray-500 mb-2">تظهر أعلى المستطيل الزهري وتتنقل تلقائياً بين الزبائن</p>
+                    <input type="file" id="promoFilesInput" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
+                    <button onclick="uploadPromoSlidesToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg mb-3">رفع وإضافة صور دعائية</button>
+                    <div id="adminPromoList" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- GitHub Token -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <h4 class="font-bold text-sm text-gray-800 mb-1">🔗 مفتاح الربط التلقائي مع GitHub</h4>
+                    <input type="password" id="githubTokenInput" placeholder="الصق رمز ghp_... هنا" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
+                    <button onclick="saveGithubToken()" class="bg-gray-800 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ مفتاح الربط</button>
+                </div>
+
+                <!-- Upload Logo -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-2">🖼️ رفع شعار المتجر (داخل الموقع)</h4>
+                    <input type="file" id="logoFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
+                    <button onclick="uploadLogoToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد شعار الموقع</button>
+                </div>
+
+                <!-- Upload Facebook OG -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-1">📣 رفع شعار بوست فيسبوك (1200×630)</h4>
+                    <div class="flex items-center gap-2 mb-2">
+                        <input type="file" id="fbOgFileInput" accept="image/*" onchange="previewFbOgImage()" class="flex-1 text-xs bg-white p-2.5 rounded-lg border border-gray-300 cursor-pointer block">
+                        <label class="flex items-center gap-1 text-[11px] text-gray-700 bg-white px-2.5 py-2 rounded-lg border border-gray-300 cursor-pointer">
+                            <span>خلفية</span>
+                            <input type="color" id="fbOgBgColor" value="#fce7f3" onchange="previewFbOgImage()" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
+                        </label>
+                    </div>
+                    <canvas id="fbOgCanvas" width="1200" height="630" class="w-full rounded-lg border border-pink-200 bg-pink-100 mb-2"></canvas>
+                    <button onclick="uploadFbOgToGithub()" class="bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد شعار بوست فيسبوك</button>
+                </div>
+
+                <!-- App Icon -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-2">📱 رفع أيقونة الشاشة الرئيسية للهاتف</h4>
+                    <input type="file" id="iconFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
+                    <button onclick="uploadAppIconToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد أيقونة الهاتف</button>
+                </div>
+
+                <!-- Banner -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700 mb-2">✏️ تعديل مربع تشكيلة الموسم</h4>
                     <input type="text" id="adminBannerTitle" placeholder="عنوان المربع" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
@@ -231,17 +326,17 @@
                     <button onclick="saveBanner()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ ونشر التعديل</button>
                 </div>
 
-                <!-- WhatsApp Number -->
+                <!-- WhatsApp -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700 mb-2">📞 رقم الواتساب لاستقبال الطلبات</h4>
                     <input type="text" id="adminWhatsapp" placeholder="مثال: 970599000000" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
                     <button onclick="saveWhatsapp()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ الرقم</button>
                 </div>
 
-                <!-- Change PIN -->
+                <!-- PIN -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700 mb-2">🔐 تغيير الرقم السري</h4>
-                    <input type="number" id="newPinInput" placeholder="أدخل الرقم السري الجديد (أرقام)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
+                    <input type="number" id="newPinInput" placeholder="أدخل الرقم السري الجديد" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
                     <button onclick="saveNewPin()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">تحديث الرقم السري</button>
                 </div>
             </div>
@@ -261,21 +356,31 @@
             <div class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">اسم المنتج:</label>
-                    <input type="text" id="editProdName" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:bg-white focus:border-pink-500 focus:outline-none">
+                    <input type="text" id="editProdName" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">السعر (بالشيقل):</label>
-                    <input type="number" id="editProdPrice" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:bg-white focus:border-pink-500 focus:outline-none">
+                    <input type="number" id="editProdPrice" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">الفئة:</label>
+                    <select id="editProdCategory" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm"></select>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">تفاصيل المنتج (اللون):</label>
-                    <textarea id="editProdDesc" rows="2" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:bg-white focus:border-pink-500 focus:outline-none"></textarea>
+                    <textarea id="editProdDesc" rows="2" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm"></textarea>
                 </div>
 
+                <label class="flex items-center gap-2 bg-red-50 border border-red-200 p-2.5 rounded-xl cursor-pointer">
+                    <input type="checkbox" id="editProdOutOfStock" class="accent-red-600 w-4 h-4">
+                    <span class="text-xs font-bold text-red-700">انتهاء المخزون (تظليل الصورة + ✕ بيضاء + إخفاء المقاسات)</span>
+                </label>
+
                 <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
-                    <label class="block text-xs font-bold text-gray-700 mb-1.5">المقاسات المتوفرة:</label>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">المقاسات (تفعيل/إلغاء توفر كل مقاس):</label>
                     <div class="flex flex-wrap gap-3">
                         <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="S" class="accent-pink-600"> S</label>
                         <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="editProdSize" value="M" class="accent-pink-600"> M</label>
@@ -285,12 +390,10 @@
                     </div>
                 </div>
 
-                <!-- Current Images Management -->
                 <div class="bg-pink-50/60 p-3 rounded-xl border border-pink-100">
                     <label class="block text-xs font-bold text-gray-700 mb-2">الصور الحالية (اضغط ✕ لحذف صورة):</label>
                     <div id="editCurrentImagesList" class="flex flex-wrap gap-2 mb-3"></div>
-
-                    <label class="block text-xs font-bold text-gray-700 mb-1">إضافة صور جديدة للمنتج (اختياري):</label>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">إضافة صور جديدة للمنتج:</label>
                     <input type="file" id="editProdNewFiles" accept="image/*" multiple class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300 cursor-pointer block">
                 </div>
 
@@ -303,15 +406,18 @@
     </div>
 
     <script>
-        // GitHub Repository Info
         const GITHUB_OWNER = 'basharhanini';
         const GITHUB_REPO = 'Kinda-for-women';
         const DATA_FILE = 'store-data.json';
+        const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+        const PAGE_SIZE = 40;
 
         let storeState = {
+            categories: ['بجامات', 'بلايز', 'أطفال'],
+            promoSlides: [],
             products: [
-                { id: 1, name: 'فستان أنيق مميز', price: 120, image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500' },
-                { id: 2, name: 'طقم شتوي راقي', price: 150, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500' }
+                { id: 1, name: 'فستان أنيق مميز', price: 120, category: 'بلايز', sizes: ['S', 'M', 'L'], outOfStock: false, image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500' },
+                { id: 2, name: 'طقم شتوي راقي', price: 150, category: 'بجامات', sizes: ['M'], outOfStock: false, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500' }
             ],
             whatsapp: '970599000000',
             pin: '1234',
@@ -320,12 +426,18 @@
                 desc: 'أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار'
             },
             logoUrl: 'logo.png',
-            iconUrl: 'icon.png'
+            iconUrl: 'icon.png',
+            fbOgUrl: 'https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png'
         };
 
         let cart = [];
         const selectedSizes = {};
         let editingProductImages = [];
+        let fbOgLoadedImage = null;
+        let selectedCategory = 'ALL';
+        let currentPage = 1;
+        let promoIndex = 0;
+        let promoTimer = null;
 
         function getProductImages(p) {
             if (p.images && Array.isArray(p.images) && p.images.length > 0) return p.images;
@@ -341,7 +453,7 @@
                     storeState = { ...storeState, ...data };
                 }
             } catch (e) {
-                console.log('Using default or cached store state');
+                console.log('Using default store state');
             }
             applyStoreState();
         }
@@ -349,7 +461,7 @@
         function applyStoreState() {
             document.getElementById('bannerTitle').innerText = storeState.banner.title;
             document.getElementById('bannerDesc').innerText = storeState.banner.desc;
-            
+
             if (storeState.logoUrl) {
                 document.getElementById('storeLogoImg').src = storeState.logoUrl + '?t=' + Date.now();
             }
@@ -359,7 +471,79 @@
             document.getElementById('faviconLink').href = iconWithTimestamp;
             document.getElementById('appleIconLink').href = iconWithTimestamp;
 
+            if (storeState.fbOgUrl) {
+                const ogUrl = storeState.fbOgUrl + (storeState.fbOgUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
+                document.getElementById('ogImageMeta').setAttribute('content', ogUrl);
+                document.getElementById('twitterImageMeta').setAttribute('content', ogUrl);
+            }
+
+            setupPromoSlider();
+            renderCategoryChips();
+            populateCategorySelects();
             renderProducts();
+            updateCartBadge();
+        }
+
+        function setupPromoSlider() {
+            clearInterval(promoTimer);
+            const slides = Array.isArray(storeState.promoSlides) ? storeState.promoSlides.filter(Boolean) : [];
+            const imgEl = document.getElementById('promoSliderImg');
+            const phEl = document.getElementById('promoSliderPlaceholder');
+            const dotsEl = document.getElementById('promoDots');
+
+            if (slides.length === 0) {
+                imgEl.classList.add('hidden');
+                phEl.classList.remove('hidden');
+                dotsEl.innerHTML = '';
+                return;
+            }
+
+            promoIndex = promoIndex % slides.length;
+            phEl.classList.add('hidden');
+            imgEl.classList.remove('hidden');
+
+            const renderSlide = () => {
+                imgEl.src = slides[promoIndex] + (slides[promoIndex].includes('?') ? '&' : '?') + 't=' + Date.now();
+                dotsEl.innerHTML = slides.map((_, idx) => `
+                    <button onclick="promoIndex=${idx}; setupPromoSlider();" class="w-2.5 h-2.5 rounded-full ${idx === promoIndex ? 'bg-pink-600' : 'bg-white/80'}"></button>
+                `).join('');
+            };
+            renderSlide();
+
+            if (slides.length > 1) {
+                promoTimer = setInterval(() => {
+                    promoIndex = (promoIndex + 1) % slides.length;
+                    renderSlide();
+                }, 4000);
+            }
+        }
+
+        function drawFbOgCanvas() {
+            const canvas = document.getElementById('fbOgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const bgColor = document.getElementById('fbOgBgColor')?.value || '#fce7f3';
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            if (!fbOgLoadedImage) return;
+            const maxW = canvas.width * 0.66;
+            const maxH = canvas.height * 0.62;
+            const scale = Math.min(maxW / fbOgLoadedImage.width, maxH / fbOgLoadedImage.height);
+            const drawW = fbOgLoadedImage.width * scale;
+            const drawH = fbOgLoadedImage.height * scale;
+            ctx.drawImage(fbOgLoadedImage, (canvas.width - drawW) / 2, (canvas.height - drawH) / 2, drawW, drawH);
+        }
+
+        function previewFbOgImage() {
+            const file = document.getElementById('fbOgFileInput')?.files?.[0];
+            if (!file) return drawFbOgCanvas();
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => { fbOgLoadedImage = img; drawFbOgCanvas(); };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function fileToBase64(file) {
@@ -374,36 +558,22 @@
         async function githubUploadFile(path, base64Content, commitMsg) {
             const token = localStorage.getItem('kinda_gh_token');
             if (!token) {
-                alert('الرجاء إدخال وحفظ مفتاح الربط (GitHub Token) أولاً في أعلى لوحة التحكم!');
+                alert('الرجاء إدخال وحفظ مفتاح الربط (GitHub Token) أولاً في تبويب الإعدادات!');
                 throw new Error('No token');
             }
-
             const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`;
             let sha = null;
+            const getRes = await fetch(url, { headers: { 'Authorization': `token ${token}` } });
+            if (getRes.ok) sha = (await getRes.json()).sha;
 
-            const getRes = await fetch(url, {
-                headers: { 'Authorization': `token ${token}` }
-            });
-            if (getRes.ok) {
-                const existing = await getRes.json();
-                sha = existing.sha;
-            }
-
-            const body = {
-                message: commitMsg,
-                content: base64Content
-            };
+            const body = { message: commitMsg, content: base64Content };
             if (sha) body.sha = sha;
 
             const putRes = await fetch(url, {
                 method: 'PUT',
-                headers: {
-                    'Authorization': `token ${token}`,
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
             });
-
             if (!putRes.ok) {
                 const err = await putRes.json();
                 alert('حدث خطأ أثناء الرفع إلى GitHub: ' + (err.message || 'تأكد من صحة المفتاح'));
@@ -420,7 +590,9 @@
                 await githubUploadFile(DATA_FILE, base64Json, 'Update store data');
                 applyStoreState();
                 renderAdminProducts();
-                alert('تم الحفظ والنشر بنجاح! سيظهر التحديث لجميع الزبائن خلال ثوانٍ.');
+                renderAdminCategories();
+                renderAdminPromoList();
+                alert('تم الحفظ والنشر بنجاح!');
             } catch (e) {
                 console.error(e);
             } finally {
@@ -429,88 +601,155 @@
         }
 
         function showSync(show) {
-            const el = document.getElementById('syncStatus');
-            if (show) el.classList.remove('hidden');
-            else el.classList.add('hidden');
+            document.getElementById('syncStatus').classList.toggle('hidden', !show);
         }
 
-        async function uploadLogoToGithub() {
-            const fileInput = document.getElementById('logoFileInput');
-            if (!fileInput.files[0]) {
-                alert('اختر صورة الشعار من الهاتف أولاً');
-                return;
-            }
+        // Categories
+        function populateCategorySelects() {
+            const cats = storeState.categories || [];
+            const options = '<option value="">بدون فئة</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('newProdCategory').innerHTML = options;
+            document.getElementById('editProdCategory').innerHTML = options;
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('categoryChips');
+            const cats = ['ALL', ...(storeState.categories || [])];
+            container.innerHTML = cats.map(cat => {
+                const label = cat === 'ALL' ? 'الكل' : cat;
+                const active = selectedCategory === cat;
+                return `<button onclick="selectedCategory='${cat}'; currentPage=1; renderCategoryChips(); renderProducts();" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? 'bg-pink-600 text-white' : 'bg-pink-50 text-pink-700 border border-pink-200'}">${label}</button>`;
+            }).join('');
+        }
+
+        async function addCategory() {
+            const val = document.getElementById('newCategoryInput').value.trim();
+            if (!val) return;
+            storeState.categories = storeState.categories || [];
+            if (!storeState.categories.includes(val)) storeState.categories.push(val);
+            document.getElementById('newCategoryInput').value = '';
+            await syncStateToGithub();
+        }
+
+        async function deleteCategory(cat) {
+            if (!confirm(`حذف الفئة "${cat}"؟`)) return;
+            storeState.categories = (storeState.categories || []).filter(c => c !== cat);
+            if (selectedCategory === cat) selectedCategory = 'ALL';
+            await syncStateToGithub();
+        }
+
+        function renderAdminCategories() {
+            const cats = storeState.categories || [];
+            document.getElementById('adminCategoriesList').innerHTML = cats.map(c => `
+                <span class="inline-flex items-center gap-1 bg-white border border-pink-200 text-pink-700 text-xs font-bold px-2.5 py-1 rounded-full">
+                    ${c}
+                    <button onclick="deleteCategory('${c}')" class="text-red-500 font-black">✕</button>
+                </span>
+            `).join('');
+        }
+
+        // Promo Slides Upload
+        async function uploadPromoSlidesToGithub() {
+            const input = document.getElementById('promoFilesInput');
+            if (!input.files.length) return alert('اختر صورة دعائية واحدة على الأقل');
             showSync(true);
             try {
-                const file = fileInput.files[0];
-                const ext = file.name.split('.').pop();
-                const fileName = `logo.${ext}`;
-                const base64 = await fileToBase64(file);
-                await githubUploadFile(fileName, base64, 'Upload store logo');
-                storeState.logoUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`;
+                storeState.promoSlides = storeState.promoSlides || [];
+                for (let i = 0; i < input.files.length; i++) {
+                    const file = input.files[i];
+                    const ext = file.name.split('.').pop();
+                    const fileName = `promo/slide_${Date.now()}_${i}.${ext}`;
+                    const base64 = await fileToBase64(file);
+                    await githubUploadFile(fileName, base64, 'Add promo slide');
+                    storeState.promoSlides.push(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`);
+                }
+                input.value = '';
                 await syncStateToGithub();
-                fileInput.value = '';
-            } catch (e) {
-                showSync(false);
-            }
+            } catch (e) { showSync(false); }
+        }
+
+        async function removePromoSlide(idx) {
+            storeState.promoSlides.splice(idx, 1);
+            await syncStateToGithub();
+        }
+
+        function renderAdminPromoList() {
+            const slides = storeState.promoSlides || [];
+            document.getElementById('adminPromoList').innerHTML = slides.map((url, idx) => `
+                <div class="relative w-24 h-14 rounded-lg overflow-hidden border">
+                    <img src="${url}" class="w-full h-full object-cover">
+                    <button onclick="removePromoSlide(${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white w-4 h-4 rounded-full text-[10px]">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // Uploads
+        async function uploadLogoToGithub() {
+            const file = document.getElementById('logoFileInput').files[0];
+            if (!file) return alert('اختر صورة الشعار أولاً');
+            showSync(true);
+            try {
+                const fileName = `logo.${file.name.split('.').pop()}`;
+                await githubUploadFile(fileName, await fileToBase64(file), 'Upload store logo');
+                storeState.logoUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`;
+                document.getElementById('logoFileInput').value = '';
+                await syncStateToGithub();
+            } catch (e) { showSync(false); }
+        }
+
+        async function uploadFbOgToGithub() {
+            const file = document.getElementById('fbOgFileInput').files[0];
+            if (!file && !fbOgLoadedImage) return alert('اختر صورة الشعار أولاً');
+            showSync(true);
+            try {
+                drawFbOgCanvas();
+                const base64 = document.getElementById('fbOgCanvas').toDataURL('image/png').split(',')[1];
+                await githubUploadFile('og-image.png', base64, 'Upload Facebook OG image');
+                storeState.fbOgUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/og-image.png`;
+                document.getElementById('fbOgFileInput').value = '';
+                await syncStateToGithub();
+            } catch (e) { showSync(false); }
         }
 
         async function uploadAppIconToGithub() {
-            const fileInput = document.getElementById('iconFileInput');
-            if (!fileInput.files[0]) {
-                alert('اختر صورة الأيقونة من الهاتف أولاً');
-                return;
-            }
+            const file = document.getElementById('iconFileInput').files[0];
+            if (!file) return alert('اختر صورة الأيقونة أولاً');
             showSync(true);
             try {
-                const file = fileInput.files[0];
-                const ext = file.name.split('.').pop();
-                const fileName = `app_icon.${ext}`;
-                const base64 = await fileToBase64(file);
-                await githubUploadFile(fileName, base64, 'Upload app home icon');
+                const fileName = `app_icon.${file.name.split('.').pop()}`;
+                await githubUploadFile(fileName, await fileToBase64(file), 'Upload app home icon');
                 storeState.iconUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`;
+                document.getElementById('iconFileInput').value = '';
                 await syncStateToGithub();
-                fileInput.value = '';
-            } catch (e) {
-                showSync(false);
-            }
+            } catch (e) { showSync(false); }
         }
 
+        // Products CRUD
         async function addProductWithImage() {
             const name = document.getElementById('newProdName').value.trim();
             const price = parseFloat(document.getElementById('newProdPrice').value);
+            const category = document.getElementById('newProdCategory').value;
             const desc = document.getElementById('newProdDesc').value.trim();
-            const fileInput = document.getElementById('newProdFile');
+            const files = document.getElementById('newProdFile').files;
+            const sizes = [...document.querySelectorAll('input[name="prodSize"]:checked')].map(cb => cb.value);
 
-            const sizes = [];
-            document.querySelectorAll('input[name="prodSize"]:checked').forEach(cb => {
-                sizes.push(cb.value);
-            });
-
-            if (!name || isNaN(price) || fileInput.files.length === 0) {
-                alert('الرجاء كتابة اسم المنتج، السعر، واختيار صورة واحدة على الأقل من الاستوديو');
-                return;
+            if (!name || isNaN(price) || files.length === 0) {
+                return alert('الرجاء إدخال الاسم، السعر، واختيار صورة واحدة على الأقل');
             }
 
             showSync(true);
             try {
                 const imageUrls = [];
-                for (let i = 0; i < fileInput.files.length; i++) {
-                    const file = fileInput.files[i];
-                    const ext = file.name.split('.').pop();
-                    const fileName = `images/prod_${Date.now()}_${i}.${ext}`;
-                    const base64 = await fileToBase64(file);
-
-                    await githubUploadFile(fileName, base64, `Add product ${name}`);
+                for (let i = 0; i < files.length; i++) {
+                    const fileName = `images/prod_${Date.now()}_${i}.${files[i].name.split('.').pop()}`;
+                    await githubUploadFile(fileName, await fileToBase64(files[i]), `Add product ${name}`);
                     imageUrls.push(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`);
                 }
 
                 storeState.products.push({
                     id: Date.now(),
-                    name,
-                    price,
-                    desc,
-                    sizes,
+                    name, price, category, desc, sizes,
+                    outOfStock: false,
                     image: imageUrls[0],
                     images: imageUrls
                 });
@@ -519,22 +758,20 @@
                 document.getElementById('newProdPrice').value = '';
                 document.getElementById('newProdDesc').value = '';
                 document.querySelectorAll('input[name="prodSize"]').forEach(cb => cb.checked = false);
-                fileInput.value = '';
-
+                document.getElementById('newProdFile').value = '';
                 await syncStateToGithub();
-            } catch (e) {
-                showSync(false);
-            }
+            } catch (e) { showSync(false); }
         }
 
         function openEditProductModal(id) {
             const prod = storeState.products.find(p => p.id === id);
             if (!prod) return;
-
             document.getElementById('editProdId').value = prod.id;
             document.getElementById('editProdName').value = prod.name || '';
             document.getElementById('editProdPrice').value = prod.price || '';
+            document.getElementById('editProdCategory').value = prod.category || '';
             document.getElementById('editProdDesc').value = prod.desc || '';
+            document.getElementById('editProdOutOfStock').checked = Boolean(prod.outOfStock);
             document.getElementById('editProdNewFiles').value = '';
 
             const prodSizes = prod.sizes || [];
@@ -544,7 +781,6 @@
 
             editingProductImages = [...getProductImages(prod)].filter(Boolean);
             renderEditImagesList();
-
             document.getElementById('editProductModal').classList.remove('hidden');
         }
 
@@ -554,78 +790,48 @@
 
         function renderEditImagesList() {
             const container = document.getElementById('editCurrentImagesList');
-            if (editingProductImages.length === 0) {
-                container.innerHTML = '<p class="text-[11px] text-red-500">لا توجد صور حالياً، يرجى إضافة صورة واحدة على الأقل أدناه.</p>';
-                return;
-            }
             container.innerHTML = editingProductImages.map((img, idx) => `
-                <div class="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-300 bg-white">
+                <div class="relative w-16 h-16 rounded-lg overflow-hidden border">
                     <img src="${img}" class="w-full h-full object-cover">
-                    <button type="button" onclick="removeEditImage(${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white rounded-full w-4 h-4 text-[10px] flex items-center justify-center shadow" title="حذف الصورة">✕</button>
+                    <button type="button" onclick="editingProductImages.splice(${idx},1); renderEditImagesList();" class="absolute top-0.5 right-0.5 bg-red-600 text-white rounded-full w-4 h-4 text-[10px]">✕</button>
                 </div>
             `).join('');
-        }
-
-        function removeEditImage(index) {
-            editingProductImages.splice(index, 1);
-            renderEditImagesList();
         }
 
         async function saveEditedProduct() {
             const id = Number(document.getElementById('editProdId').value);
             const name = document.getElementById('editProdName').value.trim();
             const price = parseFloat(document.getElementById('editProdPrice').value);
+            const category = document.getElementById('editProdCategory').value;
             const desc = document.getElementById('editProdDesc').value.trim();
-            const newFilesInput = document.getElementById('editProdNewFiles');
+            const outOfStock = document.getElementById('editProdOutOfStock').checked;
+            const newFiles = document.getElementById('editProdNewFiles').files;
+            const sizes = [...document.querySelectorAll('input[name="editProdSize"]:checked')].map(cb => cb.value);
 
-            const sizes = [];
-            document.querySelectorAll('input[name="editProdSize"]:checked').forEach(cb => {
-                sizes.push(cb.value);
-            });
-
-            if (!name || isNaN(price)) {
-                alert('الرجاء إدخال اسم المنتج والسعر بشكل صحيح');
-                return;
-            }
-
-            if (editingProductImages.length === 0 && newFilesInput.files.length === 0) {
-                alert('يجب أن يحتوي المنتج على صورة واحدة على الأقل');
-                return;
-            }
+            if (!name || isNaN(price)) return alert('الرجاء إدخال الاسم والسعر');
+            if (editingProductImages.length === 0 && newFiles.length === 0) return alert('يجب توفر صورة واحدة على الأقل');
 
             closeEditProductModal();
             showSync(true);
-
             try {
                 const updatedImages = [...editingProductImages];
-
-                for (let i = 0; i < newFilesInput.files.length; i++) {
-                    const file = newFilesInput.files[i];
-                    const ext = file.name.split('.').pop();
-                    const fileName = `images/prod_${Date.now()}_${i}.${ext}`;
-                    const base64 = await fileToBase64(file);
-
-                    await githubUploadFile(fileName, base64, `Update product ${name} image`);
+                for (let i = 0; i < newFiles.length; i++) {
+                    const fileName = `images/prod_${Date.now()}_${i}.${newFiles[i].name.split('.').pop()}`;
+                    await githubUploadFile(fileName, await fileToBase64(newFiles[i]), `Update product ${name}`);
                     updatedImages.push(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fileName}`);
                 }
 
-                const prodIndex = storeState.products.findIndex(p => p.id === id);
-                if (prodIndex !== -1) {
-                    storeState.products[prodIndex] = {
-                        ...storeState.products[prodIndex],
-                        name,
-                        price,
-                        desc,
-                        sizes,
+                const idx = storeState.products.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    storeState.products[idx] = {
+                        ...storeState.products[idx],
+                        name, price, category, desc, sizes, outOfStock,
                         image: updatedImages[0],
                         images: updatedImages
                     };
                 }
-
                 await syncStateToGithub();
-            } catch (e) {
-                showSync(false);
-            }
+            } catch (e) { showSync(false); }
         }
 
         async function deleteProduct(id) {
@@ -636,98 +842,80 @@
 
         function saveGithubToken() {
             const t = document.getElementById('githubTokenInput').value.trim();
-            if (t) {
-                localStorage.setItem('kinda_gh_token', t);
-                alert('تم حفظ مفتاح الربط في هاتفك بنجاح!');
-            }
+            if (t) { localStorage.setItem('kinda_gh_token', t); alert('تم حفظ مفتاح الربط بنجاح!'); }
         }
-
         async function saveWhatsapp() {
             const val = document.getElementById('adminWhatsapp').value.trim();
-            if (val) {
-                storeState.whatsapp = val;
-                await syncStateToGithub();
-            }
+            if (val) { storeState.whatsapp = val; await syncStateToGithub(); }
         }
-
         async function saveBanner() {
             const t = document.getElementById('adminBannerTitle').value.trim();
             const d = document.getElementById('adminBannerDesc').value.trim();
-            if (t && d) {
-                storeState.banner = { title: t, desc: d };
-                await syncStateToGithub();
-            }
+            if (t && d) { storeState.banner = { title: t, desc: d }; await syncStateToGithub(); }
         }
-
         async function saveNewPin() {
             const p = document.getElementById('newPinInput').value.trim();
-            if (p.length >= 4) {
-                storeState.pin = p;
-                document.getElementById('newPinInput').value = '';
-                await syncStateToGithub();
-            } else {
-                alert('الرقم السري يجب أن يكون 4 أرقام على الأقل');
-            }
+            if (p.length >= 4) { storeState.pin = p; document.getElementById('newPinInput').value = ''; await syncStateToGithub(); }
+            else alert('الرقم السري يجب أن يكون 4 أرقام على الأقل');
         }
 
+        // Lightbox & Share
         function openLightbox(prodId) {
             const prod = storeState.products.find(p => p.id === prodId);
             if (!prod) return;
             const imgs = getProductImages(prod);
-            const currentSrc = document.getElementById(`prod-main-img-${prodId}`)?.src || imgs[0];
-            
-            document.getElementById('lightboxImg').src = currentSrc;
-            const thumbs = document.getElementById('lightboxThumbnails');
-            if (imgs.length > 1) {
-                thumbs.innerHTML = imgs.map(img => `
-                    <img src="${img}" class="w-16 h-16 object-cover rounded-lg cursor-pointer border-2 border-white hover:border-pink-500" onclick="document.getElementById('lightboxImg').src='${img}'">
-                `).join('');
-            } else {
-                thumbs.innerHTML = '';
-            }
+            document.getElementById('lightboxImg').src = document.getElementById(`prod-main-img-${prodId}`)?.src || imgs[0];
+            document.getElementById('lightboxThumbnails').innerHTML = imgs.length > 1
+                ? imgs.map(img => `<img src="${img}" class="w-16 h-16 object-cover rounded-lg cursor-pointer border-2 border-white" onclick="document.getElementById('lightboxImg').src='${img}'">`).join('')
+                : '';
             document.getElementById('lightboxModal').classList.remove('hidden');
         }
+        function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
 
-        function closeLightbox() {
-            document.getElementById('lightboxModal').classList.add('hidden');
+        async function shareProduct(prodId) {
+            const prod = storeState.products.find(p => p.id === prodId);
+            if (!prod) return;
+            const url = `${window.location.origin}${window.location.pathname}?product=${prod.id}`;
+            const text = `${prod.name} - ${prod.price} شيقل | متجر كندة`;
+            if (navigator.share) {
+                try { await navigator.share({ title: prod.name, text, url }); return; } catch (e) {}
+            }
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(`${text}\n${url}`).catch(() => {});
+            }
+            window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
         }
 
-        let clickCount = 0;
-        let clickTimer = null;
+        // Admin Auth & Tabs
+        let clickCount = 0, clickTimer = null;
         document.getElementById('settingsBtn').addEventListener('click', () => {
             clickCount++;
-            if (clickCount === 1) {
-                clickTimer = setTimeout(() => { clickCount = 0; }, 700);
-            } else if (clickCount === 3) {
-                clearTimeout(clickTimer);
-                clickCount = 0;
-                openPinModal();
-            }
+            if (clickCount === 1) clickTimer = setTimeout(() => { clickCount = 0; }, 700);
+            else if (clickCount === 3) { clearTimeout(clickTimer); clickCount = 0; openPinModal(); }
         });
 
         let enteredPin = '';
-        function openPinModal() {
-            enteredPin = '';
-            document.getElementById('pinDisplay').innerText = '';
-            document.getElementById('pinModal').classList.remove('hidden');
-        }
-        function closePinModal() {
-            document.getElementById('pinModal').classList.add('hidden');
-        }
+        function openPinModal() { enteredPin = ''; document.getElementById('pinDisplay').innerText = ''; document.getElementById('pinModal').classList.remove('hidden'); }
+        function closePinModal() { document.getElementById('pinModal').classList.add('hidden'); }
         function pressPin(num) {
             if (enteredPin.length < 6) {
                 enteredPin += num;
                 document.getElementById('pinDisplay').innerText = '*'.repeat(enteredPin.length);
-                if (enteredPin === storeState.pin) {
-                    closePinModal();
-                    enteredPin = '';
-                    openAdminModal();
-                }
+                if (enteredPin === storeState.pin) { closePinModal(); enteredPin = ''; openAdminModal(); }
             }
         }
-        function clearPin() {
-            enteredPin = '';
-            document.getElementById('pinDisplay').innerText = '';
+        function clearPin() { enteredPin = ''; document.getElementById('pinDisplay').innerText = ''; }
+
+        function switchAdminTab(tab) {
+            const isProd = tab === 'products';
+            document.getElementById('adminTabProducts').classList.toggle('hidden', !isProd);
+            document.getElementById('adminTabSettings').classList.toggle('hidden', isProd);
+            document.getElementById('tabProductsBtn').className = isProd
+                ? 'bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition'
+                : 'text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition';
+            document.getElementById('tabSettingsBtn').className = !isProd
+                ? 'bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition'
+                : 'text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition';
         }
 
         function openAdminModal() {
@@ -735,144 +923,207 @@
             document.getElementById('adminWhatsapp').value = storeState.whatsapp;
             document.getElementById('adminBannerTitle').value = storeState.banner.title;
             document.getElementById('adminBannerDesc').value = storeState.banner.desc;
+            populateCategorySelects();
+            renderAdminCategories();
             renderAdminProducts();
+            renderAdminPromoList();
+            drawFbOgCanvas();
+            switchAdminTab('products');
             document.getElementById('adminModal').classList.remove('hidden');
         }
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-        }
+        function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
 
         function renderAdminProducts() {
             const container = document.getElementById('adminProductsList');
-            if (storeState.products.length === 0) {
+            if (!storeState.products.length) {
                 container.innerHTML = '<p class="text-xs text-gray-400 text-center py-2">لا توجد منتجات مضافة</p>';
                 return;
             }
-            container.innerHTML = storeState.products.map(p => {
-                const imgs = getProductImages(p);
-                return `
-                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded-lg border text-xs gap-2">
-                        <div class="flex items-center space-x-2 space-x-reverse overflow-hidden">
-                            <img src="${imgs[0]}" class="w-9 h-9 rounded object-cover flex-shrink-0">
-                            <div class="truncate">
-                                <div class="font-bold truncate">${p.name}</div>
-                                <div class="text-pink-600 text-[11px]">${p.price} شيقل</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1 flex-shrink-0">
-                            <button onclick="openEditProductModal(${p.id})" class="bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold px-2.5 py-1 rounded-md">تعديل</button>
-                            <button onclick="deleteProduct(${p.id})" class="bg-red-50 text-red-600 hover:bg-red-100 font-bold px-2.5 py-1 rounded-md">حذف</button>
+            container.innerHTML = storeState.products.map(p => `
+                <div class="flex justify-between items-center bg-gray-50 p-2 rounded-lg border text-xs gap-2">
+                    <div class="flex items-center gap-2 overflow-hidden">
+                        <img src="${getProductImages(p)[0]}" class="w-9 h-9 rounded object-cover flex-shrink-0">
+                        <div class="truncate">
+                            <div class="font-bold truncate">${p.name} ${p.outOfStock ? '<span class="text-red-600">(نفذ)</span>' : ''}</div>
+                            <div class="text-pink-600 text-[11px]">${p.price} شيقل ${p.category ? '• ' + p.category : ''}</div>
                         </div>
                     </div>
-                `;
-            }).join('');
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button onclick="openEditProductModal(${p.id})" class="bg-blue-50 text-blue-600 font-bold px-2.5 py-1 rounded-md">تعديل</button>
+                        <button onclick="deleteProduct(${p.id})" class="bg-red-50 text-red-600 font-bold px-2.5 py-1 rounded-md">حذف</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
+        // Render Storefront (Search, Filter, Sort, Pagination 40/page, 2/row)
         function selectSize(prodId, size) {
             selectedSizes[prodId] = size;
             const container = document.getElementById(`sizes-${prodId}`);
-            if (container) {
-                container.querySelectorAll('button').forEach(btn => {
-                    if (btn.innerText === size) {
-                        btn.className = 'px-2 py-0.5 text-xs border rounded-md font-bold bg-pink-600 text-white border-pink-600';
-                    } else {
-                        btn.className = 'px-2 py-0.5 text-xs border rounded-md font-bold bg-gray-50 text-gray-700 border-gray-200';
-                    }
-                });
+            if (!container) return;
+            const prod = storeState.products.find(p => p.id === prodId);
+            const avail = prod?.sizes || [];
+            container.querySelectorAll('button').forEach(btn => {
+                const sz = btn.dataset.size;
+                if (!avail.includes(sz)) return;
+                btn.className = sz === size
+                    ? 'px-2 py-0.5 text-[11px] border rounded-md font-bold bg-pink-600 text-white border-pink-600'
+                    : 'px-2 py-0.5 text-[11px] border rounded-md font-bold bg-gray-50 text-gray-700 border-gray-200';
+            });
+        }
+
+        function getFilteredProducts() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const sort = document.getElementById('priceSortSelect')?.value || 'default';
+
+            let list = [...(storeState.products || [])];
+            if (selectedCategory !== 'ALL') {
+                list = list.filter(p => p.category === selectedCategory);
             }
+            if (q) {
+                list = list.filter(p =>
+                    (p.name || '').toLowerCase().includes(q) ||
+                    (p.desc || '').toLowerCase().includes(q) ||
+                    (p.category || '').toLowerCase().includes(q)
+                );
+            }
+            if (sort === 'low-high') list.sort((a, b) => Number(a.price) - Number(b.price));
+            if (sort === 'high-low') list.sort((a, b) => Number(b.price) - Number(a.price));
+            return list;
         }
 
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
-            if (storeState.products.length === 0) {
-                grid.innerHTML = '<p class="text-gray-400 text-sm col-span-full text-center py-6">لا توجد منتجات مضافة حالياً</p>';
+            const filtered = getFilteredProducts();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const start = (currentPage - 1) * PAGE_SIZE;
+            const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+            document.getElementById('productsCountLabel').innerText = `${filtered.length} منتج`;
+
+            if (!pageItems.length) {
+                grid.innerHTML = '<p class="text-gray-400 text-sm col-span-full text-center py-6">لا توجد منتجات مطابقة</p>';
+                document.getElementById('paginationBar').innerHTML = '';
                 return;
             }
-            grid.innerHTML = storeState.products.map(p => {
+
+            grid.innerHTML = pageItems.map(p => {
                 const imgs = getProductImages(p);
+                const isOut = Boolean(p.outOfStock);
+                const availSizes = Array.isArray(p.sizes) ? p.sizes : [];
+                const isLowStock = !isOut && availSizes.length === 1;
+
                 const thumbsHtml = imgs.length > 1 ? `
-                    <div class="flex gap-1 px-3 pt-2 overflow-x-auto">
-                        ${imgs.map(img => `<img src="${img}" class="w-9 h-9 object-cover rounded border cursor-pointer hover:opacity-80" onclick="document.getElementById('prod-main-img-${p.id}').src='${img}'">`).join('')}
+                    <div class="flex gap-1 px-2.5 pt-2 overflow-x-auto">
+                        ${imgs.map(img => `<img src="${img}" class="w-8 h-8 object-cover rounded border cursor-pointer" onclick="document.getElementById('prod-main-img-${p.id}').src='${img}'">`).join('')}
                     </div>
                 ` : '';
 
-                const descHtml = p.desc ? `<p class="text-gray-500 text-xs mt-1">✨ ${p.desc}</p>` : '';
-
-                const sizesHtml = (p.sizes && p.sizes.length > 0) ? `
+                const sizesHtml = isOut ? '' : `
                     <div class="mt-2">
-                        <label class="block text-[11px] font-bold text-gray-600 mb-1">المقاس:</label>
                         <div class="flex flex-wrap gap-1" id="sizes-${p.id}">
-                            ${p.sizes.map((sz, idx) => `
-                                <button onclick="selectSize(${p.id}, '${sz}')" class="px-2 py-0.5 text-xs border rounded-md font-bold ${idx === 0 ? 'bg-pink-600 text-white border-pink-600' : 'bg-gray-50 text-gray-700 border-gray-200'}">${sz}</button>
-                            `).join('')}
+                            ${ALL_SIZES.map(sz => {
+                                const available = availSizes.includes(sz);
+                                const active = available && (selectedSizes[p.id] ? selectedSizes[p.id] === sz : availSizes[0] === sz);
+                                if (!available) {
+                                    return `<button type="button" disabled data-size="${sz}" class="px-2 py-0.5 text-[11px] border rounded-md font-bold bg-gray-100 text-gray-400 border-gray-200 line-through opacity-60 cursor-not-allowed">${sz}</button>`;
+                                }
+                                return `<button type="button" onclick="selectSize(${p.id}, '${sz}')" data-size="${sz}" class="px-2 py-0.5 text-[11px] border rounded-md font-bold ${active ? 'bg-pink-600 text-white border-pink-600' : 'bg-gray-50 text-gray-700 border-gray-200'}">${sz}</button>`;
+                            }).join('')}
                         </div>
                     </div>
-                ` : '';
+                `;
 
                 return `
                     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-pink-100 flex flex-col justify-between">
                         <div>
-                            <img id="prod-main-img-${p.id}" src="${imgs[0]}" alt="${p.name}" class="w-full h-40 object-cover cursor-pointer hover:opacity-95 transition" onclick="openLightbox(${p.id})">
+                            <div class="relative">
+                                <img id="prod-main-img-${p.id}" src="${imgs[0]}" alt="${p.name}" class="w-full h-44 object-cover cursor-pointer ${isOut ? 'brightness-50' : ''}" onclick="openLightbox(${p.id})">
+                                ${isOut ? '<div class="absolute inset-0 bg-black/45 flex items-center justify-center pointer-events-none"><span class="text-white text-5xl font-black">✕</span></div>' : ''}
+                                ${isLowStock ? '<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">سينفذ قريباً</span>' : ''}
+                                <button type="button" onclick="shareProduct(${p.id})" class="absolute top-2 left-2 bg-white/90 hover:bg-white text-pink-600 text-[11px] font-bold px-2 py-1 rounded-full shadow">مشاركة</button>
+                            </div>
                             ${thumbsHtml}
                             <div class="p-3">
-                                <h4 class="font-bold text-sm text-gray-800 mb-1">${p.name}</h4>
+                                ${p.category ? `<span class="text-[10px] bg-pink-50 text-pink-600 px-2 py-0.5 rounded-full font-bold">${p.category}</span>` : ''}
+                                <h4 class="font-bold text-sm text-gray-800 mt-1">${p.name}</h4>
                                 <p class="text-pink-600 font-bold text-xs">${p.price} شيقل</p>
-                                ${descHtml}
+                                ${p.desc ? `<p class="text-gray-500 text-[11px] mt-1 line-clamp-2">✨ ${p.desc}</p>` : ''}
                                 ${sizesHtml}
                             </div>
                         </div>
                         <div class="p-3 pt-0">
-                            <button onclick="addToCart(${p.id})" class="w-full bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold py-2 rounded-xl transition">إضافة للسلة</button>
+                            ${isOut
+                                ? `<button disabled class="w-full bg-gray-300 text-gray-600 text-xs font-bold py-2 rounded-xl cursor-not-allowed">انتهى المخزون</button>`
+                                : `<button onclick="addToCart(${p.id})" class="w-full bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold py-2 rounded-xl transition">إضافة للسلة</button>`
+                            }
                         </div>
                     </div>
                 `;
             }).join('');
+
+            renderPagination(totalPages);
+        }
+
+        function renderPagination(totalPages) {
+            const bar = document.getElementById('paginationBar');
+            if (totalPages <= 1) { bar.innerHTML = ''; return; }
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button onclick="currentPage=${i}; renderProducts(); window.scrollTo({top:0,behavior:'smooth'});" class="w-9 h-9 rounded-xl text-xs font-bold ${i === currentPage ? 'bg-pink-600 text-white' : 'bg-white text-pink-600 border border-pink-200'}">${i}</button>`;
+            }
+            bar.innerHTML = html;
+        }
+
+        // Cart Page
+        function openCartPage() { renderCart(); document.getElementById('cartPageModal').classList.remove('hidden'); }
+        function closeCartPage() { document.getElementById('cartPageModal').classList.add('hidden'); }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').innerText = totalQty;
         }
 
         function addToCart(id) {
             const prod = storeState.products.find(p => p.id === id);
+            if (!prod || prod.outOfStock) return;
             let chosenSize = selectedSizes[id];
-            if (!chosenSize && prod.sizes && prod.sizes.length > 0) {
-                chosenSize = prod.sizes[0];
-            }
+            if (!chosenSize && prod.sizes && prod.sizes.length > 0) chosenSize = prod.sizes[0];
             const key = `${id}_${chosenSize || ''}`;
             const exist = cart.find(item => item.key === key);
-            if (exist) {
-                exist.qty++;
-            } else {
-                cart.push({ ...prod, key, size: chosenSize || '', qty: 1 });
-            }
+            if (exist) exist.qty++;
+            else cart.push({ ...prod, key, size: chosenSize || '', qty: 1 });
+            updateCartBadge();
             renderCart();
         }
 
         function removeFromCart(key) {
             cart = cart.filter(item => item.key !== key);
+            updateCartBadge();
             renderCart();
         }
 
-        function updateDelivery() {
-            renderCart();
-        }
+        function updateDelivery() { renderCart(); }
 
         function renderCart() {
             const container = document.getElementById('cartItems');
-            if (cart.length === 0) {
-                container.innerHTML = '<p class="text-gray-400 text-sm py-2">السلة فارغة حالياً</p>';
+            if (!cart.length) {
+                container.innerHTML = '<p class="text-gray-400 text-sm py-4 text-center">السلة فارغة حالياً</p>';
                 document.getElementById('subTotal').innerText = '0 شيقل';
                 document.getElementById('deliveryCost').innerText = '0 شيقل';
                 document.getElementById('grandTotal').innerText = '0 شيقل';
                 return;
             }
-
             container.innerHTML = cart.map(item => `
-                <div class="flex justify-between items-center py-2 text-sm">
+                <div class="flex justify-between items-center py-2.5 text-sm">
                     <div>
                         <span class="font-bold">${item.name}</span>
                         ${item.size ? `<span class="bg-pink-100 text-pink-700 text-[10px] px-1.5 py-0.5 rounded mr-1">مقاس: ${item.size}</span>` : ''}
-                        ${item.desc ? `<div class="text-xs text-gray-500">🎨 اللون/التفاصيل: ${item.desc}</div>` : ''}
                         <span class="text-gray-500 text-xs mr-2">الكمية: (${item.qty})</span>
                     </div>
-                    <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="flex items-center gap-3">
                         <span class="font-bold text-pink-600">${item.price * item.qty} شيقل</span>
                         <button onclick="removeFromCart('${item.key}')" class="text-red-500 text-xs font-bold">✕</button>
                     </div>
@@ -881,12 +1132,10 @@
 
             const sub = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             const cityChoice = document.querySelector('input[name="cityChoice"]:checked').value;
-            const delivery = (cityChoice === 'other') ? 20 : 0;
-            const total = sub + delivery;
-
+            const delivery = cityChoice === 'other' ? 20 : 0;
             document.getElementById('subTotal').innerText = sub + ' شيقل';
-            document.getElementById('deliveryCost').innerText = (delivery === 0) ? 'مجاني (نابلس)' : delivery + ' شيقل';
-            document.getElementById('grandTotal').innerText = total + ' شيقل';
+            document.getElementById('deliveryCost').innerText = delivery === 0 ? 'مجاني (نابلس)' : delivery + ' شيقل';
+            document.getElementById('grandTotal').innerText = (sub + delivery) + ' شيقل';
         }
 
         function sendOrderWhatsApp() {
@@ -895,41 +1144,24 @@
             const address = document.getElementById('customerAddress').value.trim();
             const notes = document.getElementById('orderNotes').value.trim();
             const cityChoice = document.querySelector('input[name="cityChoice"]:checked').value;
-            const cityName = (cityChoice === 'nablus') ? 'نابلس (توصيل مجاني)' : 'بقية المدن (مع رسوم توصيل 20 شيقل)';
+            const cityName = cityChoice === 'nablus' ? 'نابلس (توصيل مجاني)' : 'بقية المدن (مع رسوم توصيل 20 شيقل)';
 
-            if (!name || !phone || !address) {
-                alert('الرجاء إدخال الاسم، رقم الهاتف، وعنوان التوصيل بالتفصيل');
-                return;
-            }
-            if (cart.length === 0) {
-                alert('السلة فارغة، أضف منتجات أولاً');
-                return;
-            }
+            if (!name || !phone || !address) return alert('الرجاء إدخال الاسم، رقم الهاتف، وعنوان التوصيل');
+            if (!cart.length) return alert('السلة فارغة');
 
             let text = `🛍️ *طلب جديد من متجر Kinda for women*%0A%0A`;
-            text += `👤 *الاسم:* ${name}%0A`;
-            text += `📞 *الهاتف:* ${phone}%0A`;
-            text += `🏙️ *المدينة:* ${cityName}%0A`;
-            text += `📍 *العنوان:* ${address}%0A`;
-            if (notes) {
-                text += `📝 *ملاحظات الطلب:* ${notes}%0A`;
-            }
-            text += `%0A📦 *المنتجات المطلوبة:*%0A`;
+            text += `👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A🏙️ *المدينة:* ${cityName}%0A📍 *العنوان:* ${address}%0A`;
+            if (notes) text += `📝 *ملاحظات:* ${notes}%0A`;
+            text += `%0A📦 *المنتجات:*%0A`;
             cart.forEach(item => {
-                const sizeText = item.size ? ` | المقاس: ${item.size}` : '';
-                const descText = item.desc ? ` | اللون/التفاصيل: ${item.desc}` : '';
-                text += `- *${item.name}*${sizeText}${descText} (الكمية: ${item.qty}) : ${item.price * item.qty} شيقل%0A`;
+                text += `- *${item.name}* ${item.size ? `(مقاس: ${item.size})` : ''} × ${item.qty} = ${item.price * item.qty} شيقل%0A`;
             });
             const sub = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            const delivery = (cityChoice === 'other') ? 20 : 0;
-            text += `%0Aمجموع المنتجات: ${sub} شيقل`;
-            text += `%0Aالتوصيل: ${delivery === 0 ? 'مجاني' : delivery + ' شيقل'}`;
-            text += `%0A💰 *الإجمالي النهائي: ${sub + delivery} شيقل*`;
-
+            const delivery = cityChoice === 'other' ? 20 : 0;
+            text += `%0A💰 *الإجمالي: ${sub + delivery} شيقل*`;
             window.open(`https://wa.me/${storeState.whatsapp}?text=${text}`, '_blank');
         }
 
-        // Start App
         loadStoreData();
     </script>
 </body>
