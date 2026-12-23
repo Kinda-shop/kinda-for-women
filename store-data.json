@@ -46,7 +46,6 @@
       "price": 50,
       "desc": "لون زهري",
       "sizes": [
-        "M",
         "L",
         "XL",
         "XXL"
@@ -54,7 +53,10 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795295074280_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795295074280_0.jpg"
-      ]
+      ],
+      "category": "",
+      "lowStock": false,
+      "outOfStock": false
     },
     {
       "id": 1795295164512,
