@@ -337,14 +337,16 @@
       "sizes": [
         "M",
         "L",
-        "XL",
         "XXL"
       ],
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875060296_0.png",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875060296_0.png",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797875065268_1.png"
-      ]
+      ],
+      "category": "",
+      "lowStock": false,
+      "outOfStock": false
     },
     {
       "id": 1797877061472,
