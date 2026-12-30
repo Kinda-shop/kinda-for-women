@@ -423,9 +423,12 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797890221608_0.png"
       ],
-      "category": "",
+      "category": "بلايز 👚",
       "outOfStock": false,
-      "lowStock": false
+      "lowStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1797972428796,
