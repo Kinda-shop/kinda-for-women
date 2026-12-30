@@ -509,9 +509,15 @@
     ]
   },
   "newsTicker": {
-    "bgColor": "#ec4899",
-    "dotColor": "#fde047",
-    "phrases": []
+    "bgColor": "#25373d",
+    "dotColor": "#820808",
+    "phrases": [
+      "إضافة منتجات منوعة قريباً ،،",
+      "كندة | Kinda",
+      "كل عام وأنتم بخير!",
+      "تابعينا على إنستغرام ❤",
+      "2027 !"
+    ]
   },
   "vouchers": [],
   "socialLinks": [
