@@ -28,9 +28,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Tajawal', sans-serif; }
+        #effectsCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+        }
     </style>
 </head>
 <body class="bg-pink-50 text-gray-800 min-h-screen flex flex-col justify-between">
+
+    <!-- طبقة التأثيرات والألعاب النارية (بلا وميض ولا تعيق النقر) -->
+    <canvas id="effectsCanvas"></canvas>
+
+    <!-- شريط المناسبة العلوي (يظهر تلقائياً عند تفعيل مناسبة أو يوم الجمعة) -->
+    <div id="occasionBannerBar" class="hidden w-full text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm z-40 relative"></div>
 
     <!-- Header -->
     <header class="bg-white shadow-sm sticky top-0 z-40">
@@ -68,9 +82,9 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full">
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full relative z-10">
 
-        <!-- Auto-Rotating Promo Slider (Same height feel as Hero Banner) -->
+        <!-- Auto-Rotating Promo Slider -->
         <div id="promoSlider" class="relative h-44 sm:h-48 rounded-2xl overflow-hidden shadow-md mb-4 bg-pink-200 border border-pink-100">
             <img id="promoSliderImg" src="" alt="عروض كندة" class="w-full h-full object-cover hidden transition-opacity duration-500">
             <div id="promoSliderPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-pink-700 bg-gradient-to-r from-pink-100 to-rose-100 p-4 text-center">
@@ -81,7 +95,7 @@
         </div>
 
         <!-- Hero / Season Section -->
-        <div id="seasonBanner" class="bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl p-6 text-white text-center shadow-md mb-6 relative">
+        <div id="seasonBanner" class="bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl p-6 text-white text-center shadow-md mb-6 relative overflow-hidden">
             <h2 id="bannerTitle" class="text-2xl font-black mb-2">تشكيلة الموسم الجديدة</h2>
             <p id="bannerDesc" class="text-pink-100 text-sm whitespace-pre-line">أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار</p>
             <div class="mt-4 inline-block bg-white text-pink-600 px-4 py-1.5 rounded-full text-xs font-bold shadow-sm">
@@ -116,8 +130,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t py-4 text-center text-xs text-gray-500">
-        جميع الحقوق محفوظة © Kinda for women 2026
+    <footer class="bg-white border-t py-5 px-4 text-center text-xs text-gray-500 relative z-10">
+        <!-- روابط صفحات كندة على مواقع التواصل -->
+        <div id="footerSocialLinks" class="flex flex-wrap justify-center items-center gap-2.5 mb-3"></div>
+        <div>جميع الحقوق محفوظة © Kinda for women 2026</div>
     </footer>
 
     <!-- Cart Page Modal -->
@@ -211,7 +227,7 @@
         </div>
     </div>
 
-    <!-- Owner Dashboard Modal (2 Pages/Tabs) -->
+    <!-- Owner Dashboard Modal (3 Tabs) -->
     <div id="adminModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden overflow-y-auto p-4">
         <div class="bg-white rounded-2xl p-6 w-full max-w-lg shadow-xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 border-b pb-2">
@@ -220,16 +236,17 @@
             </div>
 
             <!-- Tabs -->
-            <div class="grid grid-cols-2 gap-2 mb-4 bg-pink-50 p-1 rounded-xl">
-                <button id="tabProductsBtn" onclick="switchAdminTab('products')" class="bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition">المنتجات والفئات</button>
-                <button id="tabSettingsBtn" onclick="switchAdminTab('settings')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition">بقية الإعدادات والبنر</button>
+            <div class="grid grid-cols-3 gap-1.5 mb-4 bg-pink-50 p-1 rounded-xl">
+                <button id="tabProductsBtn" onclick="switchAdminTab('products')" class="bg-pink-600 text-white py-2 rounded-lg text-[11px] font-bold transition">المنتجات</button>
+                <button id="tabEffectsBtn" onclick="switchAdminTab('effects')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition">المناسبات والروابط</button>
+                <button id="tabSettingsBtn" onclick="switchAdminTab('settings')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition">الإعدادات</button>
             </div>
 
             <div id="syncStatus" class="hidden mb-4 p-3 rounded-xl text-xs font-bold text-center bg-blue-50 text-blue-700 border border-blue-200">
                 جاري المزامنة والرفع إلى GitHub... ⏳
             </div>
 
-            <!-- Page 1: Products & Categories -->
+            <!-- Tab 1: Products & Categories -->
             <div id="adminTabProducts" class="space-y-5">
                 <!-- Categories Management -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
@@ -278,7 +295,76 @@
                 </div>
             </div>
 
-            <!-- Page 2: Other Settings & Promo Slider -->
+            <!-- Tab 2: Effects / Occasions & Social Links -->
+            <div id="adminTabEffects" class="space-y-5 hidden">
+                <!-- Fireworks & Occasions Effects -->
+                <div class="bg-gradient-to-br from-pink-50 to-amber-50 p-4 rounded-xl border border-pink-200 space-y-3">
+                    <div>
+                        <h4 class="font-bold text-sm text-gray-800">🎆 الألعاب النارية وتأثيرات المناسبات</h4>
+                        <p class="text-[11px] text-gray-500 mt-0.5">تأثيرات ساطعة وناعمة بلا وميض، تعمل في خلفية الصفحة دون إعاقة التصفح.</p>
+                    </div>
+
+                    <select id="adminEffectMode" class="w-full p-2.5 bg-white border border-pink-200 rounded-lg text-sm font-bold text-gray-700 focus:outline-none focus:border-pink-500">
+                        <option value="off">⛔ إيقاف التأثيرات (الوضع العادي)</option>
+                        <option value="newyear">🎆 رأس السنة (ألعاب نارية ذهبية وبيضاء ساطعة)</option>
+                        <option value="national">🇵🇸 الأيام الوطنية (ألعاب نارية بألوان العلم)</option>
+                        <option value="eid">🎉 الأعياد (ألعاب نارية احتفالية زاهية)</option>
+                        <option value="sale">🔥 تخفيضات كبرى (تأثير نجوم وشرارات ذهبية وحمراء)</option>
+                        <option value="ramadan">🌙 شهر رمضان المبارك (أهلة ونجوم ذهبية هادئة)</option>
+                        <option value="friday">🕌 يوم الجمعة (جمعة مباركة - نوراني هادئ)</option>
+                    </select>
+
+                    <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
+                        <input type="checkbox" id="adminAutoFriday" class="accent-emerald-600 w-4 h-4">
+                        <span class="text-xs font-bold text-gray-700">تفعيل تأثير «جمعة مباركة» تلقائياً كل يوم جمعة</span>
+                    </label>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">نص الشريط العلوي (اختياري - يُترك فارغاً لاستخدام النص الافتراضي للمناسبة):</label>
+                        <input type="text" id="adminEffectText" placeholder="مثال: تخفيضات كبرى حتى 50% ✨" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="saveEffectSettings()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 rounded-lg shadow-sm">حفظ وتفعيل التأثير</button>
+                        <button onclick="disableEffectNow()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold py-2.5 px-4 rounded-lg">إيقاف الحملة</button>
+                    </div>
+                </div>
+
+                <!-- Social Links Manager -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-3">
+                    <div>
+                        <h4 class="font-bold text-sm text-gray-800">🌐 روابط صفحات كندة (آخر الصفحة)</h4>
+                        <p class="text-[11px] text-gray-500 mt-0.5">أضف أو عدّل روابط فيسبوك، إنستغرام، تيك توك أو أي صفحة أخرى.</p>
+                    </div>
+
+                    <div id="adminSocialLinksList" class="space-y-2"></div>
+
+                    <div class="bg-white p-3 rounded-xl border border-pink-200 space-y-2">
+                        <div class="text-xs font-bold text-pink-700" id="socialFormTitle">➕ إضافة رابط جديد</div>
+                        <input type="hidden" id="editSocialIndex" value="-1">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="socialPlatformInput" class="p-2 bg-gray-50 border border-gray-200 rounded-lg text-xs font-bold">
+                                <option value="فيسبوك">فيسبوك</option>
+                                <option value="إنستغرام">إنستغرام</option>
+                                <option value="تيك توك">تيك توك</option>
+                                <option value="واتساب">واتساب</option>
+                                <option value="سناب شات">سناب شات</option>
+                                <option value="تيليجرام">تيليجرام</option>
+                                <option value="يوتيوب">يوتيوب</option>
+                                <option value="أخرى">أخرى</option>
+                            </select>
+                            <input type="text" id="socialNameInput" placeholder="الاسم الظاهر (اختياري)" class="p-2 bg-gray-50 border border-gray-200 rounded-lg text-xs">
+                        </div>
+                        <input type="url" id="socialUrlInput" placeholder="https://..." class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-xs" dir="ltr">
+                        <div class="flex gap-2">
+                            <button onclick="saveSocialLinkItem()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2 rounded-lg">حفظ الرابط ونشره</button>
+                            <button id="cancelSocialEditBtn" onclick="resetSocialForm()" class="hidden bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded-lg">إلغاء</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Other Settings & Promo Slider -->
             <div id="adminTabSettings" class="space-y-5 hidden">
                 <!-- Promo Slider Images -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
@@ -437,6 +523,16 @@
                 title: 'تشكيلة الموسم الجديدة',
                 desc: 'أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار'
             },
+            effects: {
+                mode: 'off',       // off | newyear | national | eid | sale | ramadan | friday
+                autoFriday: true,  // تلقائي كل جمعة
+                customText: ''
+            },
+            socialLinks: [
+                { platform: 'فيسبوك', name: 'فيسبوك', url: 'https://facebook.com' },
+                { platform: 'إنستغرام', name: 'إنستغرام', url: 'https://www.instagram.com/kindaforwomen' },
+                { platform: 'تيك توك', name: 'تيك توك', url: 'https://tiktok.com' }
+            ],
             logoUrl: 'logo.png',
             iconUrl: 'icon.png',
             fbOgUrl: 'https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png'
@@ -522,7 +618,12 @@
                 const res = await fetch(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${DATA_FILE}?t=${Date.now()}`);
                 if (res.ok) {
                     const data = await res.json();
-                    storeState = { ...storeState, ...data };
+                    storeState = {
+                        ...storeState,
+                        ...data,
+                        effects: { ...storeState.effects, ...(data.effects || {}) },
+                        socialLinks: Array.isArray(data.socialLinks) ? data.socialLinks : storeState.socialLinks
+                    };
                 }
             } catch (e) {
                 console.log('Using default store state');
@@ -549,11 +650,364 @@
                 document.getElementById('twitterImageMeta').setAttribute('content', ogUrl);
             }
 
+            applyActiveEffect();
+            renderFooterSocialLinks();
             setupPromoSlider();
             renderCategoryChips();
             populateCategorySelects();
             renderProducts();
             updateCartBadge();
+        }
+
+        // ==========================================
+        // نظام الألعاب النارية والمناسبات (بلا وميض)
+        // ==========================================
+        const effectsCanvas = document.getElementById('effectsCanvas');
+        const ectx = effectsCanvas.getContext('2d');
+        let effectAnimId = null;
+        let effectParticles = [];
+        let effectFloating = [];
+        let effectSpawnTimer = 0;
+        let currentActiveMode = 'off';
+
+        function resizeEffectsCanvas() {
+            effectsCanvas.width = window.innerWidth;
+            effectsCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeEffectsCanvas);
+        resizeEffectsCanvas();
+
+        function getResolvedEffectMode() {
+            const eff = storeState.effects || { mode: 'off', autoFriday: true };
+            if (eff.mode && eff.mode !== 'off') return eff.mode;
+            const todayIsFriday = new Date().getDay() === 5;
+            if (eff.autoFriday && todayIsFriday) return 'friday';
+            return 'off';
+        }
+
+        function applyActiveEffect() {
+            const mode = getResolvedEffectMode();
+            const bar = document.getElementById('occasionBannerBar');
+            const customText = (storeState.effects?.customText || '').trim();
+
+            const barConfigs = {
+                newyear: { text: '✨ كل عام وأنتم بخير — عام سعيد من متجر كندة ✨', cls: 'bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-gray-900' },
+                national: { text: '🇵🇸 تحية فخر واعتزاز — عروض خاصة بهذه المناسبة الوطنية 🇵🇸', cls: 'bg-gradient-to-r from-emerald-700 via-gray-900 to-red-700 text-white' },
+                eid: { text: '🎉 عيد مبارك — تألقي بأجمل إطلالة من كندة 🎉', cls: 'bg-gradient-to-r from-pink-600 via-fuchsia-500 to-amber-500 text-white' },
+                sale: { text: '🔥 تخفيضات كبرى — لا تفوّتي أقوى العروض في كندة 🔥', cls: 'bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 text-white' },
+                ramadan: { text: '🌙 رمضان مبارك — تقبل الله طاعاتكم وأجمل التشكيلات بانتظاركم 🌙', cls: 'bg-gradient-to-r from-indigo-900 via-slate-800 to-amber-700 text-amber-100' },
+                friday: { text: '🕌 جمعة مباركة — طاب يومكم بكل خير وسعادة 🕌', cls: 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white' }
+            };
+
+            if (mode === 'off') {
+                bar.classList.add('hidden');
+            } else {
+                const cfg = barConfigs[mode];
+                bar.className = `w-full text-center text-xs sm:text-sm font-bold py-2 px-4 shadow-sm z-40 relative ${cfg.cls}`;
+                bar.innerText = customText || cfg.text;
+                bar.classList.remove('hidden');
+            }
+
+            if (mode !== currentActiveMode) {
+                currentActiveMode = mode;
+                startEffectLoop(mode);
+            }
+        }
+
+        function spawnFireworkBurst(palette) {
+            const x = effectsCanvas.width * (0.15 + Math.random() * 0.7);
+            const y = effectsCanvas.height * (0.12 + Math.random() * 0.38);
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            const count = 26;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                const speed = 1.4 + Math.random() * 2.2;
+                effectParticles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 0.95,
+                    decay: 0.008 + Math.random() * 0.006, // تلاشي ناعم بلا وميض
+                    radius: 2.2 + Math.random() * 2,
+                    color
+                });
+            }
+        }
+
+        function spawnAmbientParticle(mode) {
+            const w = effectsCanvas.width;
+            const h = effectsCanvas.height;
+            if (mode === 'ramadan') {
+                effectFloating.push({
+                    type: Math.random() < 0.35 ? 'crescent' : 'star',
+                    x: Math.random() * w,
+                    y: -20,
+                    vy: 0.5 + Math.random() * 0.7,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    size: 10 + Math.random() * 10,
+                    alpha: 0.75 + Math.random() * 0.2,
+                    color: Math.random() < 0.7 ? '#f59e0b' : '#fde047',
+                    rot: Math.random() * Math.PI * 2,
+                    vrot: (Math.random() - 0.5) * 0.015
+                });
+            } else if (mode === 'sale') {
+                effectFloating.push({
+                    type: Math.random() < 0.5 ? 'spark' : 'star',
+                    x: Math.random() * w,
+                    y: -15,
+                    vy: 1.0 + Math.random() * 1.1,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    size: 7 + Math.random() * 7,
+                    alpha: 0.85,
+                    color: ['#f43f5e', '#f59e0b', '#fbbf24', '#ec4899'][Math.floor(Math.random() * 4)],
+                    rot: 0, vrot: 0.02
+                });
+            } else if (mode === 'friday') {
+                effectFloating.push({
+                    type: 'glowdot',
+                    x: Math.random() * w,
+                    y: h + 15,
+                    vy: -(0.45 + Math.random() * 0.65),
+                    vx: (Math.random() - 0.5) * 0.35,
+                    size: 4 + Math.random() * 5,
+                    alpha: 0.55 + Math.random() * 0.25,
+                    color: Math.random() < 0.6 ? '#10b981' : '#fbbf24',
+                    rot: 0, vrot: 0
+                });
+            }
+        }
+
+        function drawStar(ctx, x, y, r, color, alpha, rot) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rot);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                ctx.lineTo(Math.cos((18 + i * 72) * Math.PI / 180) * r, -Math.sin((18 + i * 72) * Math.PI / 180) * r);
+                ctx.lineTo(Math.cos((54 + i * 72) * Math.PI / 180) * (r * 0.45), -Math.sin((54 + i * 72) * Math.PI / 180) * (r * 0.45));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCrescent(ctx, x, y, r, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0.2 * Math.PI, 1.8 * Math.PI, false);
+            ctx.arc(x + r * 0.45, y, r * 0.82, 1.65 * Math.PI, 0.35 * Math.PI, true);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function startEffectLoop(mode) {
+            if (effectAnimId) cancelAnimationFrame(effectAnimId);
+            effectParticles = [];
+            effectFloating = [];
+            effectSpawnTimer = 0;
+            ectx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
+
+            if (mode === 'off') return;
+
+            const palettes = {
+                newyear: ['#fbbf24', '#fef08a', '#f472b6', '#ffffff'],
+                national: ['#16a34a', '#dc2626', '#1f2937', '#ffffff'],
+                eid: ['#ec4899', '#f59e0b', '#06b6d4', '#a855f7']
+            };
+
+            const isFireworkMode = Boolean(palettes[mode]);
+
+            function tick() {
+                ectx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
+                effectSpawnTimer++;
+
+                if (isFireworkMode) {
+                    if (effectSpawnTimer === 1 || effectSpawnTimer % 95 === 0) {
+                        spawnFireworkBurst(palettes[mode]);
+                    }
+                    for (let i = effectParticles.length - 1; i >= 0; i--) {
+                        const p = effectParticles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.025; // جاذبية خفيفة جداً
+                        p.alpha -= p.decay;
+                        if (p.alpha <= 0.01) {
+                            effectParticles.splice(i, 1);
+                            continue;
+                        }
+                        ectx.save();
+                        ectx.globalAlpha = p.alpha;
+                        ectx.fillStyle = p.color;
+                        ectx.shadowBlur = 12;
+                        ectx.shadowColor = p.color;
+                        ectx.beginPath();
+                        ectx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ectx.fill();
+                        ectx.restore();
+                    }
+                } else {
+                    const rate = mode === 'sale' ? 28 : 42;
+                    if (effectSpawnTimer % rate === 0 && effectFloating.length < 28) {
+                        spawnAmbientParticle(mode);
+                    }
+                    for (let i = effectFloating.length - 1; i >= 0; i--) {
+                        const f = effectFloating[i];
+                        f.x += f.vx;
+                        f.y += f.vy;
+                        f.rot += f.vrot;
+                        if (f.y < -40 || f.y > effectsCanvas.height + 40) {
+                            effectFloating.splice(i, 1);
+                            continue;
+                        }
+                        if (f.type === 'crescent') {
+                            drawCrescent(ectx, f.x, f.y, f.size, f.color, f.alpha);
+                        } else if (f.type === 'star') {
+                            drawStar(ectx, f.x, f.y, f.size * 0.65, f.color, f.alpha, f.rot);
+                        } else {
+                            ectx.save();
+                            ectx.globalAlpha = f.alpha;
+                            ectx.fillStyle = f.color;
+                            ectx.shadowBlur = 10;
+                            ectx.shadowColor = f.color;
+                            ectx.beginPath();
+                            ectx.arc(f.x, f.y, f.size * 0.6, 0, Math.PI * 2);
+                            ectx.fill();
+                            ectx.restore();
+                        }
+                    }
+                }
+
+                effectAnimId = requestAnimationFrame(tick);
+            }
+            tick();
+        }
+
+        async function saveEffectSettings() {
+            storeState.effects = {
+                mode: document.getElementById('adminEffectMode').value,
+                autoFriday: document.getElementById('adminAutoFriday').checked,
+                customText: document.getElementById('adminEffectText').value.trim()
+            };
+            await syncStateToGithub();
+        }
+
+        async function disableEffectNow() {
+            storeState.effects = {
+                ...(storeState.effects || {}),
+                mode: 'off',
+                customText: ''
+            };
+            document.getElementById('adminEffectMode').value = 'off';
+            document.getElementById('adminEffectText').value = '';
+            await syncStateToGithub();
+        }
+
+        // ==========================================
+        // روابط صفحات كندة في أسفل الصفحة
+        // ==========================================
+        function getSocialBadgeStyle(platform) {
+            const p = (platform || '').trim();
+            if (p === 'فيسبوك') return { icon: '📘', cls: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' };
+            if (p === 'إنستغرام') return { icon: '📸', cls: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100' };
+            if (p === 'تيك توك') return { icon: '🎵', cls: 'bg-gray-100 text-gray-800 border-gray-300 hover:bg-gray-200' };
+            if (p === 'واتساب') return { icon: '💬', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' };
+            if (p === 'سناب شات') return { icon: '👻', cls: 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100' };
+            if (p === 'تيليجرام') return { icon: '✈️', cls: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100' };
+            if (p === 'يوتيوب') return { icon: '▶️', cls: 'bg-red-50 text-red-700 border-red-200 hover:bg-red-100' };
+            return { icon: '🔗', cls: 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100' };
+        }
+
+        function renderFooterSocialLinks() {
+            const container = document.getElementById('footerSocialLinks');
+            const links = Array.isArray(storeState.socialLinks) ? storeState.socialLinks.filter(l => l && l.url) : [];
+            if (!links.length) {
+                container.innerHTML = '';
+                return;
+            }
+            container.innerHTML = links.map(l => {
+                const st = getSocialBadgeStyle(l.platform);
+                const label = (l.name || l.platform || 'رابط').trim();
+                return `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition ${st.cls}">
+                    <span>${st.icon}</span>
+                    <span>${label}</span>
+                </a>`;
+            }).join('');
+        }
+
+        function renderAdminSocialLinks() {
+            const container = document.getElementById('adminSocialLinksList');
+            const links = Array.isArray(storeState.socialLinks) ? storeState.socialLinks : [];
+            if (!links.length) {
+                container.innerHTML = '<p class="text-xs text-gray-400 text-center py-2">لا توجد روابط مضافة بعد</p>';
+                return;
+            }
+            container.innerHTML = links.map((l, idx) => {
+                const st = getSocialBadgeStyle(l.platform);
+                return `<div class="flex justify-between items-center bg-white p-2 rounded-lg border text-xs gap-2">
+                    <div class="truncate">
+                        <div class="font-bold">${st.icon} ${l.name || l.platform}</div>
+                        <div class="text-[10px] text-gray-400 truncate" dir="ltr">${l.url}</div>
+                    </div>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button onclick="editSocialLinkItem(${idx})" class="bg-blue-50 text-blue-600 font-bold px-2 py-1 rounded">تعديل</button>
+                        <button onclick="deleteSocialLinkItem(${idx})" class="bg-red-50 text-red-600 font-bold px-2 py-1 rounded">حذف</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function editSocialLinkItem(idx) {
+            const item = storeState.socialLinks[idx];
+            if (!item) return;
+            document.getElementById('editSocialIndex').value = idx;
+            document.getElementById('socialPlatformInput').value = item.platform || 'أخرى';
+            document.getElementById('socialNameInput').value = item.name || '';
+            document.getElementById('socialUrlInput').value = item.url || '';
+            document.getElementById('socialFormTitle').innerText = '✏️ تعديل الرابط المحدد';
+            document.getElementById('cancelSocialEditBtn').classList.remove('hidden');
+        }
+
+        function resetSocialForm() {
+            document.getElementById('editSocialIndex').value = -1;
+            document.getElementById('socialPlatformInput').value = 'فيسبوك';
+            document.getElementById('socialNameInput').value = '';
+            document.getElementById('socialUrlInput').value = '';
+            document.getElementById('socialFormTitle').innerText = '➕ إضافة رابط جديد';
+            document.getElementById('cancelSocialEditBtn').classList.add('hidden');
+        }
+
+        async function saveSocialLinkItem() {
+            const idx = Number(document.getElementById('editSocialIndex').value);
+            const platform = document.getElementById('socialPlatformInput').value;
+            const name = document.getElementById('socialNameInput').value.trim() || platform;
+            let url = document.getElementById('socialUrlInput').value.trim();
+
+            if (!url) return alert('الرجاء إدخال رابط الصفحة');
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+            storeState.socialLinks = Array.isArray(storeState.socialLinks) ? storeState.socialLinks : [];
+            if (idx >= 0 && idx < storeState.socialLinks.length) {
+                storeState.socialLinks[idx] = { platform, name, url };
+            } else {
+                storeState.socialLinks.push({ platform, name, url });
+            }
+            resetSocialForm();
+            await syncStateToGithub();
+        }
+
+        async function deleteSocialLinkItem(idx) {
+            if (!confirm('حذف هذا الرابط؟')) return;
+            storeState.socialLinks.splice(idx, 1);
+            await syncStateToGithub();
         }
 
         function setupPromoSlider() {
@@ -664,6 +1118,7 @@
                 renderAdminProducts();
                 renderAdminCategories();
                 renderAdminPromoList();
+                renderAdminSocialLinks();
                 alert('تم الحفظ والنشر بنجاح!');
             } catch (e) {
                 console.error(e);
@@ -983,14 +1438,17 @@
 
         function switchAdminTab(tab) {
             const isProd = tab === 'products';
+            const isEff = tab === 'effects';
+            const isSet = tab === 'settings';
             document.getElementById('adminTabProducts').classList.toggle('hidden', !isProd);
-            document.getElementById('adminTabSettings').classList.toggle('hidden', isProd);
-            document.getElementById('tabProductsBtn').className = isProd
-                ? 'bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition'
-                : 'text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition';
-            document.getElementById('tabSettingsBtn').className = !isProd
-                ? 'bg-pink-600 text-white py-2 rounded-lg text-xs font-bold transition'
-                : 'text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-xs font-bold transition';
+            document.getElementById('adminTabEffects').classList.toggle('hidden', !isEff);
+            document.getElementById('adminTabSettings').classList.toggle('hidden', !isSet);
+
+            const activeCls = 'bg-pink-600 text-white py-2 rounded-lg text-[11px] font-bold transition';
+            const idleCls = 'text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition';
+            document.getElementById('tabProductsBtn').className = isProd ? activeCls : idleCls;
+            document.getElementById('tabEffectsBtn').className = isEff ? activeCls : idleCls;
+            document.getElementById('tabSettingsBtn').className = isSet ? activeCls : idleCls;
         }
 
         function openAdminModal() {
@@ -998,6 +1456,14 @@
             document.getElementById('adminWhatsapp').value = storeState.whatsapp;
             document.getElementById('adminBannerTitle').value = storeState.banner.title;
             document.getElementById('adminBannerDesc').value = storeState.banner.desc;
+
+            // Load effects & social settings
+            document.getElementById('adminEffectMode').value = storeState.effects?.mode || 'off';
+            document.getElementById('adminAutoFriday').checked = storeState.effects?.autoFriday !== false;
+            document.getElementById('adminEffectText').value = storeState.effects?.customText || '';
+            resetSocialForm();
+            renderAdminSocialLinks();
+
             populateCategorySelects();
             renderAdminCategories();
             renderAdminProducts();
@@ -1031,7 +1497,7 @@
             `).join('');
         }
 
-        // Render Storefront (Search, Filter, Sort, Pagination 40/page, 2/row)
+        // Render Storefront
         function selectSize(prodId, size) {
             selectedSizes[prodId] = size;
             const container = document.getElementById(`sizes-${prodId}`);
