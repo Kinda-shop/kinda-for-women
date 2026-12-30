@@ -483,6 +483,28 @@
     "title": "تشكيلة الموسم الشتوي الجديدة",
     "desc": "كل يوم جديد ❤"
   },
+  "effects": {
+    "mode": "newyear",
+    "autoFriday": true,
+    "customText": "كل عام وانتم بخير 2027 !"
+  },
+  "socialLinks": [
+    {
+      "platform": "فيسبوك",
+      "name": "فيسبوك",
+      "url": "https://facebook.com"
+    },
+    {
+      "platform": "إنستغرام",
+      "name": "إنستغرام",
+      "url": "https://www.instagram.com/kindaforwomen"
+    },
+    {
+      "platform": "تيك توك",
+      "name": "تيك توك",
+      "url": "https://tiktok.com"
+    }
+  ],
   "logoUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/logo.png",
   "iconUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/app_icon.jpg",
   "fbOgUrl": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/og-image.png"
