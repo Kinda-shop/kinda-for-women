@@ -197,13 +197,15 @@
       "desc": "اللون ابيض - الكرز شامل البلوزة ايضاً",
       "sizes": [
         "L",
-        "XL",
         "XXL"
       ],
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795427042269_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795427042269_0.jpg"
-      ]
+      ],
+      "category": "",
+      "lowStock": false,
+      "outOfStock": false
     },
     {
       "id": 1795546269686,
