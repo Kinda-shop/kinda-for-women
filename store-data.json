@@ -1,10 +1,15 @@
 {
+  "bgColor": "#fdf2f8",
   "categories": [
     "عبايات 🧕🏻",
     "بلايز 👚",
     "سليبرات 🩰",
     "المنزل 🏠"
   ],
+  "categoryIcons": {
+    "عبايات 🧕🏻": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672834595.png"
+  },
+  "emptyCategoryImage": "",
   "promoSlides": [
     "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926161948_0.png",
     "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926796129_0.png",
@@ -12,6 +17,7 @@
     "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926805685_2.jpg",
     "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926811069_3.jpg"
   ],
+  "promoSlides2": [],
   "products": [
     {
       "id": 1795207515932,
@@ -488,13 +494,23 @@
   "pin": "5547",
   "banner": {
     "title": "تشكيلة الموسم الشتوي الجديدة",
-    "desc": "قريبا .. أصناف جديدة !"
+    "desc": "قريبا .. أصناف جديدة !",
+    "fallingWord": "تشكيلة شتوية"
   },
   "effects": {
     "mode": "newyear",
     "autoFriday": true,
-    "customText": "كل عام وانتم بخير - رأس السنة - 2027 !"
+    "customText": "كل عام وانتم بخير - رأس السنة - 2027 !",
+    "topPhrases": [
+      "✨ كل عام وأنتم بخير — عام سعيد من متجر كندة ✨"
+    ]
   },
+  "newsTicker": {
+    "bgColor": "#ec4899",
+    "dotColor": "#fde047",
+    "phrases": []
+  },
+  "vouchers": [],
   "socialLinks": [
     {
       "platform": "فيسبوك",
