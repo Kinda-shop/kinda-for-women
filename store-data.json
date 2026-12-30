@@ -484,9 +484,9 @@
     "desc": "كل يوم جديد ❤"
   },
   "effects": {
-    "mode": "eid",
+    "mode": "newyear",
     "autoFriday": true,
-    "customText": "كل عام وانتم بخير 2027 !"
+    "customText": "كل عام وانتم بخير - رأس السنة - 2027 !"
   },
   "socialLinks": [
     {
