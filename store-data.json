@@ -88,9 +88,9 @@
       "category": "",
       "lowStock": false,
       "outOfStock": false,
-      "saleEnabled": true,
-      "discountPct": 30,
-      "salePrice": 35
+      "saleEnabled": false,
+      "discountPct": 92,
+      "salePrice": 0
     },
     {
       "id": 1795295263889,
