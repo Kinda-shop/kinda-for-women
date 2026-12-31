@@ -81,7 +81,7 @@
     <canvas id="effectsCanvas"></canvas>
 
     <!-- 15: شريط المناسبة العلوي المتحرك -->
-    <div id="occasionBannerBar" class="hidden w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container">
+    <div id="occasionBannerBar" class="hidden w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container pointer-events-none select-none">
         <div id="occasionMarqueeTrack" class="marquee-track"></div>
     </div>
 
@@ -166,14 +166,14 @@
             </div>
         </div>
 
-        <!-- 6 & 7: News Ticker Bar (seamless + optional sticky) -->
-        <div id="newsTickerBar" class="hidden w-full overflow-hidden rounded-xl shadow-sm mb-4 py-2 text-xs sm:text-sm font-bold text-white marquee-container z-30" style="background-color:#ec4899;">
+        <!-- 6 & 7: News Ticker Bar (seamless + optional sticky + non-clickable) -->
+        <div id="newsTickerBar" class="hidden w-full overflow-hidden rounded-xl shadow-sm mb-4 py-2 text-xs sm:text-sm font-bold text-white marquee-container z-30 pointer-events-none select-none" style="background-color:#ec4899;">
             <div id="newsTickerTrack" class="marquee-track"></div>
         </div>
 
-        <!-- 1: Categories (Large icons + label underneath) & Price Sort -->
+        <!-- 1: Categories (Portrait rectangles + label outside underneath) & Price Sort -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-pink-100 mb-6 space-y-2.5">
-            <div id="categoryChips" class="flex gap-2.5 overflow-x-auto pb-1.5 no-scrollbar items-stretch"></div>
+            <div id="categoryChips" class="flex gap-2.5 overflow-x-auto pb-1.5 no-scrollbar items-start"></div>
             <div class="flex justify-start items-center pt-1.5 border-t border-pink-50">
                 <select id="priceSortSelect" onchange="currentPage = 1; renderProducts();" class="p-1.5 px-2.5 bg-pink-50/60 border border-pink-200 rounded-lg text-xs font-bold text-gray-700 focus:outline-none focus:border-pink-500 w-auto min-w-[160px] max-w-[200px]">
                     <option value="default">الترتيب: الافتراضي</option>
@@ -760,8 +760,8 @@
             categories: ['بجامات', 'بلايز', 'أطفال'],
             categoryIcons: {},
             emptyCategoryImage: '',
-            promoSlides: [], // يدعم string أو { image, productId }
-            promoSlides2: [], // [{ image, productId }]
+            promoSlides: [],
+            promoSlides2: [],
             products: [
                 { id: 1, name: 'فستان أنيق مميز', price: 120, category: 'بلايز', sizes: ['S', 'M', 'L'], outOfStock: false, image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500' },
                 { id: 2, name: 'طقم شتوي راقي', price: 150, category: 'بجامات', sizes: ['M'], outOfStock: false, image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500' }
@@ -830,7 +830,6 @@
             return Number(p.price || 0);
         }
 
-        // 9: النزول التلقائي للمنتجات عند البحث
         let searchScrollTimer = null;
         function handleSearchInput() {
             currentPage = 1;
@@ -849,7 +848,6 @@
             }, 120);
         }
 
-        // Favorites logic
         function saveFavorites() {
             localStorage.setItem('kinda_favorites', JSON.stringify(favorites));
             updateFavBadge();
@@ -969,7 +967,6 @@
             document.getElementById('bannerTitle').innerText = storeState.banner.title;
             document.getElementById('bannerDesc').innerText = storeState.banner.desc;
 
-            // 8: خلفية مربع تشكيلة الموسم
             const seasonEl = document.getElementById('seasonBanner');
             const bgFrom = storeState.banner?.bgFrom || '#f472b6';
             const bgTo = storeState.banner?.bgTo || '#ec4899';
@@ -1014,7 +1011,6 @@
             container.innerHTML = html;
         }
 
-        // 6 & 7: شريط الأخبار المتصل (سرعة ثابتة بطيئة) + تثبيت اختياري
         function applySeamlessMarquee(trackEl, itemsHtml, separatorHtml, pxPerSec = 38) {
             const single = `<div class="inline-flex items-center">${itemsHtml}${separatorHtml}</div>`;
             trackEl.innerHTML = single + single;
@@ -1110,7 +1106,7 @@
             if (mode === 'off') bar.classList.add('hidden');
             else {
                 const cfg = barConfigs[mode];
-                bar.className = `w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container ${cfg.cls}`;
+                bar.className = `w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container pointer-events-none select-none ${cfg.cls}`;
                 const phrases = (storeState.effects?.topPhrases || []).filter(Boolean);
                 const list = phrases.length ? phrases : [cfg.text];
                 const sep = '<span class="mx-6">✦</span>';
@@ -1389,7 +1385,6 @@
         }
         async function deleteSocialLinkItem(idx) { if (!confirm('حذف هذا الرابط؟')) return; storeState.socialLinks.splice(idx, 1); await syncStateToGithub(); }
 
-        // 2: Promo Slider #1 (with product link)
         function setupPromoSlider() {
             clearInterval(promoTimer);
             const slides = normalizePromo1Slides();
@@ -1481,7 +1476,7 @@
             if (p2sel) p2sel.innerHTML = pOpts;
         }
 
-        // 1: أيقونات الفئات كبيرة والاسم تحتها
+        // 1 (معدّل): مربع الفئة مستطيل بالطول، الصورة على كامل المربع، والاسم تحته (خارجه)
         function renderCategoryChips() {
             const container = document.getElementById('categoryChips');
             const cats = ['ALL', ...(storeState.categories || [])];
@@ -1490,10 +1485,13 @@
                 const label = cat === 'ALL' ? 'الكل' : cat;
                 const active = selectedCategory === cat;
                 const iconUrl = cat !== 'ALL' ? icons[cat] : '';
-                const iconHtml = iconUrl
-                    ? `<img src="${iconUrl}" class="w-12 h-12 rounded-2xl object-cover border ${active ? 'border-white/70' : 'border-pink-200'} shadow-sm">`
-                    : `<span class="w-12 h-12 rounded-2xl ${active ? 'bg-white/20 text-white' : 'bg-pink-100 text-pink-600'} flex items-center justify-center text-xl shadow-sm">${cat === 'ALL' ? '✨' : '🏷️'}</span>`;
-                return `<button onclick="selectedCategory='${cat}'; currentPage=1; renderCategoryChips(); renderProducts();" class="flex flex-col items-center justify-center gap-1.5 min-w-[76px] px-3 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition flex-shrink-0 ${active ? 'bg-pink-600 text-white shadow-sm' : 'bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100'}">${iconHtml}<span class="leading-tight">${label}</span></button>`;
+                const boxHtml = iconUrl
+                    ? `<div class="w-16 h-24 rounded-2xl overflow-hidden border-2 ${active ? 'border-pink-600 ring-2 ring-pink-300' : 'border-pink-200'} shadow-sm"><img src="${iconUrl}" alt="${label}" class="w-full h-full object-cover"></div>`
+                    : `<div class="w-16 h-24 rounded-2xl overflow-hidden border-2 ${active ? 'border-pink-600 bg-pink-600 text-white ring-2 ring-pink-300' : 'border-pink-200 bg-pink-50 text-pink-600'} flex items-center justify-center text-2xl shadow-sm">${cat === 'ALL' ? '✨' : '🏷️'}</div>`;
+                return `<button type="button" onclick="selectedCategory='${cat}'; currentPage=1; renderCategoryChips(); renderProducts();" class="flex flex-col items-center gap-1.5 flex-shrink-0 group focus:outline-none">
+                    ${boxHtml}
+                    <span class="text-xs font-bold leading-tight whitespace-nowrap px-1.5 py-0.5 rounded-full transition ${active ? 'bg-pink-600 text-white' : 'text-gray-700 group-hover:text-pink-600'}">${label}</span>
+                </button>`;
             }).join('');
         }
 
@@ -1546,7 +1544,6 @@
             `).join('');
         }
 
-        // 5: رفع وحذف صورة الفئات الفارغة
         function updateEmptyCatDeleteBtn() {
             const btn = document.getElementById('deleteEmptyCatBtn');
             if (btn) btn.classList.toggle('hidden', !storeState.emptyCategoryImage);
@@ -1974,7 +1971,6 @@
                     ? `<div class="flex items-center gap-1.5"><span class="text-rose-600 font-black text-xs">${p.salePrice} شيقل</span><span class="text-gray-400 line-through text-[10px]">${p.price}</span></div>`
                     : `<p class="text-pink-600 font-bold text-xs">${p.price} شيقل</p>`;
 
-                // 3: وسم المفضلة بجانب (إضافة للسلة) بمساحة صغيرة
                 const actionHtml = isOut
                     ? `<button disabled class="w-full bg-gray-300 text-gray-600 text-xs font-bold py-2 rounded-xl cursor-not-allowed">انتهى المخزون</button>`
                     : `<div class="flex items-center gap-1.5">
@@ -2083,7 +2079,6 @@
                 return;
             }
 
-            // 10: تفاصيل المنتج في السلة
             container.innerHTML = cart.map(item => `
                 <div class="flex justify-between items-start py-2.5 text-sm gap-2">
                     <div>
@@ -2127,7 +2122,6 @@
             if (notes) text += `📝 *ملاحظات:* ${notes}%0A`;
             if (appliedVoucher) text += `🎟️ *قسيمة كندة الشّرائية:* ${appliedVoucher.code} (خصم ${voucherAmt} شيقل)%0A`;
             text += `%0A📦 *المنتجات:*%0A`;
-            // 10: تفاصيل المنتج في نص الطلب المرسل للواتس
             cart.forEach(item => {
                 const details = [
                     item.category ? `الفئة: ${item.category}` : '',
@@ -2138,7 +2132,9 @@
                 if (details) text += ` (${details})`;
                 text += `%0A`;
             });
-            text += `%0A💰 *المجموع الفرعي:* ${sub} شيقل%0A🚚 *التوصيل:* ${delivery === 0 ? 'مجاني' : delivery + ' شيقل'}%0A✅ *الإجمالي النهائي: ${grand} شيقل*`;
+            text += `%0A💰 *المجموع الفرعي:* ${sub} شيقل%0A`;
+            if (appliedVoucher) text += `🎟️ *خصم قسيمة كندة الشّرائية (${appliedVoucher.code}):* -${voucherAmt} شيقل%0A`;
+            text += `🚚 *التوصيل:* ${delivery === 0 ? 'مجاني' : delivery + ' شيقل'}%0A✅ *الإجمالي النهائي: ${grand} شيقل*`;
             window.open(`https://wa.me/${storeState.whatsapp}?text=${text}`, '_blank');
         }
 
