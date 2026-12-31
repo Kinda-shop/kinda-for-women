@@ -743,9 +743,6 @@
         const DATA_FILE = 'store-data.json';
         const ALL_SIZES = ['One Size', 'S', 'M', 'L', 'XL', 'XXL'];
         const PAGE_SIZE = 40;
-        // الصق هنا رابط Google Apps Script بعد النشر (Deploy -> Web app URL)
-        const VOUCHER_API_URL = 'https://script.google.com/macros/s/AKfycbx7YdNmHYIVq9894E15AiRMZYs1BRNenBuIDZhIo2SOvU21HvFa4x_Dc0OUE75W8wT3xQ/exec
-';
 
         const SPECTRUM_64 = [
             '#fdf2f8','#fce7f3','#fbcfe8','#f9a8d4','#f472b6','#ec4899','#db2777','#be185d',
@@ -1286,40 +1283,9 @@
         }
         async function deleteVoucher(i) { if (!confirm('حذف هذه القسيمة؟')) return; storeState.vouchers.splice(i, 1); await syncStateToGithub(); }
 
-        async function applyVoucherCode() {
+        function applyVoucherCode() {
             const code = document.getElementById('voucherCodeInput').value.trim().toUpperCase();
             const msg = document.getElementById('voucherStatusMsg');
-            if (!code) return;
-
-            if (VOUCHER_API_URL && !VOUCHER_API_URL.includes('PUT_YOUR_DEPLOYMENT_ID_HERE')) {
-                msg.innerText = '⏳ جاري التحقق من صلاحية القسيمة...';
-                msg.className = 'text-[11px] font-bold text-blue-600 block';
-                try {
-                    const res = await fetch(`${VOUCHER_API_URL}?action=check&code=${encodeURIComponent(code)}&t=${Date.now()}`);
-                    const data = await res.json();
-                    if (!data.ok) {
-                        appliedVoucher = null;
-                        msg.innerText = '❌ ' + (data.message || 'كود القسيمة غير صحيح');
-                        msg.className = 'text-[11px] font-bold text-red-600 block';
-                        document.getElementById('removeVoucherBtn').classList.add('hidden');
-                        renderCart();
-                        return;
-                    }
-                    appliedVoucher = { code: data.code, amount: Number(data.amount), expiry: data.expiry || '' };
-                    msg.innerText = `✅ تم تطبيق قسيمة بقيمة ${appliedVoucher.amount} شيقل`;
-                    msg.className = 'text-[11px] font-bold text-emerald-600 block';
-                    document.getElementById('removeVoucherBtn').classList.remove('hidden');
-                    renderCart();
-                    return;
-                } catch (err) {
-                    appliedVoucher = null;
-                    msg.innerText = '❌ تعذّر الاتصال بنظام القسائم، حاول مرة أخرى';
-                    msg.className = 'text-[11px] font-bold text-red-600 block';
-                    renderCart();
-                    return;
-                }
-            }
-
             const v = (storeState.vouchers || []).find(x => x.code.toUpperCase() === code);
             if (!v) {
                 appliedVoucher = null;
@@ -1510,7 +1476,7 @@
             if (p2sel) p2sel.innerHTML = pOpts;
         }
 
-        // مربع الفئة مستطيل بالطول، الصورة على كامل المربع، والاسم تحته (يشمل فئة "الكل")
+        // 1 (معدّل): مربع الفئة مستطيل بالطول، الصورة على كامل المربع، والاسم تحته (خارجه)
         function renderCategoryChips() {
             const container = document.getElementById('categoryChips');
             const cats = ['ALL', ...(storeState.categories || [])];
@@ -1518,7 +1484,7 @@
             container.innerHTML = cats.map(cat => {
                 const label = cat === 'ALL' ? 'الكل' : cat;
                 const active = selectedCategory === cat;
-                const iconUrl = icons[cat] || '';
+                const iconUrl = cat !== 'ALL' ? icons[cat] : '';
                 const boxHtml = iconUrl
                     ? `<div class="w-16 h-24 rounded-2xl overflow-hidden border-2 ${active ? 'border-pink-600 ring-2 ring-pink-300' : 'border-pink-200'} shadow-sm"><img src="${iconUrl}" alt="${label}" class="w-full h-full object-cover"></div>`
                     : `<div class="w-16 h-24 rounded-2xl overflow-hidden border-2 ${active ? 'border-pink-600 bg-pink-600 text-white ring-2 ring-pink-300' : 'border-pink-200 bg-pink-50 text-pink-600'} flex items-center justify-center text-2xl shadow-sm">${cat === 'ALL' ? '✨' : '🏷️'}</div>`;
@@ -1562,19 +1528,7 @@
         }
         function renderAdminCategories() {
             const icons = storeState.categoryIcons || {};
-            const allIcon = icons['ALL'] || '';
-            const allRow = `
-                <div class="flex items-center justify-between bg-pink-100/60 p-2 rounded-lg border border-pink-200 text-xs gap-2 mb-1">
-                    <div class="flex items-center gap-2 min-w-0">
-                        ${allIcon ? `<img src="${allIcon}" class="w-6 h-6 rounded-full object-cover border">` : `<span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[10px]">✨</span>`}
-                        <span class="font-black text-pink-700 truncate">الكل (الفئة الرئيسية)</span>
-                    </div>
-                    <div class="flex items-center gap-1 flex-shrink-0">
-                        <label class="bg-white text-pink-600 border border-pink-200 px-2 py-1 rounded cursor-pointer font-bold">صورة<input type="file" accept="image/*" class="hidden" onchange="uploadCategoryIcon('ALL', this)"></label>
-                    </div>
-                </div>
-            `;
-            const listHtml = storeState.categories.map((c, idx) => `
+            document.getElementById('adminCategoriesList').innerHTML = storeState.categories.map((c, idx) => `
                 <div class="flex items-center justify-between bg-white p-2 rounded-lg border border-pink-100 text-xs gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         ${icons[c] ? `<img src="${icons[c]}" class="w-6 h-6 rounded-full object-cover border">` : `<span class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px]">🏷️</span>`}
@@ -1588,7 +1542,6 @@
                     </div>
                 </div>
             `).join('');
-            document.getElementById('adminCategoriesList').innerHTML = allRow + listHtml;
         }
 
         function updateEmptyCatDeleteBtn() {
@@ -2151,7 +2104,7 @@
             document.getElementById('grandTotal').innerText = grand + ' شيقل';
         }
 
-        async function sendOrderWhatsApp() {
+        function sendOrderWhatsApp() {
             const name = document.getElementById('customerName').value.trim();
             const phone = document.getElementById('customerPhone').value.trim();
             const address = document.getElementById('customerAddress').value.trim();
@@ -2161,29 +2114,6 @@
 
             if (!name || !phone || !address) return alert('الرجاء إدخال الاسم، رقم الهاتف، وعنوان التوصيل');
             if (!cart.length) return alert('السلة فارغة');
-
-            if (appliedVoucher && VOUCHER_API_URL && !VOUCHER_API_URL.includes('PUT_YOUR_DEPLOYMENT_ID_HERE')) {
-                try {
-                    const res = await fetch(VOUCHER_API_URL, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
-                            action: 'redeem',
-                            code: appliedVoucher.code,
-                            customer: `${name} - ${phone}`
-                        })
-                    });
-                    const data = await res.json();
-                    if (!data.ok) {
-                        alert(data.message || 'تم استخدام هذه القسيمة الشرائية مسبقاً');
-                        removeVoucherCode();
-                        return;
-                    }
-                } catch (err) {
-                    alert('تعذّر التحقق من القسيمة الشرائية قبل إرسال الطلب، حاول مرة أخرى.');
-                    return;
-                }
-            }
 
             const areaText = reg === 'interior' ? `الداخل (${town || 'غير محدد'}) - توصيل ${delivery} شيقل` : (cityChoice === 'nablus' ? 'الضفة الغربية - نابلس (مجاني)' : `الضفة الغربية - بقية المدن (${delivery === 0 ? 'مجاني' : delivery + ' شيقل'})`);
 
@@ -2205,8 +2135,6 @@
             text += `%0A💰 *المجموع الفرعي:* ${sub} شيقل%0A`;
             if (appliedVoucher) text += `🎟️ *خصم قسيمة كندة الشّرائية (${appliedVoucher.code}):* -${voucherAmt} شيقل%0A`;
             text += `🚚 *التوصيل:* ${delivery === 0 ? 'مجاني' : delivery + ' شيقل'}%0A✅ *الإجمالي النهائي: ${grand} شيقل*`;
-
-            if (appliedVoucher) removeVoucherCode();
             window.open(`https://wa.me/${storeState.whatsapp}?text=${text}`, '_blank');
         }
 
