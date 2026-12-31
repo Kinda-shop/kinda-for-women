@@ -525,7 +525,7 @@
   "newsTicker": {
     "bgColor": "#25373d",
     "dotColor": "#820808",
-    "sticky": false,
+    "sticky": true,
     "phrases": [
       "إضافة منتجات منوعة قريباً ،،",
       "كندة | Kinda",
