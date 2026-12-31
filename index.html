@@ -36,16 +36,17 @@
             pointer-events: none;
             z-index: 35;
         }
-        /* حركة الشريط الإخباري العلوي وشريط العبارات لليمين */
-        @keyframes marqueeRight {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
+        /* حركة الشريط الإخباري العلوي وشريط العبارات المتصلة */
+        @keyframes marqueeSeamless {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
         }
         .marquee-track {
             display: inline-flex;
             align-items: center;
             white-space: nowrap;
-            animation: marqueeRight 22s linear infinite;
+            width: max-content;
+            animation: marqueeSeamless var(--marquee-duration, 36s) linear infinite;
             will-change: transform;
         }
         .marquee-container:hover .marquee-track {
@@ -79,13 +80,13 @@
     <!-- طبقة التأثيرات والألعاب النارية -->
     <canvas id="effectsCanvas"></canvas>
 
-    <!-- 15: شريط المناسبة العلوي المتحرك لليمين -->
+    <!-- 15: شريط المناسبة العلوي المتحرك -->
     <div id="occasionBannerBar" class="hidden w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container">
-        <div id="occasionMarqueeTrack" class="marquee-track gap-6 px-4"></div>
+        <div id="occasionMarqueeTrack" class="marquee-track"></div>
     </div>
 
-    <!-- Header (مع 5: زر المفضلة و 17: البحث بجانب الشعار) -->
-    <header class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-40">
+    <!-- Header -->
+    <header id="mainHeader" class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-40">
         <div class="max-w-4xl mx-auto px-3 py-2.5 flex justify-between items-center gap-2">
             <!-- Logo Area -->
             <div class="flex items-center flex-shrink-0 cursor-pointer" onclick="selectedCategory='ALL'; currentPage=1; renderCategoryChips(); renderProducts(); window.scrollTo({top:0,behavior:'smooth'});">
@@ -99,15 +100,17 @@
                 </div>
             </div>
 
-            <!-- 17: مربع البحث الثابت بجانب الشعار -->
+            <!-- مربع البحث الثابت بجانب الشعار -->
             <div class="flex-1 min-w-0 max-w-xs sm:max-w-sm">
-                <input type="text" id="searchInput" oninput="currentPage = 1; renderProducts();" placeholder="🔍 ابحث عن منتج، لون، فئة..." class="w-full py-1.5 px-3 bg-pink-50/70 border border-pink-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-pink-500 transition">
+                <input type="text" id="searchInput" oninput="handleSearchInput()" placeholder="🔍 ابحث عن منتج، لون، فئة..." class="w-full py-1.5 px-3 bg-pink-50/70 border border-pink-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-pink-500 transition">
             </div>
 
             <div class="flex items-center gap-1.5 flex-shrink-0">
-                <!-- 5: Favorites Button -->
+                <!-- 4: أيقونة المفضلة الاحترافية في رأس الصفحة -->
                 <button onclick="openFavoritesModal()" class="relative bg-pink-50 hover:bg-pink-100 text-pink-600 p-2 rounded-xl border border-pink-200 transition" title="المفضلة">
-                    <span class="text-base leading-none block">❤️</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
                     <span id="favBadge" class="absolute -top-1.5 -left-1.5 bg-rose-500 text-white text-[10px] font-black min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow">0</span>
                 </button>
 
@@ -133,9 +136,9 @@
     <!-- Main Content -->
     <main class="max-w-4xl mx-auto px-4 py-5 flex-grow w-full relative z-10">
 
-        <!-- 6: Auto-Rotating Promo Slider #1 (with gentle snow canvas) -->
+        <!-- 2: Auto-Rotating Promo Slider #1 (with gentle snow canvas + product links) -->
         <div id="promoSlider" class="relative h-44 sm:h-48 rounded-2xl overflow-hidden shadow-md mb-4 bg-pink-200 border border-pink-100">
-            <img id="promoSliderImg" src="" alt="عروض كندة" class="w-full h-full object-cover hidden transition-opacity duration-500">
+            <img id="promoSliderImg" src="" alt="عروض كندة" onclick="handlePromo1Click()" class="w-full h-full object-cover hidden transition-opacity duration-500">
             <div id="promoSliderPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-pink-700 bg-gradient-to-r from-pink-100 to-rose-100 p-4 text-center">
                 <span class="text-sm font-bold">المساحة الدعائية العلوية</span>
                 <span class="text-xs text-pink-500 mt-1">أضف صوراً من لوحة التحكم لتتنقل تلقائياً</span>
@@ -144,15 +147,15 @@
             <div id="promoDots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20"></div>
         </div>
 
-        <!-- 16: Auto-Rotating Promo Slider #2 (with optional product link) -->
+        <!-- Auto-Rotating Promo Slider #2 (with optional product link) -->
         <div id="promoSlider2Wrap" class="hidden relative h-40 sm:h-44 rounded-2xl overflow-hidden shadow-md mb-4 bg-pink-100 border border-pink-100">
             <img id="promoSlider2Img" src="" alt="عروض خاصة" onclick="handlePromo2Click()" class="w-full h-full object-cover hidden transition-opacity duration-500">
             <canvas id="promoSnowCanvas2" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
             <div id="promoDots2" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20"></div>
         </div>
 
-        <!-- 19: Hero / Season Section (with falling words effect) -->
-        <div id="seasonBanner" class="bg-gradient-to-r from-pink-400 to-pink-500 rounded-2xl p-6 text-white text-center shadow-md mb-4 relative overflow-hidden">
+        <!-- 8: Hero / Season Section (with custom background + falling words effect) -->
+        <div id="seasonBanner" class="rounded-2xl p-6 text-white text-center shadow-md mb-4 relative overflow-hidden" style="background: linear-gradient(to right, #f472b6, #ec4899);">
             <div id="seasonFallingWords" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
             <div class="relative z-10">
                 <h2 id="bannerTitle" class="text-2xl font-black mb-2">تشكيلة الموسم الجديدة</h2>
@@ -163,15 +166,15 @@
             </div>
         </div>
 
-        <!-- 7: News Ticker Bar (between Season Banner and Categories) -->
-        <div id="newsTickerBar" class="hidden w-full overflow-hidden rounded-xl shadow-sm mb-4 py-2 text-xs sm:text-sm font-bold text-white marquee-container" style="background-color:#ec4899;">
+        <!-- 6 & 7: News Ticker Bar (seamless + optional sticky) -->
+        <div id="newsTickerBar" class="hidden w-full overflow-hidden rounded-xl shadow-sm mb-4 py-2 text-xs sm:text-sm font-bold text-white marquee-container z-30" style="background-color:#ec4899;">
             <div id="newsTickerTrack" class="marquee-track"></div>
         </div>
 
-        <!-- Categories & 18: Price Sort below categories with compact width -->
+        <!-- 1: Categories (Large icons + label underneath) & Price Sort -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-pink-100 mb-6 space-y-2.5">
-            <div id="categoryChips" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar items-center"></div>
-            <div class="flex justify-start items-center pt-1 border-t border-pink-50">
+            <div id="categoryChips" class="flex gap-2.5 overflow-x-auto pb-1.5 no-scrollbar items-stretch"></div>
+            <div class="flex justify-start items-center pt-1.5 border-t border-pink-50">
                 <select id="priceSortSelect" onchange="currentPage = 1; renderProducts();" class="p-1.5 px-2.5 bg-pink-50/60 border border-pink-200 rounded-lg text-xs font-bold text-gray-700 focus:outline-none focus:border-pink-500 w-auto min-w-[160px] max-w-[200px]">
                     <option value="default">الترتيب: الافتراضي</option>
                     <option value="low-high">السعر: الأقل للأعلى</option>
@@ -181,7 +184,7 @@
         </div>
 
         <!-- Products Grid (Strictly 2 items per row) -->
-        <div class="flex justify-between items-center mb-4">
+        <div id="productsSectionHeader" class="flex justify-between items-center mb-4 scroll-mt-28">
             <h3 class="text-lg font-bold text-gray-800 border-r-4 border-pink-500 pr-2">المنتجات المتوفرة</h3>
             <span id="productsCountLabel" class="text-xs text-gray-500"></span>
         </div>
@@ -192,7 +195,7 @@
         <!-- Pagination -->
         <div id="paginationBar" class="flex justify-center items-center gap-2 mb-6 flex-wrap"></div>
 
-        <!-- 11: Back to Top Button -->
+        <!-- Back to Top Button -->
         <div class="flex justify-center mb-6">
             <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="inline-flex items-center gap-2 bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 font-bold text-xs px-5 py-2.5 rounded-full shadow-sm transition">
                 <span>⬆️</span>
@@ -207,7 +210,7 @@
         <div>جميع الحقوق محفوظة © Kinda for women 2026</div>
     </footer>
 
-    <!-- 5: Favorites Modal -->
+    <!-- Favorites Modal -->
     <div id="favoritesModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeFavoritesModal()">
         <div class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
             <div class="px-4 py-3 border-b flex justify-between items-center bg-pink-50/70">
@@ -227,7 +230,7 @@
             </div>
 
             <div class="p-5 flex-grow space-y-5">
-                <!-- 14: Free Delivery / 200 ILS Counter -->
+                <!-- Free Delivery / 200 ILS Counter -->
                 <div id="deliveryProgressWrap" class="bg-gradient-to-r from-pink-50 to-amber-50 border border-pink-200 rounded-xl p-3 space-y-1.5">
                     <div id="deliveryProgressText" class="text-xs font-bold text-gray-700 text-center"></div>
                     <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-pink-100">
@@ -239,7 +242,7 @@
                     <p class="text-gray-400 text-sm py-2">السلة فارغة حالياً</p>
                 </div>
 
-                <!-- 9: Voucher / Coupon Code Section -->
+                <!-- Voucher / Coupon Code Section -->
                 <div class="bg-pink-50/70 p-3.5 rounded-xl border border-pink-200 space-y-2">
                     <label class="block text-xs font-bold text-pink-700">🎟️ كود قسيمة كندة الشّرائية (إن توفرت):</label>
                     <div class="flex gap-2">
@@ -269,7 +272,7 @@
                     </div>
                 </div>
 
-                <!-- Checkout Form (13: West Bank vs Interior) -->
+                <!-- Checkout Form -->
                 <div class="space-y-3 bg-pink-50/60 p-4 rounded-2xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700">معلومات التوصيل</h4>
                     <input type="text" id="customerName" placeholder="الاسم الكامل" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500">
@@ -314,15 +317,16 @@
                     <textarea id="customerAddress" placeholder="العنوان بالتفصيل (الشارع، البناية، الطابق، معلم قريب...)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
                     <textarea id="orderNotes" placeholder="ملاحظات إضافية للطلب (اختياري)" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500"></textarea>
 
+                    <!-- 11: تعديل نص الزر إلى إرسال الطلب -->
                     <button onclick="sendOrderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition text-sm shadow-sm">
-                        إرسال الطلب عبر الواتساب
+                        إرسال الطلب
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 10: Image Lightbox Modal (Swipeable left/right) -->
+    <!-- Image Lightbox Modal -->
     <div id="lightboxModal" class="fixed inset-0 bg-black/85 z-50 flex items-center justify-center hidden p-4" onclick="closeLightbox()">
         <div class="relative max-w-2xl w-full text-center" onclick="event.stopPropagation()">
             <button onclick="closeLightbox()" class="absolute -top-10 left-0 text-white text-2xl font-bold bg-black/50 px-3 py-1 rounded-full">✕</button>
@@ -377,7 +381,6 @@
 
             <!-- Tab 1: Products & Categories -->
             <div id="adminTabProducts" class="space-y-5">
-                <!-- 1: Categories Management (Reorderable + Icon Upload + 2: Empty Image) -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
                     <h4 class="font-bold text-sm text-gray-700">🏷️ إدارة الفئات (ترتيب + أيقونة)</h4>
                     <div class="flex gap-2">
@@ -417,7 +420,7 @@
                     <button onclick="addProductWithImage()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm">رفع الصور وإضافة المنتج</button>
                 </div>
 
-                <!-- 4: Existing Products List Grouped by Category -->
+                <!-- Existing Products List Grouped by Category -->
                 <div class="bg-white p-4 rounded-xl border border-gray-200">
                     <h4 class="font-bold text-sm text-gray-700 mb-2">📦 إدارة المنتجات الحالية (مقسّمة حسب الفئة)</h4>
                     <div id="adminProductsList" class="space-y-3 max-h-80 overflow-y-auto"></div>
@@ -426,7 +429,6 @@
 
             <!-- Tab 2: Effects, Ticker, Vouchers & Social Links -->
             <div id="adminTabEffects" class="space-y-5 hidden">
-                <!-- 12 & 15: Fireworks & Top Occasion Ticker -->
                 <div class="bg-gradient-to-br from-pink-50 to-amber-50 p-4 rounded-xl border border-pink-200 space-y-3">
                     <div>
                         <h4 class="font-bold text-sm text-gray-800">🎆 الألعاب النارية وتأثيرات المناسبات</h4>
@@ -448,7 +450,6 @@
                         <span class="text-xs font-bold text-gray-700">تفعيل تأثير «جمعة مباركة» تلقائياً كل يوم جمعة</span>
                     </label>
 
-                    <!-- 15: Up to 10 phrases for Top Occasion Marquee -->
                     <div class="bg-white p-3 rounded-xl border border-pink-100 space-y-2">
                         <label class="block text-xs font-bold text-gray-700">جمل الشريط العلوي المتحرك لليمين (حد أقصى 10 جمل):</label>
                         <div class="flex gap-2">
@@ -464,7 +465,7 @@
                     </div>
                 </div>
 
-                <!-- 7: News Ticker Bar (between Season Banner and Search/Categories) -->
+                <!-- 6 & 7: News Ticker Bar Settings + Optional Sticky Toggle -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-200 space-y-3">
                     <h4 class="font-bold text-sm text-gray-800">📢 شريط الأخبار المتحرك (أسفل تشكيلة الموسم)</h4>
                     <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -477,6 +478,10 @@
                             <input type="color" id="tickerDotColor" value="#fde047" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
                         </label>
                     </div>
+                    <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
+                        <input type="checkbox" id="tickerStickyCheckbox" class="accent-pink-600 w-4 h-4">
+                        <span class="text-xs font-bold text-gray-700">تثبيت شريط الأخبار أثناء نزول الصفحة (اختياري)</span>
+                    </label>
                     <div class="flex gap-2">
                         <input type="text" id="newTickerPhraseInput" placeholder="أضف جملة لشريط الأخبار (حتى 10 جمل)..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-xs">
                         <button onclick="addTickerPhrase()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
@@ -485,7 +490,7 @@
                     <button onclick="saveNewsTickerSettings()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2 rounded-lg">حفظ ونشر شريط الأخبار</button>
                 </div>
 
-                <!-- 9: Kinda Vouchers / Coupons Manager -->
+                <!-- Vouchers Manager -->
                 <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-3">
                     <h4 class="font-bold text-sm text-gray-800">🎟️ إدارة كودات قسيمة كندة الشّرائية</h4>
                     <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
@@ -534,22 +539,23 @@
 
             <!-- Tab 3: Settings, Colors & Promo Sliders -->
             <div id="adminTabSettings" class="space-y-5 hidden">
-                <!-- 3: 64-Color Spectrum Background Picker -->
+                <!-- 64-Color Spectrum Background Picker -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
                     <h4 class="font-bold text-sm text-gray-700">🎨 لون خلفية الموقع (ألوان الطيف - 64 لوناً)</h4>
                     <div id="bgColorGrid64" class="grid grid-cols-8 gap-1.5 p-2 bg-white rounded-xl border"></div>
                     <button onclick="saveBgColor()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ لون الخلفية</button>
                 </div>
 
-                <!-- Promo Slider #1 Images -->
+                <!-- 2: Promo Slider #1 Images (with optional product link) -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎞️ المساحة الدعائية العلوية (الأولى - مع ثلج هادئ)</h4>
+                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎞️ المساحة الدعائية العلوية (الأولى - مع ثلج هادئ وربط بمنتج)</h4>
                     <input type="file" id="promoFilesInput" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
+                    <select id="promo1ProductLinkSelect" class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300 mb-2"></select>
                     <button onclick="uploadPromoSlidesToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg mb-3">رفع وإضافة صور دعائية</button>
-                    <div id="adminPromoList" class="flex flex-wrap gap-2"></div>
+                    <div id="adminPromoList" class="space-y-1.5"></div>
                 </div>
 
-                <!-- 16: Promo Slider #2 Images (with optional product link) -->
+                <!-- Promo Slider #2 Images (with optional product link) -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700 mb-1">🖼️ المساحة الدعائية الثانية (أسفل الأولى - مع ربط بمنتج)</h4>
                     <input type="file" id="promo2FilesInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
@@ -558,20 +564,39 @@
                     <div id="adminPromo2List" class="space-y-1.5"></div>
                 </div>
 
-                <!-- 2: Empty Category Default Image -->
+                <!-- 5: Empty Category Default Image + Delete -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
                     <h4 class="font-bold text-sm text-gray-700 mb-1">🎀 صورة الفئات الفارغة (قريباً ..)</h4>
                     <p class="text-[11px] text-gray-500 mb-2">صورة مستطيلة تظهر مع جملة (قريباً .. 🎀🥰) عندما لا تحتوي الفئة على منتجات.</p>
                     <input type="file" id="emptyCatFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <button onclick="uploadEmptyCatImage()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد صورة (قريباً)</button>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="uploadEmptyCatImage()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد صورة (قريباً)</button>
+                        <button id="deleteEmptyCatBtn" onclick="deleteEmptyCatImage()" class="hidden bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold py-2 px-4 rounded-lg">حذف الصورة</button>
+                    </div>
                 </div>
 
-                <!-- Banner & 19: Falling Words -->
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
-                    <h4 class="font-bold text-sm text-gray-700">✏️ مربع تشكيلة الموسم + تأثير الكلمات المتساقطة</h4>
+                <!-- 8: Banner + Background Colors + Falling Words -->
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
+                    <h4 class="font-bold text-sm text-gray-700">✏️ مربع تشكيلة الموسم + الألوان + الكلمات المتساقطة</h4>
                     <input type="text" id="adminBannerTitle" placeholder="عنوان المربع" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
                     <textarea id="adminBannerDesc" placeholder="النص داخل المربع" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm"></textarea>
                     <input type="text" id="adminBannerFallingWord" placeholder="كلمة أو كلمتان للتساقط الهادئ (مثال: تشكيلة شتوية)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
+                    <div class="bg-white p-2.5 rounded-lg border border-pink-100 space-y-2">
+                        <div class="text-xs font-bold text-gray-700">ألوان خلفية المربع:</div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="setSeasonBgPreset('#ec4899','#db2777')" class="w-6 h-6 rounded-full bg-pink-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#f43f5e','#e11d48')" class="w-6 h-6 rounded-full bg-rose-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#a855f7','#7e22ce')" class="w-6 h-6 rounded-full bg-purple-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#ec4899','#8b5cf6')" class="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-violet-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#f59e0b','#ec4899')" class="w-6 h-6 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#0ea5e9','#6366f1')" class="w-6 h-6 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 border"></button>
+                            <button type="button" onclick="setSeasonBgPreset('#10b981','#0d9488')" class="w-6 h-6 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 border"></button>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <label class="flex items-center gap-1.5"><span>بداية:</span><input type="color" id="seasonBgFrom" value="#f472b6" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
+                            <label class="flex items-center gap-1.5"><span>نهاية:</span><input type="color" id="seasonBgTo" value="#ec4899" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
+                        </div>
+                    </div>
                     <button onclick="saveBanner()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ ونشر التعديل</button>
                 </div>
 
@@ -627,7 +652,7 @@
         </div>
     </div>
 
-    <!-- Edit Product Modal (with 8: Sale / Discount Auto Calculation) -->
+    <!-- Edit Product Modal -->
     <div id="editProductModal" class="fixed inset-0 bg-black/60 z-[60] flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-2xl p-5 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 border-b pb-2">
@@ -648,7 +673,6 @@
                     <input type="number" id="editProdPrice" oninput="calcSaleFromDiscount()" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm">
                 </div>
 
-                <!-- 8: Sale / Discount Section -->
                 <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl space-y-2">
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" id="editProdSaleEnabled" class="accent-rose-600 w-4 h-4" onchange="toggleSaleInputs()">
@@ -720,7 +744,6 @@
         const ALL_SIZES = ['One Size', 'S', 'M', 'L', 'XL', 'XXL'];
         const PAGE_SIZE = 40;
 
-        // 3: 64-color palette
         const SPECTRUM_64 = [
             '#fdf2f8','#fce7f3','#fbcfe8','#f9a8d4','#f472b6','#ec4899','#db2777','#be185d',
             '#fff1f2','#ffe4e6','#fecdd3','#fda4af','#fb7185','#f43f5e','#e11d48','#be123c',
@@ -735,9 +758,9 @@
         let storeState = {
             bgColor: '#fdf2f8',
             categories: ['بجامات', 'بلايز', 'أطفال'],
-            categoryIcons: {}, // { catName: url }
+            categoryIcons: {},
             emptyCategoryImage: '',
-            promoSlides: [],
+            promoSlides: [], // يدعم string أو { image, productId }
             promoSlides2: [], // [{ image, productId }]
             products: [
                 { id: 1, name: 'فستان أنيق مميز', price: 120, category: 'بلايز', sizes: ['S', 'M', 'L'], outOfStock: false, image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500' },
@@ -748,7 +771,9 @@
             banner: {
                 title: 'تشكيلة الموسم الجديدة',
                 desc: 'أرقى صيحات الموضة النسائية المميزة بأفضل الأسعار',
-                fallingWord: 'تشكيلة شتوية'
+                fallingWord: 'تشكيلة شتوية',
+                bgFrom: '#f472b6',
+                bgTo: '#ec4899'
             },
             effects: {
                 mode: 'off',
@@ -759,9 +784,10 @@
             newsTicker: {
                 bgColor: '#ec4899',
                 dotColor: '#fde047',
+                sticky: false,
                 phrases: []
             },
-            vouchers: [], // [{ code, amount, expiry }]
+            vouchers: [],
             socialLinks: [
                 { platform: 'فيسبوك', name: 'فيسبوك', url: 'https://facebook.com' },
                 { platform: 'إنستغرام', name: 'إنستغرام', url: 'https://www.instagram.com/kindaforwomen' },
@@ -784,9 +810,14 @@
         let promo2Index = 0, promo2Timer = null;
         let tempBgColor = '#fdf2f8';
 
-        // Lightbox swipe state
         let lbImages = [];
         let lbIndex = 0;
+
+        function normalizePromo1Slides() {
+            return (storeState.promoSlides || [])
+                .map(s => typeof s === 'string' ? { image: s, productId: '' } : s)
+                .filter(s => s && s.image);
+        }
 
         function getProductImages(p) {
             if (p.images && Array.isArray(p.images) && p.images.length > 0) return p.images;
@@ -799,7 +830,26 @@
             return Number(p.price || 0);
         }
 
-        // Favorites logic (5)
+        // 9: النزول التلقائي للمنتجات عند البحث
+        let searchScrollTimer = null;
+        function handleSearchInput() {
+            currentPage = 1;
+            renderProducts();
+            clearTimeout(searchScrollTimer);
+            searchScrollTimer = setTimeout(() => {
+                const q = (document.getElementById('searchInput')?.value || '').trim();
+                if (!q) return;
+                const header = document.getElementById('productsSectionHeader');
+                if (!header) return;
+                const mainHeaderH = document.getElementById('mainHeader')?.offsetHeight || 64;
+                const tickerEl = document.getElementById('newsTickerBar');
+                const tickerH = (storeState.newsTicker?.sticky && tickerEl && !tickerEl.classList.contains('hidden')) ? tickerEl.offsetHeight + 8 : 0;
+                const top = header.getBoundingClientRect().top + window.scrollY - mainHeaderH - tickerH - 8;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }, 120);
+        }
+
+        // Favorites logic
         function saveFavorites() {
             localStorage.setItem('kinda_favorites', JSON.stringify(favorites));
             updateFavBadge();
@@ -909,7 +959,6 @@
             } catch (e) { console.log('Using default store state'); }
             applyStoreState();
 
-            // Check direct product link (?product=ID)
             const params = new URLSearchParams(window.location.search);
             const pid = Number(params.get('product'));
             if (pid) setTimeout(() => openLightbox(pid), 400);
@@ -919,6 +968,13 @@
             document.body.style.backgroundColor = storeState.bgColor || '#fdf2f8';
             document.getElementById('bannerTitle').innerText = storeState.banner.title;
             document.getElementById('bannerDesc').innerText = storeState.banner.desc;
+
+            // 8: خلفية مربع تشكيلة الموسم
+            const seasonEl = document.getElementById('seasonBanner');
+            const bgFrom = storeState.banner?.bgFrom || '#f472b6';
+            const bgTo = storeState.banner?.bgTo || '#ec4899';
+            seasonEl.style.background = `linear-gradient(to right, ${bgFrom}, ${bgTo})`;
+
             renderSeasonFallingWords();
 
             if (storeState.logoUrl) document.getElementById('storeLogoImg').src = storeState.logoUrl + '?t=' + Date.now();
@@ -943,7 +999,6 @@
             updateFavBadge();
         }
 
-        // 19: Season Banner Falling Words
         function renderSeasonFallingWords() {
             const container = document.getElementById('seasonFallingWords');
             const word = (storeState.banner?.fallingWord || '').trim();
@@ -959,20 +1014,42 @@
             container.innerHTML = html;
         }
 
-        // 7: News Ticker Bar
+        // 6 & 7: شريط الأخبار المتصل (سرعة ثابتة بطيئة) + تثبيت اختياري
+        function applySeamlessMarquee(trackEl, itemsHtml, separatorHtml, pxPerSec = 38) {
+            const single = `<div class="inline-flex items-center">${itemsHtml}${separatorHtml}</div>`;
+            trackEl.innerHTML = single + single;
+            requestAnimationFrame(() => {
+                const halfWidth = trackEl.scrollWidth / 2;
+                const duration = Math.max(20, Math.round(halfWidth / pxPerSec));
+                trackEl.style.setProperty('--marquee-duration', `${duration}s`);
+            });
+        }
+
         function renderNewsTicker() {
             const bar = document.getElementById('newsTickerBar');
             const track = document.getElementById('newsTickerTrack');
-            const nt = storeState.newsTicker || { bgColor: '#ec4899', dotColor: '#fde047', phrases: [] };
+            const nt = storeState.newsTicker || { bgColor: '#ec4899', dotColor: '#fde047', sticky: false, phrases: [] };
             const phrases = (nt.phrases || []).filter(Boolean);
             if (!phrases.length) { bar.classList.add('hidden'); return; }
             bar.style.backgroundColor = nt.bgColor || '#ec4899';
+
+            const headerH = document.getElementById('mainHeader')?.offsetHeight || 60;
+            if (nt.sticky) {
+                bar.classList.add('sticky', 'rounded-none');
+                bar.classList.remove('rounded-xl', 'mb-4');
+                bar.style.top = `${headerH}px`;
+            } else {
+                bar.classList.remove('sticky', 'rounded-none');
+                bar.classList.add('rounded-xl', 'mb-4');
+                bar.style.top = '';
+            }
+
             const dot = `<span class="mx-4 text-lg leading-none" style="color:${nt.dotColor || '#fde047'};">●</span>`;
-            track.innerHTML = phrases.map(p => `<span>${p}</span>`).join(dot);
+            const itemsHtml = phrases.map(p => `<span>${p}</span>`).join(dot);
+            applySeamlessMarquee(track, itemsHtml, dot, 36);
             bar.classList.remove('hidden');
         }
 
-        // 6: Gentle Snowfall on Promo Sliders
         function initPromoSnow(canvasId) {
             const canvas = document.getElementById(canvasId);
             if (!canvas) return;
@@ -1005,7 +1082,6 @@
         initPromoSnow('promoSnowCanvas');
         initPromoSnow('promoSnowCanvas2');
 
-        // 12 & 15: Effects & Top Marquee
         const effectsCanvas = document.getElementById('effectsCanvas');
         const ectx = effectsCanvas.getContext('2d');
         let effectAnimId = null, effectParticles = [], effectFloating = [], effectSpawnTimer = 0, currentActiveMode = 'off';
@@ -1037,7 +1113,9 @@
                 bar.className = `w-full overflow-hidden text-xs sm:text-sm font-bold py-2 shadow-sm z-40 relative marquee-container ${cfg.cls}`;
                 const phrases = (storeState.effects?.topPhrases || []).filter(Boolean);
                 const list = phrases.length ? phrases : [cfg.text];
-                track.innerHTML = list.map(t => `<span>${t}</span>`).join('<span class="mx-6">✦</span>');
+                const sep = '<span class="mx-6">✦</span>';
+                const itemsHtml = list.map(t => `<span>${t}</span>`).join(sep);
+                applySeamlessMarquee(track, itemsHtml, sep, 42);
                 bar.classList.remove('hidden');
             }
             if (mode !== currentActiveMode) { currentActiveMode = mode; startEffectLoop(mode); }
@@ -1069,7 +1147,6 @@
                 ectx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
                 effectSpawnTimer++;
                 if (mode === 'newyear') {
-                    // 12: تأثير رأس السنة مبهج وهادئ وأبطأ
                     if (effectSpawnTimer % 26 === 0 && effectFloating.length < 32) {
                         const colors = ['#f43f5e', '#fbbf24', '#ec4899', '#a855f7', '#38bdf8', '#34d399'];
                         effectFloating.push({
@@ -1108,7 +1185,6 @@
             tick();
         }
 
-        // Top Phrases CRUD (15)
         function renderAdminTopPhrases() {
             const list = storeState.effects?.topPhrases || [];
             document.getElementById('adminTopPhrasesList').innerHTML = list.map((t, i) => `
@@ -1140,7 +1216,6 @@
             await syncStateToGithub();
         }
 
-        // News Ticker CRUD (7)
         function renderAdminTickerPhrases() {
             const list = storeState.newsTicker?.phrases || [];
             document.getElementById('adminTickerPhrasesList').innerHTML = list.map((t, i) => `
@@ -1163,10 +1238,10 @@
         async function saveNewsTickerSettings() {
             storeState.newsTicker.bgColor = document.getElementById('tickerBgColor').value;
             storeState.newsTicker.dotColor = document.getElementById('tickerDotColor').value;
+            storeState.newsTicker.sticky = Boolean(document.getElementById('tickerStickyCheckbox')?.checked);
             await syncStateToGithub();
         }
 
-        // Vouchers CRUD (9)
         function renderAdminVouchers() {
             const list = storeState.vouchers || [];
             document.getElementById('adminVouchersList').innerHTML = list.map((v, i) => `
@@ -1244,7 +1319,6 @@
             renderCart();
         }
 
-        // 3: 64-color bg picker
         function renderBgColorGrid() {
             const grid = document.getElementById('bgColorGrid64');
             grid.innerHTML = SPECTRUM_64.map(c => `
@@ -1255,7 +1329,6 @@
         }
         async function saveBgColor() { storeState.bgColor = tempBgColor; await syncStateToGithub(); }
 
-        // Social Links
         function getSocialBadgeStyle(platform) {
             const p = (platform || '').trim();
             if (p === 'فيسبوك') return { icon: '📘', cls: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' };
@@ -1316,21 +1389,28 @@
         }
         async function deleteSocialLinkItem(idx) { if (!confirm('حذف هذا الرابط؟')) return; storeState.socialLinks.splice(idx, 1); await syncStateToGithub(); }
 
-        // Promo Sliders
+        // 2: Promo Slider #1 (with product link)
         function setupPromoSlider() {
             clearInterval(promoTimer);
-            const slides = (storeState.promoSlides || []).filter(Boolean);
+            const slides = normalizePromo1Slides();
             const imgEl = document.getElementById('promoSliderImg');
             const phEl = document.getElementById('promoSliderPlaceholder');
             const dotsEl = document.getElementById('promoDots');
             if (!slides.length) { imgEl.classList.add('hidden'); phEl.classList.remove('hidden'); dotsEl.innerHTML = ''; return; }
             promoIndex = promoIndex % slides.length; phEl.classList.add('hidden'); imgEl.classList.remove('hidden');
             const render = () => {
-                imgEl.src = slides[promoIndex] + (slides[promoIndex].includes('?') ? '&' : '?') + 't=' + Date.now();
+                const s = slides[promoIndex];
+                imgEl.src = s.image + (s.image.includes('?') ? '&' : '?') + 't=' + Date.now();
+                imgEl.style.cursor = s.productId ? 'pointer' : 'default';
                 dotsEl.innerHTML = slides.map((_, i) => `<button onclick="promoIndex=${i}; setupPromoSlider();" class="w-2.5 h-2.5 rounded-full ${i === promoIndex ? 'bg-pink-600' : 'bg-white/80'}"></button>`).join('');
             };
             render();
             if (slides.length > 1) promoTimer = setInterval(() => { promoIndex = (promoIndex + 1) % slides.length; render(); }, 4000);
+        }
+        function handlePromo1Click() {
+            const slides = normalizePromo1Slides();
+            const cur = slides[promoIndex];
+            if (cur && cur.productId) openLightbox(Number(cur.productId));
         }
 
         function setupPromoSlider2() {
@@ -1358,7 +1438,6 @@
             if (cur && cur.productId) openLightbox(Number(cur.productId));
         }
 
-        // GitHub Helpers
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
                 const r = new FileReader(); r.readAsDataURL(file);
@@ -1390,16 +1469,19 @@
         }
         function showSync(show) { document.getElementById('syncStatus').classList.toggle('hidden', !show); }
 
-        // 1: Categories Management (Reorder + Icon Upload)
         function populateCategorySelects() {
             const cats = storeState.categories || [];
             const options = '<option value="">بدون فئة</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
             document.getElementById('newProdCategory').innerHTML = options;
             document.getElementById('editProdCategory').innerHTML = options;
             const pOpts = '<option value="">بدون ربط بمنتج (اختياري)</option>' + storeState.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            const p1sel = document.getElementById('promo1ProductLinkSelect');
+            if (p1sel) p1sel.innerHTML = pOpts;
             const p2sel = document.getElementById('promo2ProductLinkSelect');
             if (p2sel) p2sel.innerHTML = pOpts;
         }
+
+        // 1: أيقونات الفئات كبيرة والاسم تحتها
         function renderCategoryChips() {
             const container = document.getElementById('categoryChips');
             const cats = ['ALL', ...(storeState.categories || [])];
@@ -1408,10 +1490,13 @@
                 const label = cat === 'ALL' ? 'الكل' : cat;
                 const active = selectedCategory === cat;
                 const iconUrl = cat !== 'ALL' ? icons[cat] : '';
-                const iconHtml = iconUrl ? `<img src="${iconUrl}" class="w-5 h-5 rounded-full object-cover">` : '';
-                return `<button onclick="selectedCategory='${cat}'; currentPage=1; renderCategoryChips(); renderProducts();" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${active ? 'bg-pink-600 text-white' : 'bg-pink-50 text-pink-700 border border-pink-200'}">${iconHtml}<span>${label}</span></button>`;
+                const iconHtml = iconUrl
+                    ? `<img src="${iconUrl}" class="w-12 h-12 rounded-2xl object-cover border ${active ? 'border-white/70' : 'border-pink-200'} shadow-sm">`
+                    : `<span class="w-12 h-12 rounded-2xl ${active ? 'bg-white/20 text-white' : 'bg-pink-100 text-pink-600'} flex items-center justify-center text-xl shadow-sm">${cat === 'ALL' ? '✨' : '🏷️'}</span>`;
+                return `<button onclick="selectedCategory='${cat}'; currentPage=1; renderCategoryChips(); renderProducts();" class="flex flex-col items-center justify-center gap-1.5 min-w-[76px] px-3 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition flex-shrink-0 ${active ? 'bg-pink-600 text-white shadow-sm' : 'bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100'}">${iconHtml}<span class="leading-tight">${label}</span></button>`;
             }).join('');
         }
+
         async function addCategory() {
             const val = document.getElementById('newCategoryInput').value.trim();
             if (!val) return;
@@ -1461,7 +1546,11 @@
             `).join('');
         }
 
-        // Upload Empty Category Image (2)
+        // 5: رفع وحذف صورة الفئات الفارغة
+        function updateEmptyCatDeleteBtn() {
+            const btn = document.getElementById('deleteEmptyCatBtn');
+            if (btn) btn.classList.toggle('hidden', !storeState.emptyCategoryImage);
+        }
         async function uploadEmptyCatImage() {
             const file = document.getElementById('emptyCatFileInput').files[0];
             if (!file) return alert('اختر صورة أولاً');
@@ -1471,30 +1560,50 @@
                 await githubUploadFile(fn, await fileToBase64(file), 'Upload empty category image');
                 storeState.emptyCategoryImage = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`;
                 document.getElementById('emptyCatFileInput').value = '';
+                updateEmptyCatDeleteBtn();
                 await syncStateToGithub();
             } catch (e) { showSync(false); }
         }
+        async function deleteEmptyCatImage() {
+            if (!confirm('حذف صورة الفئات الفارغة (قريباً)؟')) return;
+            storeState.emptyCategoryImage = '';
+            updateEmptyCatDeleteBtn();
+            await syncStateToGithub();
+        }
 
-        // Promo Slides Upload
         async function uploadPromoSlidesToGithub() {
             const input = document.getElementById('promoFilesInput');
             if (!input.files.length) return alert('اختر صورة دعائية واحدة على الأقل');
+            const pid = document.getElementById('promo1ProductLinkSelect')?.value || '';
             showSync(true);
             try {
+                storeState.promoSlides = normalizePromo1Slides();
                 for (let i = 0; i < input.files.length; i++) {
                     const f = input.files[i];
                     const fn = `promo/slide_${Date.now()}_${i}.${f.name.split('.').pop()}`;
                     await githubUploadFile(fn, await fileToBase64(f), 'Add promo slide');
-                    storeState.promoSlides.push(`https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`);
+                    storeState.promoSlides.push({
+                        image: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`,
+                        productId: pid
+                    });
                 }
                 input.value = ''; await syncStateToGithub();
             } catch (e) { showSync(false); }
         }
-        async function removePromoSlide(idx) { storeState.promoSlides.splice(idx, 1); await syncStateToGithub(); }
+        async function removePromoSlide(idx) {
+            storeState.promoSlides = normalizePromo1Slides();
+            storeState.promoSlides.splice(idx, 1);
+            await syncStateToGithub();
+        }
         function renderAdminPromoList() {
-            document.getElementById('adminPromoList').innerHTML = (storeState.promoSlides || []).map((url, idx) => `
-                <div class="relative w-24 h-14 rounded-lg overflow-hidden border"><img src="${url}" class="w-full h-full object-cover"><button onclick="removePromoSlide(${idx})" class="absolute top-0.5 right-0.5 bg-red-600 text-white w-4 h-4 rounded-full text-[10px]">✕</button></div>
-            `).join('');
+            const slides = normalizePromo1Slides();
+            document.getElementById('adminPromoList').innerHTML = slides.map((s, idx) => {
+                const prod = storeState.products.find(p => String(p.id) === String(s.productId));
+                return `<div class="flex items-center justify-between bg-white p-1.5 rounded-lg border text-xs gap-2">
+                    <div class="flex items-center gap-2"><img src="${s.image}" class="w-16 h-10 rounded object-cover"><span>${prod ? 'مرتبط بـ: ' + prod.name : 'بدون رابط منتج'}</span></div>
+                    <button onclick="removePromoSlide(${idx})" class="bg-red-50 text-red-600 px-2 py-1 rounded font-bold">حذف</button>
+                </div>`;
+            }).join('');
         }
 
         async function uploadPromo2SlideToGithub() {
@@ -1522,7 +1631,6 @@
             }).join('');
         }
 
-        // Other Uploads
         function drawFbOgCanvas() {
             const canvas = document.getElementById('fbOgCanvas'); if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -1554,7 +1662,6 @@
             try { const fn = `app_icon.${f.name.split('.').pop()}`; await githubUploadFile(fn, await fileToBase64(f), 'Upload icon'); storeState.iconUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`; document.getElementById('iconFileInput').value = ''; await syncStateToGithub(); } catch (e) { showSync(false); }
         }
 
-        // Products CRUD + 8: Sale Auto Calculation
         function toggleSaleInputs() {
             document.getElementById('editSaleFields').classList.toggle('hidden', !document.getElementById('editProdSaleEnabled').checked);
         }
@@ -1654,15 +1761,26 @@
 
         function saveGithubToken() { const t = document.getElementById('githubTokenInput').value.trim(); if (t) { localStorage.setItem('kinda_gh_token', t); alert('تم حفظ مفتاح الربط بنجاح!'); } }
         async function saveWhatsapp() { const v = document.getElementById('adminWhatsapp').value.trim(); if (v) { storeState.whatsapp = v; await syncStateToGithub(); } }
+
+        function setSeasonBgPreset(from, to) {
+            document.getElementById('seasonBgFrom').value = from;
+            document.getElementById('seasonBgTo').value = to;
+            document.getElementById('seasonBanner').style.background = `linear-gradient(to right, ${from}, ${to})`;
+        }
+
         async function saveBanner() {
             const t = document.getElementById('adminBannerTitle').value.trim();
             const d = document.getElementById('adminBannerDesc').value.trim();
             const fw = document.getElementById('adminBannerFallingWord').value.trim();
-            if (t && d) { storeState.banner = { title: t, desc: d, fallingWord: fw }; await syncStateToGithub(); }
+            const bgFrom = document.getElementById('seasonBgFrom')?.value || '#f472b6';
+            const bgTo = document.getElementById('seasonBgTo')?.value || '#ec4899';
+            if (t && d) {
+                storeState.banner = { title: t, desc: d, fallingWord: fw, bgFrom, bgTo };
+                await syncStateToGithub();
+            }
         }
         async function saveNewPin() { const p = document.getElementById('newPinInput').value.trim(); if (p.length >= 4) { storeState.pin = p; document.getElementById('newPinInput').value = ''; await syncStateToGithub(); } else alert('الرقم السري 4 أرقام على الأقل'); }
 
-        // 10: Swipeable Lightbox
         function openLightbox(prodId) {
             const prod = storeState.products.find(p => p.id === prodId); if (!prod) return;
             lbImages = getProductImages(prod);
@@ -1682,7 +1800,6 @@
         }
         function stepLightbox(dir) { if (lbImages.length <= 1) return; lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length; updateLightboxUI(); }
         function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
-        // Touch Swipe Support
         let touchStartX = 0;
         document.getElementById('lightboxModal').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
         document.getElementById('lightboxModal').addEventListener('touchend', e => {
@@ -1698,7 +1815,6 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`, '_blank');
         }
 
-        // Admin Auth
         let clickCount = 0, clickTimer = null;
         document.getElementById('settingsBtn').addEventListener('click', () => {
             clickCount++;
@@ -1731,10 +1847,14 @@
             document.getElementById('adminBannerTitle').value = storeState.banner.title;
             document.getElementById('adminBannerDesc').value = storeState.banner.desc;
             document.getElementById('adminBannerFallingWord').value = storeState.banner.fallingWord || '';
+            document.getElementById('seasonBgFrom').value = storeState.banner.bgFrom || '#f472b6';
+            document.getElementById('seasonBgTo').value = storeState.banner.bgTo || '#ec4899';
             document.getElementById('adminEffectMode').value = storeState.effects?.mode || 'off';
             document.getElementById('adminAutoFriday').checked = storeState.effects?.autoFriday !== false;
             document.getElementById('tickerBgColor').value = storeState.newsTicker?.bgColor || '#ec4899';
             document.getElementById('tickerDotColor').value = storeState.newsTicker?.dotColor || '#fde047';
+            document.getElementById('tickerStickyCheckbox').checked = Boolean(storeState.newsTicker?.sticky);
+            updateEmptyCatDeleteBtn();
             tempBgColor = storeState.bgColor || '#fdf2f8';
             renderBgColorGrid();
             renderAdminTopPhrases();
@@ -1753,7 +1873,6 @@
         }
         function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
 
-        // 4: Admin Products Grouped by Category
         function renderAdminProducts() {
             const container = document.getElementById('adminProductsList');
             if (!storeState.products.length) { container.innerHTML = '<p class="text-xs text-gray-400 text-center py-2">لا توجد منتجات مضافة</p>'; return; }
@@ -1787,7 +1906,6 @@
             `).join('');
         }
 
-        // Storefront Rendering
         function selectSize(prodId, size) {
             selectedSizes[prodId] = size;
             const container = document.getElementById(`sizes-${prodId}`); if (!container) return;
@@ -1817,7 +1935,6 @@
             const filtered = getFilteredProducts();
             document.getElementById('productsCountLabel').innerText = `${filtered.length} منتج`;
 
-            // 2: Empty category message + rectangular image
             if (!filtered.length) {
                 if (selectedCategory !== 'ALL') {
                     const imgHtml = storeState.emptyCategoryImage
@@ -1857,6 +1974,18 @@
                     ? `<div class="flex items-center gap-1.5"><span class="text-rose-600 font-black text-xs">${p.salePrice} شيقل</span><span class="text-gray-400 line-through text-[10px]">${p.price}</span></div>`
                     : `<p class="text-pink-600 font-bold text-xs">${p.price} شيقل</p>`;
 
+                // 3: وسم المفضلة بجانب (إضافة للسلة) بمساحة صغيرة
+                const actionHtml = isOut
+                    ? `<button disabled class="w-full bg-gray-300 text-gray-600 text-xs font-bold py-2 rounded-xl cursor-not-allowed">انتهى المخزون</button>`
+                    : `<div class="flex items-center gap-1.5">
+                        <button onclick="addToCart(${p.id})" class="flex-1 bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold py-2 rounded-xl transition">إضافة للسلة</button>
+                        <button type="button" onclick="toggleFavorite(${p.id})" class="w-10 h-9 rounded-xl border flex items-center justify-center flex-shrink-0 transition ${isFav ? 'bg-rose-50 border-rose-300 text-rose-600' : 'bg-pink-50/70 border-pink-200 text-pink-500 hover:bg-pink-100'}" title="حفظ في المفضلة">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </button>
+                    </div>`;
+
                 return `
                     <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-pink-100 flex flex-col justify-between">
                         <div>
@@ -1866,7 +1995,6 @@
                                 ${hasSale ? `<span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">SALE -${p.discountPct}%</span>` : (isLowStock ? '<span class="absolute top-2 right-2 bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">سينفذ قريباً</span>' : '')}
                                 <div class="absolute top-2 left-2 flex flex-col gap-1">
                                     <button type="button" onclick="shareProduct(${p.id})" class="bg-white/90 hover:bg-white text-pink-600 text-[10px] font-bold px-2 py-1 rounded-full shadow">مشاركة</button>
-                                    ${!isOut ? `<button type="button" onclick="toggleFavorite(${p.id})" class="bg-white/90 hover:bg-white text-sm w-7 h-7 rounded-full shadow flex items-center justify-center" title="حفظ في المفضلة">${isFav ? '❤️' : '🤍'}</button>` : ''}
                                 </div>
                             </div>
                             ${thumbsHtml}
@@ -1879,10 +2007,7 @@
                             </div>
                         </div>
                         <div class="p-3 pt-0">
-                            ${isOut
-                                ? `<button disabled class="w-full bg-gray-300 text-gray-600 text-xs font-bold py-2 rounded-xl cursor-not-allowed">انتهى المخزون</button>`
-                                : `<button onclick="addToCart(${p.id})" class="w-full bg-pink-500 hover:bg-pink-600 text-white text-xs font-bold py-2 rounded-xl transition">إضافة للسلة</button>`
-                            }
+                            ${actionHtml}
                         </div>
                     </div>
                 `;
@@ -1893,7 +2018,6 @@
                 .map(i => `<button onclick="currentPage=${i}; renderProducts(); window.scrollTo({top:0,behavior:'smooth'});" class="w-9 h-9 rounded-xl text-xs font-bold ${i === currentPage ? 'bg-pink-600 text-white' : 'bg-white text-pink-600 border border-pink-200'}">${i}</button>`).join('');
         }
 
-        // Cart & Delivery (13 & 14)
         function openCartPage() { renderCart(); document.getElementById('cartPageModal').classList.remove('hidden'); }
         function closeCartPage() { document.getElementById('cartPageModal').classList.add('hidden'); }
         function onRegionChange() {
@@ -1937,7 +2061,6 @@
             const container = document.getElementById('cartItems');
             const { sub, reg, cityChoice, delivery, voucherAmt, grand } = computeTotals();
 
-            // 14: 200 ILS progress bar
             const pct = Math.min(100, Math.round((sub / 200) * 100));
             const rem = Math.max(0, 200 - sub);
             document.getElementById('deliveryProgressBar').style.width = pct + '%';
@@ -1960,14 +2083,19 @@
                 return;
             }
 
+            // 10: تفاصيل المنتج في السلة
             container.innerHTML = cart.map(item => `
-                <div class="flex justify-between items-center py-2.5 text-sm">
+                <div class="flex justify-between items-start py-2.5 text-sm gap-2">
                     <div>
                         <span class="font-bold">${item.name}</span>
                         ${item.size ? `<span class="bg-pink-100 text-pink-700 text-[10px] px-1.5 py-0.5 rounded mr-1">مقاس: ${item.size}</span>` : ''}
                         <span class="text-gray-500 text-xs mr-2">× ${item.qty}</span>
+                        <div class="text-[11px] text-gray-500 mt-0.5">
+                            ${item.category ? `<span>الفئة: ${item.category}</span>` : ''}
+                            ${item.desc ? `<span class="mr-2">• التفاصيل: ${item.desc}</span>` : ''}
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 flex-shrink-0">
                         <span class="font-bold text-pink-600">${item.price * item.qty} شيقل</span>
                         <button onclick="removeFromCart('${item.key}')" class="text-red-500 text-xs font-bold">✕</button>
                     </div>
@@ -1999,8 +2127,16 @@
             if (notes) text += `📝 *ملاحظات:* ${notes}%0A`;
             if (appliedVoucher) text += `🎟️ *قسيمة كندة الشّرائية:* ${appliedVoucher.code} (خصم ${voucherAmt} شيقل)%0A`;
             text += `%0A📦 *المنتجات:*%0A`;
+            // 10: تفاصيل المنتج في نص الطلب المرسل للواتس
             cart.forEach(item => {
-                text += `- *${item.name}* ${item.size ? `(مقاس: ${item.size})` : ''} × ${item.qty} = ${item.price * item.qty} شيقل%0A`;
+                const details = [
+                    item.category ? `الفئة: ${item.category}` : '',
+                    item.size ? `المقاس: ${item.size}` : '',
+                    item.desc ? `التفاصيل: ${item.desc}` : ''
+                ].filter(Boolean).join(' | ');
+                text += `- *${item.name}* × ${item.qty} = ${item.price * item.qty} شيقل`;
+                if (details) text += ` (${details})`;
+                text += `%0A`;
             });
             text += `%0A💰 *المجموع الفرعي:* ${sub} شيقل%0A🚚 *التوصيل:* ${delivery === 0 ? 'مجاني' : delivery + ' شيقل'}%0A✅ *الإجمالي النهائي: ${grand} شيقل*`;
             window.open(`https://wa.me/${storeState.whatsapp}?text=${text}`, '_blank');
