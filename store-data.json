@@ -7,7 +7,7 @@
     "سليبرات"
   ],
   "categoryIcons": {
-    "عبايات 🧕🏻": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672834595.png",
+    "عبايات 🧕🏻": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798702862310.jpg",
     "بلايز 👚": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672855677.png",
     "سليبرات 🩰": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672871357.png",
     "المنزل 🏠": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672886021.png"
@@ -510,7 +510,9 @@
   "banner": {
     "title": "تشكيلة الموسم الشتوي الجديدة",
     "desc": "قريبا .. أصناف جديدة !",
-    "fallingWord": "جديد!"
+    "fallingWord": "جديد!",
+    "bgFrom": "#f472b6",
+    "bgTo": "#ec4899"
   },
   "effects": {
     "mode": "newyear",
@@ -523,6 +525,7 @@
   "newsTicker": {
     "bgColor": "#25373d",
     "dotColor": "#820808",
+    "sticky": false,
     "phrases": [
       "إضافة منتجات منوعة قريباً ،،",
       "كندة | Kinda",
