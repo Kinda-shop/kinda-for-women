@@ -119,14 +119,19 @@
       "id": 1795295263889,
       "name": "تريننج ستاتي MM 3095",
       "price": 50,
-      "desc": "لون اسود",
+      "desc": "الوصف: طقم عملي بحياكة بارزة ناعمة يناسب المشاوير الخفيفة أو التنقل اليومي براحة.\n​التفاصيل: بلوزة بياقة عالية وسحاب أمامي قصير مع رباط خصر وأكمام مطاطية، مرفقة ببنطال واسع بأطراف مطاطية قابلة للشد.\n​المقاس والعناية: مريح في اللبس؛ يُفضّل غسله مقلوباً بماء بارد وتجنب الحرارة العالية للحفاظ على مرونة المطاط.",
       "sizes": [],
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944393057_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944393057_0.jpg"
       ],
-      "category": "",
-      "outOfStock": true
+      "category": "تريننج",
+      "outOfStock": true,
+      "color": "أسود",
+      "lowStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795295353856,
