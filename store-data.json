@@ -823,6 +823,27 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840380458_0.jpg"
       ]
+    },
+    {
+      "id": 1798840502012,
+      "name": "فستان قميص مضلع",
+      "price": 145,
+      "category": "فساتين",
+      "color": "بني ترابي",
+      "desc": "تصميم عملي يجمع بين انسيابية القماش المضلع ووضوح قصّة القميص، بدرجة بنية ترابية دافئة يسهل تنسيقها.\n​التفاصيل: قصّة مستقيمة واسعة بطول ميدي إلى ماكسي، صف أزرار أمامي، ياقة كلاسيكية، وأساور عريضة مثنية.\n​مناسب لـ: الخروجات النهارية، اللقاءات البسيطة، وتنسيقات الخريف والشتاء الخفيف.\n​العناية: يُفضّل غسله بماء بارد أو فاتر مع ألوان مشابهة، وتجفيفه بعيداً عن الشمس المباشرة.",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840497725_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840497725_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
