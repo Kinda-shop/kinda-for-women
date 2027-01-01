@@ -739,6 +739,27 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798839452333_0.jpg"
       ]
+    },
+    {
+      "id": 1798839610618,
+      "name": "فستان قبة قميص شتوي",
+      "price": 150,
+      "category": "فساتين",
+      "color": "بني",
+      "desc": "قطعة يومية دافئة بقماش مضلع ناعم، تجمع بين بساطة القصّة الواسعة واللون البني الداكن مع لمسة قميص مخطط عند الياقة والأساور المثنية لإطلالة مرتبة دون تكلف.  \n​التفاصيل: قصّة مستقيمة واسعة بطول ميدي إلى ماكسي، فتحة رقبة V، أكمام بأساور مثنية مخططة  \n​مناسب لـ: الخروجات النهارية، الدوام الخفيف، واللقاءات البسيطة في الأجواء المعتدلة والباردة  \n​العناية: يُفضّل غسله بماء بارد أو فاتر مع ألوان مشابهة، وتجفيفه بعيداً عن الشمس المباشرة",
+      "sizes": [
+        "2",
+        "3"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798839606060_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798839606060_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
