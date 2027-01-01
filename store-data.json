@@ -172,16 +172,21 @@
     },
     {
       "id": 1795296111772,
-      "name": "بجامة ستاتي HM 5116",
+      "name": "بجامة نصف الكرز ستاتي HM 5116",
       "price": 50,
-      "desc": "لون ابيض",
+      "desc": "الوصف: بجامة منزلية مرحة وناعمة تضيف لمسة خفيفة ومرتبة لإطلالة البيت اليومية.\n​التفاصيل: بلوزة مضلعة بياقة مفتوحة قليلاً وأزرار أمامية مزينة بعقد صغيرة وحواف متموجة عند الأطراف، مع بنطال واسع بنقشة الكرز .\n​المقاس والعناية: قَصّة مريحة؛ يُنصح بغسلها بماء بارد وتجفيفها بلطف للحفاظ على ثبات اللون والحواف.",
       "sizes": [],
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944359750_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797944359750_0.jpg"
       ],
-      "category": "",
-      "outOfStock": true
+      "category": "بجامات",
+      "outOfStock": true,
+      "color": "أبيض",
+      "lowStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795296750437,
