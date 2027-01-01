@@ -802,6 +802,27 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798839840102_0.jpg"
       ]
+    },
+    {
+      "id": 1798840385190,
+      "name": "فستان قميص مضلع",
+      "price": 145,
+      "category": "فساتين",
+      "color": "بني كاكاو داكن",
+      "desc": "قطعة يومية عملية بقماش مضلع طولي وتصميم قميص كامل الأزرار يمنحك مظهراً مرتباً ومريحاً في الوقت نفسه.\n​التفاصيل: قصّة واسعة ومريحة بطول ميدي إلى ماكسي، ياقة قميص كلاسيكية، أزرار أمامية، وأساور عريضة مثنية مع ملحق صغير مرفق في الكيس.\n​مناسب لـ: الدوام، الجامعة، والمشاوير اليومية في الأجواء المعتدلة والباردة.\n​العناية: يُفضّل غسله بماء بارد أو فاتر مع ألوان مشابهة، وتجفيفه بعيداً عن الشمس المباشرة.",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840380458_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840380458_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
