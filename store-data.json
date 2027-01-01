@@ -208,14 +208,21 @@
       "id": 1795296964494,
       "name": "بجامة ستاتي MM 3111",
       "price": 50,
-      "desc": "لون زهري فاتح",
+      "desc": "الوصف: طقم منزلي ناعم وبسيط يناسب النوم أو الجلوس اليومي في البيت بمظهر مرتب.\n​التفاصيل: قميص بأكمام طويلة وإغلاق أزرار أمامي وياقة مريحة ، مرفق ببنطال مستقيم واسع قليلاً.\n​المقاس والعناية: قَصّة مريحة؛ يُنصح بغسلها بماء بارد ودورة لطيفة للحفاظ على ملمس القماش وثبات اللون.",
       "sizes": [
         "M"
       ],
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795296961797_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795296961797_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "زهري فاتح",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795427045808,
