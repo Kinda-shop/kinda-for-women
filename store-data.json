@@ -928,10 +928,10 @@
   "banner": {
     "title": "تشكيلة الموسم الشتوي الجديدة",
     "desc": "قريبا .. أصناف جديدة !",
-    "deliveryText": "توصيل لكل فلسطين ( التوصيل مجاني في نابلس )",
+    "deliveryText": "توصيل لكل فلسطين - كل عام وأنتم بخير",
     "fallingWord": "2027 !",
-    "bgFrom": "#f472b6",
-    "bgTo": "#ec4899"
+    "bgFrom": "#ec4899",
+    "bgTo": "#8b5cf6"
   },
   "effects": {
     "mode": "newyear",
