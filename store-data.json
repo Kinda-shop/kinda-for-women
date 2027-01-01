@@ -675,6 +675,27 @@
       "saleEnabled": false,
       "discountPct": 0,
       "salePrice": 0
+    },
+    {
+      "id": 1798838576526,
+      "name": "فستان قبة قميص شتوي",
+      "price": 150,
+      "category": "فساتين",
+      "color": "رمادي على زهري",
+      "desc": "​قطعة يومية عملية بقماش مضلع ناعم، تجمع بين بساطة القصّة الواسعة ولمسة قميص مخطط عند الياقة والأساور المثنية لإطلالة مرتبة دون عناء.\n​التفاصيل: قصّة مستقيمة بطول ميدي إلى ماكسي، فتحة رقبة V، لون رمادي مائل للزهري مع تفاصيل بنية مخططة.\n​مناسب لـ: الجامعة، الدوام الخفيف، والمشاوير اليومية في الأجواء المعتدلة والباردة.\n​العناية: غسل بماء بارد أو فاتر مع ألوان مشابهة، وتجفيف بعيداً عن الشمس المباشرة.",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798838571935_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798838571935_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
