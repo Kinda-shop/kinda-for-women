@@ -394,7 +394,7 @@
       "id": 1797877371440,
       "name": "تريننج ستاتي GL024",
       "price": 80,
-      "desc": "لون رمادي",
+      "desc": "الوصف: طقم عملي بحياكة ناعمة يجمع بين راحة التريننج وترتيب الإطلالة اليومية خارج المنزل أو أثناء التنقل.\n​التفاصيل: جاكيت بسحاب أمامي كامل ولمسة معدنية صغيرة في الأسفل، مع بنطال مستقيم/واسع قليلًا بفتحات جانبية خفيفة عند الأطراف.\n​المقاس والعناية: مريح في اللبس؛ يُفضّل إغلاق السحاب قبل الغسيل وغسله بماء بارد.",
       "sizes": [
         "M",
         "XL",
@@ -403,7 +403,14 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797890692449_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797890692449_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "رمادي",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1797880011628,
