@@ -934,7 +934,7 @@
     "bgTo": "#ec4899"
   },
   "effects": {
-    "mode": "friday",
+    "mode": "newyear",
     "autoFriday": true,
     "customText": "كل عام وانتم بخير - رأس السنة - 2027 !",
     "topPhrases": [
