@@ -192,7 +192,7 @@
       "id": 1795296750437,
       "name": "بجامة ستاتي MM 3111",
       "price": 50,
-      "desc": "لون ابيض وكحلي مخطط",
+      "desc": "الوصف: طقم منزلي ناعم وبسيط يناسب النوم أو الجلوس اليومي في البيت بمظهر مرتب.\n​التفاصيل: قميص بأكمام طويلة وإغلاق أزرار أمامي وياقة مريحة ، مرفق ببنطال مستقيم واسع قليلاً.\n​المقاس والعناية: قَصّة مريحة؛ يُنصح بغسلها بماء بارد ودورة لطيفة للحفاظ على ملمس القماش وثبات اللون.",
       "sizes": [
         "M",
         "L",
@@ -202,7 +202,14 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795296747442_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795296747442_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "أبيض وكحلي مخطط",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795296964494,
