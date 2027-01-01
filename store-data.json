@@ -278,7 +278,7 @@
       "id": 1797871291130,
       "name": "بجامة ستاتي HM5114",
       "price": 50,
-      "desc": "لون رمادي",
+      "desc": "الوصف: بجامة منزلية مريحة تجمع بين الدفء الخفيف والمظهر المرتب للاسترخاء اليومي.\n​التفاصيل: قميص بأكمام طويلة وإغلاق أزرار أمامي مع ياقة مريحة وحياكة مضلعة بنقشة أزهار صغيرة، مرفق ببنطال واسع الساقين.\n​المقاس والعناية: قَصّة مريحة؛ يُفضّل غسلها على البارد أو بدورة لطيفة للحفاظ على النسيج.",
       "sizes": [
         "M",
         "L",
@@ -288,7 +288,14 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797871286200_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797871286200_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "رمادي",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1797871387535,
