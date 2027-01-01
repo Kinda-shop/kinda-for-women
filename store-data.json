@@ -844,6 +844,27 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840497725_0.jpg"
       ]
+    },
+    {
+      "id": 1798840595559,
+      "name": "فستان قميص مضلع",
+      "price": 145,
+      "category": "فساتين",
+      "color": "أسود",
+      "desc": "قطعة أساسية كلاسيكية بقماش مضلع يعطي عمقاً لطيفاً للون الأسود دون أن يبدو تقليدياً.\n​التفاصيل: قصّة واسعة بطول ميدي إلى ماكسي، أزرار أمامية كاملة، ياقة قميص، وأساور مثنية عريضة.\n​مناسب لـ: الإطلالات اليومية السريعة أو التنسيقات الأكثر رسمية مع إكسسوارات بسيطة.\n​العناية: يُفضّل غسله بماء بارد أو فاتر مع ألوان مشابهة، وتجفيفه بعيداً عن الشمس المباشرة.",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840590968_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840590968_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
