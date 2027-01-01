@@ -48,7 +48,7 @@
       "id": 1795295009790,
       "name": "بجامة ستاتي MM3074",
       "price": 50,
-      "desc": "لون رمادي",
+      "desc": "الوصف: بجامة منزلية ناعمة ومريحة تمنح إحساساً دافئاً وهادئاً أثناء الجلوس في المنزل أو النوم.\n​التفاصيل: قميص بأكمام طويلة وإغلاق أزرار أمامي وياقة بتحديد داكن مع جيبين أماميين وتطريز صغير، مرفق ببنطال مستقيم بقَصّة مريحة.\n​المقاس والعناية: قَصّة مريحة؛ يُفضّل غسلها على البارد أو بدورة لطيفة للحفاظ على ملمس القماش والتفاصيل.",
       "sizes": [
         "M",
         "XXL"
@@ -58,9 +58,13 @@
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795295005780_0.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797956924940_0.jpg"
       ],
-      "category": "",
+      "category": "بجامات",
       "lowStock": false,
-      "outOfStock": false
+      "outOfStock": false,
+      "color": "رمادي",
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795295077317,
