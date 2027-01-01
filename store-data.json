@@ -326,7 +326,7 @@
       "id": 1797874932578,
       "name": "بجامة ستاتي GL020",
       "price": 55,
-      "desc": "اوف وايت فاتح",
+      "desc": "الوصف: طقم منزلي مريح مصمم للاسترخاء اليومي والنوم بمظهر مرتب وهادئ.\n​التفاصيل: قميص بأكمام طويلة وإغلاق أزرار أمامي مع ياقة مفتوحة قليلاً وجيب صدري يحمل تطريزاً صغيراً، مرفق ببنطال مريح بقَصّة واسعة.\n​المقاس والعناية: يُنصح بغسلها على دورة لطيفة بماء بارد للحفاظ على نعومة القماش والتطريز.",
       "sizes": [
         "M",
         "L",
@@ -337,7 +337,14 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874922894_0.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797874928025_1.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "اوف وايت فاتح",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1797875018127,
