@@ -1,20 +1,24 @@
 {
   "bgColor": "#fce7f3",
+  "freeDeliveryThreshold": 200,
   "categories": [
     "فساتين",
     "عبايات",
-    "بلايز 👚",
+    "بلايز",
+    "بجامات",
     "المنزل 🏠",
     "سليبرات"
   ],
   "categoryIcons": {
     "عبايات 🧕🏻": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798707719810.jpg",
-    "بلايز 👚": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798707740775.jpg",
     "سليبرات 🩰": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798672871357.png",
     "المنزل 🏠": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798707754306.jpg",
     "سليبرات": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798707765262.jpg",
     "فساتين": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798789062135.jpg",
-    "عبايات": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798789215954.jpg"
+    "عبايات": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798789215954.jpg",
+    "ALL": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_all_1798830435210.jpg",
+    "بلايز": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798830600558_1798830600558.jpg",
+    "بجامات": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/icons/cat_1798830826401_1798830826401.jpg"
   },
   "emptyCategoryImage": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/empty_cat_1798707820398.jpg",
   "promoSlides": [
@@ -514,6 +518,7 @@
   "banner": {
     "title": "تشكيلة الموسم الشتوي الجديدة",
     "desc": "قريبا .. أصناف جديدة !",
+    "deliveryText": "توصيل لكل فلسطين ( التوصيل مجاني في نابلس )",
     "fallingWord": "2027 !",
     "bgFrom": "#f472b6",
     "bgTo": "#ec4899"
