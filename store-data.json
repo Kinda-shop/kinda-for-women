@@ -256,7 +256,7 @@
       "id": 1795637004187,
       "name": "بجامة ستاتي HM 5050",
       "price": 50,
-      "desc": "لون زيتي قماش مُخمل",
+      "desc": "الوصف: بجامة شتوية دافئة بملمس مخملي لطيف تمنح إحساساً بالراحة في الأجواء الباردة.\n​التفاصيل: قميص بأزرار أمامية وياقة مرتدة مع جيب صدري مطرز وتفصيل حواف متباينة، مرفق ببنطال واسع الساقين.\n​المقاس والعناية: يُفضّل غسلها مقلوبة بماء بارد وتجنب الحرارة العالية للحفاظ على نعومة القماش.",
       "sizes": [
         "M",
         "XXL"
@@ -264,7 +264,14 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795637000632_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795637000632_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "زيتي",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1797427115823,
