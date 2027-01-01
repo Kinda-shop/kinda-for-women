@@ -233,7 +233,7 @@
       "id": 1795546269686,
       "name": "بجامة ستاتي JH 8014",
       "price": 50,
-      "desc": "لون سكني فاتح",
+      "desc": "الوصف: طقم منزلي ناعم وبسيط مناسب للنوم أو الجلوس اليومي في البيت.\n​التفاصيل: بلوزة بأكمام طويلة وإغلاق أزرار أمامي مع حواف دانتيل رفيعة عند الرقبة والأكمام والذيل، مع بنطال مستقيم مريح.\n​المقاس والعناية: مريحة في اللبس؛ يُنصح بوضعها في كيس غسيل شبكي وغسلها بماء بارد لحماية حواف الدانتيل.",
       "sizes": [
         "M",
         "L",
@@ -243,7 +243,14 @@
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795546266136_0.jpg",
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1795546266136_0.jpg"
-      ]
+      ],
+      "category": "بجامات",
+      "color": "سكني فاتح",
+      "lowStock": false,
+      "outOfStock": false,
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     },
     {
       "id": 1795637004187,
