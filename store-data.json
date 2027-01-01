@@ -500,7 +500,7 @@
       "name": "طقم صوف 103",
       "price": 120,
       "category": "",
-      "desc": "لون بني",
+      "desc": "​الوصف: طقم شتوي متناسق يجمع بين العملية والأناقة الهادئة، مناسب للمشاوير اليومية أو الدوام غير الرسمي.\n​التفاصيل: جاكيت بقَصّة مريحة مع ياقة شال وصفّ أزرار مزدوج، وبنطال واسع الساقين يمنح حرية حركة وسقوطاً مرتباً.\n​المقاس والعناية: يُفضّل غسله على البارد أو وفق تعليمات العناية بالصوف للحفاظ على ملمسه وشكله.",
       "sizes": [
         "One Size"
       ],
@@ -510,7 +510,11 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797973284023_0.jpg",
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1797973288595_1.jpg"
-      ]
+      ],
+      "color": "بني",
+      "saleEnabled": false,
+      "discountPct": 0,
+      "salePrice": 0
     }
   ],
   "whatsapp": "972597700074",
