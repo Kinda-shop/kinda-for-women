@@ -886,6 +886,27 @@
       "images": [
         "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840675540_0.jpg"
       ]
+    },
+    {
+      "id": 1798840984974,
+      "name": "فستان قميص مضلع مع معاصم",
+      "price": 145,
+      "category": "فساتين",
+      "color": "اوف وايت",
+      "desc": "إطلالة ناعمة ومشرقة بخامة مضلعة وأزرار متناغمة، مرفقة بمعاصم بلون متناسق مع القطعة.\n​التفاصيل: قصّة واسعة بطول ميدي إلى ماكسي، ياقة قميص، أزرار أمامية، أساور عريضة مثنية، ومعاصم متناسقة.\n​مناسب لـ: الإطلالات النهارية الهادئة والتنسيق مع حقائب وأحذية بألوان ترابية أو داكنة.\n​العناية: يُفضّل غسله بماء بارد أو فاتر مع ألوان مشابهة، وتجفيفه بعيداً عن الشمس المباشرة.",
+      "sizes": [
+        "1",
+        "2"
+      ],
+      "sizeRows": [
+        "num0_4"
+      ],
+      "lowStock": false,
+      "outOfStock": false,
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840979538_0.jpg",
+      "images": [
+        "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/images/prod_1798840979538_0.jpg"
+      ]
     }
   ],
   "whatsapp": "972597700074",
