@@ -26,27 +26,45 @@
   "promoSlides": [
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926161948_0.png",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "50% 50%"
     },
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1797926805685_2.jpg",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "50% 50%"
     },
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1798888841075_0.jpg",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "36% 21%"
     },
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1798888845674_1.jpg",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "50% 50%"
     },
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1798888903504_2.jpg",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "50% 50%"
     },
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide_1798888907517_3.jpg",
-      "productId": ""
+      "productId": "",
+      "linkType": "category_all_or_product",
+      "linkValue": "",
+      "pos": "50% 50%"
     }
   ],
   "promoSlides2": [],
