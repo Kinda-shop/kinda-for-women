@@ -199,7 +199,6 @@
         <div>جميع الحقوق محفوظة © Kinda for women 2026</div>
     </footer>
 
-    <!-- بقية المودالات والـ Script كما هي مع تحديث دالة الانتقال -->
     <!-- Favorites Modal -->
     <div id="favoritesModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4" onclick="closeFavoritesModal()">
         <div class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
@@ -1984,7 +1983,7 @@
             });
         }
         async function githubUploadFile(path, base64Content, commitMsg) {
-            const token = localStorage.getItem('kinda_gh_token');
+            const token = (localStorage.getItem('kinda_gh_token') || '').trim();
             if (!token) { alert('الرجاء إدخال وحفظ مفتاح الربط (GitHub Token) أولاً!'); throw new Error('No token'); }
             const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`;
             let sha = null;
@@ -1993,7 +1992,7 @@
             const body = { message: commitMsg, content: base64Content };
             if (sha) body.sha = sha;
             const putRes = await fetch(url, { method: 'PUT', headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-            if (!putRes.ok) { const err = await putRes.json(); alert('خطأ أثناء الرفع: ' + err.message); throw new Error(err.message); }
+            if (!putRes.ok) { const err = await putRes.json().catch(() => ({})); alert('خطأ أثناء الرفع: ' + (err.message || putRes.status)); throw new Error(err.message || putRes.status); }
             return await putRes.json();
         }
         async function syncStateToGithub() {
@@ -2200,23 +2199,35 @@
 
         async function uploadPromoSlidesToGithub() {
             const input = document.getElementById('promoFilesInput');
-            if (!input.files.length) return alert('اختر صورة دعائية واحدة على الأقل (أو استخدم زر «حفظ تعديل الصورة المحددة» لتعديل الربط/الوضعية)');
+            const files = input?.files;
+            if (!files || !files.length) return alert('اختر صورة دعائية واحدة على الأقل (أو استخدم زر «حفظ تعديل الصورة المحددة» لتعديل الربط/الوضعية)');
+            const token = (localStorage.getItem('kinda_gh_token') || '').trim();
+            if (!token) return alert('الرجاء إدخال وحفظ مفتاح الربط (GitHub Token) من تبويب الإعدادات أولاً!');
             const linkValue = document.getElementById('promo1LinkSelect')?.value || '';
             showSync(true);
             try {
-                storeState.promoSlides = normalizePromo1Slides();
-                for (let i = 0; i < input.files.length; i++) {
-                    const f = input.files[i];
-                    const fn = `promo/slide_${Date.now()}_${i}.${f.name.split('.').pop()}`;
-                    await githubUploadFile(fn, await fileToBase64(f), 'Add promo slide');
-                    storeState.promoSlides.push({
+                const currentSlides = normalizePromo1Slides();
+                const uploadedSlides = [];
+                for (let i = 0; i < files.length; i++) {
+                    const f = files[i];
+                    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+                    const fn = `promo/slide_${Date.now()}_${i}.${ext}`;
+                    const base64 = await fileToBase64(f);
+                    await githubUploadFile(fn, base64, `Add promo slide ${i + 1}`);
+                    uploadedSlides.push({
                         image: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`,
                         linkValue,
-                        pos: promo1DraftPos
+                        pos: promo1DraftPos || '50% 50%'
                     });
                 }
-                input.value = ''; await syncStateToGithub();
-            } catch (e) { showSync(false); }
+                storeState.promoSlides = [...currentSlides, ...uploadedSlides];
+                input.value = '';
+                await syncStateToGithub();
+            } catch (e) {
+                console.error('Promo upload error:', e);
+                showSync(false);
+                alert('تعذر رفع الصور الدعائية. تحقق من مفتاح GitHub وصلاحياته ثم أعد المحاولة.');
+            }
         }
         async function removePromoSlide(idx) {
             storeState.promoSlides = normalizePromo1Slides();
