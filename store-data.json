@@ -57,12 +57,6 @@
   ],
   "promoSlides2": [
     {
-      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide2_1798901654655.jpg",
-      "linkValue": "",
-      "pos": "28% 22%",
-      "linkType": "category_all_or_product"
-    },
-    {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide2_1798901706195.jpg",
       "linkValue": "",
       "pos": "29% 0%",
@@ -77,7 +71,8 @@
     {
       "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide2_1798901790319.jpg",
       "linkValue": "",
-      "pos": "20% 38%"
+      "pos": "20% 38%",
+      "linkType": "category_all_or_product"
     }
   ],
   "products": [
