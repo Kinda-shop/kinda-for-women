@@ -57,7 +57,13 @@
       "linkType": "category_all_or_product"
     }
   ],
-  "promoSlides2": [],
+  "promoSlides2": [
+    {
+      "image": "https://raw.githubusercontent.com/basharhanini/Kinda-for-women/main/promo/slide2_1798901654655.jpg",
+      "linkValue": "",
+      "pos": "28% 22%"
+    }
+  ],
   "products": [
     {
       "id": 1795207515932,
