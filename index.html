@@ -126,7 +126,7 @@
         <div id="promoSlider" class="relative h-44 sm:h-48 rounded-2xl overflow-hidden shadow-md mb-4 bg-pink-200 border border-pink-100">
             <img id="promoSliderImg" src="" alt="عروض كندة" onclick="handlePromo1Click()" class="w-full h-full object-cover hidden transition-opacity duration-500">
             <div id="promoSliderPlaceholder" class="w-full h-full flex flex-col items-center justify-center text-pink-700 bg-gradient-to-r from-pink-100 to-rose-100 p-4 text-center">
-                <span class="text-sm font-bold">المساحة الدعائية العلوية</span>
+                <span class="text-sm font-bold">الصورة الدعائية (1)</span>
                 <span class="text-xs text-pink-500 mt-1">أضف صوراً من لوحة التحكم لتتنقل تلقائياً</span>
             </div>
             <canvas id="promoSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
@@ -304,8 +304,23 @@
             <button onclick="closeLightbox()" class="absolute -top-10 left-0 text-white text-2xl font-bold bg-black/50 px-3 py-1 rounded-full">✕</button>
             <button id="lbPrevBtn" onclick="stepLightbox(-1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white w-10 h-10 rounded-full text-xl font-bold z-10">›</button>
             <button id="lbNextBtn" onclick="stepLightbox(1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white w-10 h-10 rounded-full text-xl font-bold z-10">‹</button>
-            <img id="lightboxImg" src="" class="max-h-[68vh] mx-auto rounded-xl shadow-2xl object-contain select-none">
+            <img id="lightboxImg" src="" class="max-h-[62vh] mx-auto rounded-xl shadow-2xl object-contain select-none">
             <div id="lightboxThumbnails" class="flex justify-center gap-2 mt-3 overflow-x-auto py-1"></div>
+
+            <!-- أزرار إضافة للسلة والمفضلة أسفل الصور -->
+            <div id="lightboxActionsBar" class="flex items-center justify-center gap-2.5 mt-3">
+                <button id="lightboxAddCartBtn" type="button" onclick="addLightboxProductToCart()" class="bg-pink-600 hover:bg-pink-700 disabled:bg-gray-400 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5">
+                    <span>🛍️</span>
+                    <span>إضافة للسلة</span>
+                </button>
+                <button id="lightboxFavBtn" type="button" onclick="toggleLightboxFavorite()" class="bg-white/95 hover:bg-white text-rose-600 border border-rose-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5">
+                    <svg id="lightboxFavIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span id="lightboxFavText">المفضلة</span>
+                </button>
+            </div>
+
             <div id="lightboxDescWrap" class="hidden mt-3 bg-white/95 text-gray-800 rounded-2xl p-4 text-right shadow-xl max-h-40 overflow-y-auto">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <h4 id="lightboxTitle" class="font-black text-sm text-pink-600"></h4>
@@ -347,9 +362,10 @@
                 <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg">✕</button>
             </div>
 
-            <div class="grid grid-cols-3 gap-1.5 mb-4 bg-pink-50 p-1 rounded-xl">
+            <!-- القطاعات الرئيسية -->
+            <div class="grid grid-cols-3 gap-1.5 mb-3 bg-pink-50 p-1 rounded-xl">
                 <button id="tabProductsBtn" onclick="switchAdminTab('products')" class="bg-pink-600 text-white py-2 rounded-lg text-[11px] font-bold transition">المنتجات والفئات</button>
-                <button id="tabEffectsBtn" onclick="switchAdminTab('effects')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition">المناسبات والقسائم</button>
+                <button id="tabEffectsBtn" onclick="switchAdminTab('effects')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition">الشكل والدعاية</button>
                 <button id="tabSettingsBtn" onclick="switchAdminTab('settings')" class="text-pink-700 hover:bg-pink-100 py-2 rounded-lg text-[11px] font-bold transition">الإعدادات</button>
             </div>
 
@@ -357,145 +373,287 @@
                 جاري المزامنة والرفع إلى GitHub... ⏳
             </div>
 
-            <div id="adminTabProducts" class="space-y-5">
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
-                    <h4 class="font-bold text-sm text-gray-700">🏷️ إدارة الفئات (ترتيب + أيقونة — شاملة «الكل»)</h4>
-                    <div class="flex gap-2">
-                        <input type="text" id="newCategoryInput" placeholder="مثال: بجامات، بلايز، أطفال..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-sm">
-                        <button onclick="addCategory()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
-                    </div>
-                    <div id="adminCategoriesList" class="space-y-1.5"></div>
-                    <button type="button" onclick="saveCategoriesChanges()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg shadow-sm transition">
-                        💾 حفظ الفئات ونشرها
-                    </button>
+            <!-- قطاع المنتجات والفئات -->
+            <div id="adminTabProducts" class="space-y-4">
+                <div class="grid grid-cols-2 gap-2 bg-amber-50/90 p-1.5 rounded-xl border border-amber-200">
+                    <button id="subCatCategoriesBtn" type="button" onclick="switchProductsSubTab('categories')" class="bg-amber-600 text-white py-2 rounded-lg text-xs font-bold transition shadow-sm">إدارة الفئات</button>
+                    <button id="subCatProductsBtn" type="button" onclick="switchProductsSubTab('products')" class="text-amber-800 hover:bg-amber-100 py-2 rounded-lg text-xs font-bold transition">إدارة الفئات (المنتجات)</button>
                 </div>
 
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-2">➕ إضافة منتج جديد</h4>
-                    <input type="text" id="newProdName" placeholder="اسم المنتج" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
-                    <input type="number" id="newProdPrice" placeholder="السعر (بالشيقل)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
-                    <select id="newProdCategory" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></select>
-                    <input type="text" id="newProdColor" placeholder="اللون (مثال: وردي، أسود، كحلي...)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
-                    <textarea id="newProdDesc" placeholder="تفاصيل المنتج (تظهر كفقرة كاملة عند الضغط على صورة المنتج)" rows="3" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></textarea>
-
-                    <div class="mb-2 bg-white p-2.5 rounded-lg border border-gray-200 space-y-2">
-                        <label class="block text-xs font-bold text-gray-700">المقاسات المتوفرة (حدد السطر الذي سيظهر في الصفحة الرئيسية):</label>
-                        <div class="space-y-1.5">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
-                                <input type="checkbox" name="newSizeRow" value="letters" class="accent-pink-600"> إظهار سطر الأحرف
-                            </label>
-                            <div class="flex flex-wrap gap-3">
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="One Size" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> One Size</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="S" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> S</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="M" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> M</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="L" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> L</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XL</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XXL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XXL</label>
-                            </div>
+                <div id="productsSubCategories" class="space-y-4">
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
+                        <h4 class="font-bold text-sm text-gray-700">🏷️ إدارة الفئات</h4>
+                        <div class="flex gap-2">
+                            <input type="text" id="newCategoryInput" placeholder="مثال: بجامات، بلايز، أطفال..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-sm">
+                            <button onclick="addCategory()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
                         </div>
-                        <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
-                                <input type="checkbox" name="newSizeRow" value="num0_4" class="accent-pink-600"> إظهار سطر (0 - 4)
-                            </label>
-                            <div class="flex flex-wrap gap-3">
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="0" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 0</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="1" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 1</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="2" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 2</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="3" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 3</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="4" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 4</label>
-                            </div>
-                        </div>
-                        <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
-                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
-                                <input type="checkbox" name="newSizeRow" value="num52_60" class="accent-pink-600"> إظهار سطر (52 - 60)
-                            </label>
-                            <div class="flex flex-wrap gap-3">
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="52" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 52</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="54" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 54</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="56" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 56</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="58" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 58</label>
-                                <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="60" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 60</label>
-                            </div>
-                        </div>
+                        <div id="adminCategoriesList" class="space-y-1.5"></div>
+                        <button type="button" onclick="saveCategoriesChanges()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-lg shadow-sm transition">
+                            💾 حفظ الفئات ونشرها
+                        </button>
                     </div>
-
-                    <label id="newProdLowStockWrap" class="flex items-center gap-2 bg-amber-50 border border-amber-200 p-2.5 rounded-lg mb-2 cursor-pointer hidden">
-                        <input type="checkbox" id="newProdLowStock" class="accent-amber-500 w-4 h-4">
-                        <span class="text-xs font-bold text-amber-700">إظهار وسم «سينفذ قريباً»</span>
-                    </label>
-
-                    <label class="block text-xs text-gray-600 mb-1">اختر صور المنتج (يمكن اختيار أكثر من صورة):</label>
-                    <input type="file" id="newProdFile" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-3 cursor-pointer block">
-                    <button onclick="addProductWithImage()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm">رفع الصور وإضافة المنتج</button>
                 </div>
 
-                <div class="bg-white p-4 rounded-xl border border-gray-200">
-                    <h4 class="font-bold text-sm text-gray-700 mb-2">📦 إدارة المنتجات الحالية (مقسّمة حسب الفئة)</h4>
-                    <div id="adminProductsList" class="space-y-3 max-h-80 overflow-y-auto"></div>
+                <div id="productsSubProducts" class="space-y-5 hidden">
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                        <h4 class="font-bold text-sm text-gray-700 mb-2">➕ إضافة منتج جديد</h4>
+                        <input type="text" id="newProdName" placeholder="اسم المنتج" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
+                        <input type="number" id="newProdPrice" placeholder="السعر (بالشيقل)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
+                        <select id="newProdCategory" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></select>
+                        <input type="text" id="newProdColor" placeholder="اللون (مثال: وردي، أسود، كحلي...)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2">
+                        <textarea id="newProdDesc" placeholder="تفاصيل المنتج (تظهر كفقرة كاملة عند الضغط على صورة المنتج)" rows="3" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm mb-2"></textarea>
+
+                        <div class="mb-2 bg-white p-2.5 rounded-lg border border-gray-200 space-y-2">
+                            <label class="block text-xs font-bold text-gray-700">المقاسات المتوفرة (حدد السطر الذي سيظهر في الصفحة الرئيسية):</label>
+                            <div class="space-y-1.5">
+                                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
+                                    <input type="checkbox" name="newSizeRow" value="letters" class="accent-pink-600"> إظهار سطر الأحرف
+                                </label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="One Size" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> One Size</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="S" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> S</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="M" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> M</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="L" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> L</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XL</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="XXL" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> XXL</label>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
+                                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
+                                    <input type="checkbox" name="newSizeRow" value="num0_4" class="accent-pink-600"> إظهار سطر (0 - 4)
+                                </label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="0" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 0</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="1" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 1</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="2" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 2</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="3" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 3</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="4" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 4</label>
+                                </div>
+                            </div>
+                            <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
+                                <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-700 bg-pink-50 px-2 py-0.5 rounded cursor-pointer">
+                                    <input type="checkbox" name="newSizeRow" value="num52_60" class="accent-pink-600"> إظهار سطر (52 - 60)
+                                </label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="52" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 52</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="54" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 54</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="56" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 56</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="58" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 58</label>
+                                    <label class="flex items-center space-x-1 space-x-reverse text-xs"><input type="checkbox" name="prodSize" value="60" class="accent-pink-600" onchange="syncSizeMutualExclusion('prodSize', this)"> 60</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label id="newProdLowStockWrap" class="flex items-center gap-2 bg-amber-50 border border-amber-200 p-2.5 rounded-lg mb-2 cursor-pointer hidden">
+                            <input type="checkbox" id="newProdLowStock" class="accent-amber-500 w-4 h-4">
+                            <span class="text-xs font-bold text-amber-700">إظهار وسم «سينفذ قريباً»</span>
+                        </label>
+
+                        <label class="block text-xs text-gray-600 mb-1">اختر صور المنتج (يمكن اختيار أكثر من صورة):</label>
+                        <input type="file" id="newProdFile" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-3 cursor-pointer block">
+                        <button onclick="addProductWithImage()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm">رفع الصور وإضافة المنتج</button>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-gray-200">
+                        <h4 class="font-bold text-sm text-gray-700 mb-2">📦 إدارة المنتجات الحالية (مقسّمة حسب الفئة)</h4>
+                        <div id="adminProductsList" class="space-y-3 max-h-80 overflow-y-auto"></div>
+                    </div>
                 </div>
             </div>
 
-            <div id="adminTabEffects" class="space-y-5 hidden">
-                <div class="bg-gradient-to-br from-pink-50 to-amber-50 p-4 rounded-xl border border-pink-200 space-y-3">
-                    <div>
-                        <h4 class="font-bold text-sm text-gray-800">🎆 الألعاب النارية وتأثيرات المناسبات</h4>
-                        <p class="text-[11px] text-gray-500 mt-0.5">حملة رأس السنة الآن بتأثير احتفالي مبهج وهادئ وأبطأ سرعة.</p>
+            <!-- قطاع الشكل والدعاية -->
+            <div id="adminTabEffects" class="space-y-4 hidden">
+                <div class="grid grid-cols-3 gap-1.5 bg-indigo-50 p-1.5 rounded-xl border border-indigo-200">
+                    <button id="subEffOccasionsBtn" type="button" onclick="switchEffectsSubTab('occasions')" class="bg-indigo-600 text-white py-2 rounded-lg text-[11px] font-bold transition shadow-sm">تأثيرات المناسبات</button>
+                    <button id="subEffTickerBtn" type="button" onclick="switchEffectsSubTab('ticker')" class="text-indigo-800 hover:bg-indigo-100 py-2 rounded-lg text-[11px] font-bold transition">شريط الاخبار</button>
+                    <button id="subEffPromoBtn" type="button" onclick="switchEffectsSubTab('promo')" class="text-indigo-800 hover:bg-indigo-100 py-2 rounded-lg text-[11px] font-bold transition">الصور الدعائية</button>
+                </div>
+
+                <!-- أ: تأثيرات المناسبات -->
+                <div id="effectsSubOccasions" class="space-y-4">
+                    <div class="bg-gradient-to-br from-pink-50 to-amber-50 p-4 rounded-xl border border-pink-200 space-y-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-800">🎆 تأثيرات المناسبات</h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5">حملة رأس السنة الآن بتأثير احتفالي مبهج وهادئ وأبطأ سرعة.</p>
+                        </div>
+
+                        <select id="adminEffectMode" class="w-full p-2.5 bg-white border border-pink-200 rounded-lg text-sm font-bold text-gray-700">
+                            <option value="off">⛔ إيقاف التأثيرات (الوضع العادي)</option>
+                            <option value="newyear">🎉 رأس السنة (كونفيتي ونجوم مبهجة هادئة)</option>
+                            <option value="national">🇵🇸 الأيام الوطنية (ألعاب نارية بألوان العلم)</option>
+                            <option value="eid">✨ الأعياد (ألعاب نارية احتفالية زاهية)</option>
+                            <option value="sale">🔥 تخفيضات كبرى (تأثير نجوم وشرارات)</option>
+                            <option value="ramadan">🌙 شهر رمضان المبارك (أهلة ونجوم ذهبية)</option>
+                            <option value="friday">🕌 يوم الجمعة (جمعة مباركة - نوراني هادئ)</option>
+                        </select>
+
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
+                            <input type="checkbox" id="adminAutoFriday" class="accent-emerald-600 w-4 h-4">
+                            <span class="text-xs font-bold text-gray-700">تفعيل تأثير «جمعة مباركة» تلقائياً كل يوم جمعة</span>
+                        </label>
+
+                        <div class="flex gap-2">
+                            <button onclick="saveEffectSettings()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 rounded-lg shadow-sm">حفظ وتفعيل التأثير</button>
+                            <button onclick="disableEffectNow()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold py-2.5 px-4 rounded-lg">إيقاف الحملة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ب: شريط الاخبار + شريط الاخبار العلوي -->
+                <div id="effectsSubTicker" class="space-y-4 hidden">
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-200 space-y-3">
+                        <h4 class="font-bold text-sm text-gray-800">📢 شريط الاخبار</h4>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border cursor-pointer">
+                                <span>لون الشريط:</span>
+                                <input type="color" id="tickerBgColor" value="#ec4899" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
+                            </label>
+                            <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border cursor-pointer">
+                                <span>لون النقطة الفاصلة:</span>
+                                <input type="color" id="tickerDotColor" value="#fde047" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
+                            </label>
+                        </div>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
+                            <input type="checkbox" id="tickerStickyCheckbox" class="accent-pink-600 w-4 h-4">
+                            <span class="text-xs font-bold text-gray-700">تثبيت شريط الأخبار أثناء نزول الصفحة (اختياري)</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="newTickerPhraseInput" placeholder="أضف جملة لشريط الأخبار (حتى 10 جمل)..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-xs">
+                            <button onclick="addTickerPhrase()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
+                        </div>
+                        <div id="adminTickerPhrasesList" class="space-y-1"></div>
+                        <button onclick="saveNewsTickerSettings()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2 rounded-lg">حفظ ونشر شريط الأخبار</button>
                     </div>
 
-                    <select id="adminEffectMode" class="w-full p-2.5 bg-white border border-pink-200 rounded-lg text-sm font-bold text-gray-700">
-                        <option value="off">⛔ إيقاف التأثيرات (الوضع العادي)</option>
-                        <option value="newyear">🎉 رأس السنة (كونفيتي ونجوم مبهجة هادئة)</option>
-                        <option value="national">🇵🇸 الأيام الوطنية (ألعاب نارية بألوان العلم)</option>
-                        <option value="eid">✨ الأعياد (ألعاب نارية احتفالية زاهية)</option>
-                        <option value="sale">🔥 تخفيضات كبرى (تأثير نجوم وشرارات)</option>
-                        <option value="ramadan">🌙 شهر رمضان المبارك (أهلة ونجوم ذهبية)</option>
-                        <option value="friday">🕌 يوم الجمعة (جمعة مباركة - نوراني هادئ)</option>
-                    </select>
-
-                    <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
-                        <input type="checkbox" id="adminAutoFriday" class="accent-emerald-600 w-4 h-4">
-                        <span class="text-xs font-bold text-gray-700">تفعيل تأثير «جمعة مباركة» تلقائياً كل يوم جمعة</span>
-                    </label>
-
-                    <div class="bg-white p-3 rounded-xl border border-pink-100 space-y-2">
-                        <label class="block text-xs font-bold text-gray-700">جمل الشريط العلوي المتحرك لليمين (حد أقصى 10 جمل):</label>
+                    <div class="bg-amber-50/80 p-4 rounded-xl border border-amber-200 space-y-2.5">
+                        <h4 class="font-bold text-sm text-gray-800">✨ شريط الاخبار العلوي</h4>
                         <div class="flex gap-2">
-                            <input type="text" id="newTopPhraseInput" placeholder="أضف جملة للسطر العلوي..." class="flex-1 p-2 bg-gray-50 border border-gray-200 rounded-lg text-xs">
-                            <button onclick="addTopPhrase()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
+                            <input type="text" id="newTopPhraseInput" placeholder="أضف جملة للسطر العلوي (حد أقصى 10 جمل)..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-xs">
+                            <button onclick="addTopPhrase()" class="bg-amber-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
                         </div>
                         <div id="adminTopPhrasesList" class="space-y-1"></div>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <button onclick="saveEffectSettings()" class="flex-1 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 rounded-lg shadow-sm">حفظ وتفعيل التأثير</button>
-                        <button onclick="disableEffectNow()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold py-2.5 px-4 rounded-lg">إيقاف الحملة</button>
+                        <button onclick="saveEffectSettings()" class="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold py-2 rounded-lg">حفظ ونشر الشريط العلوي</button>
                     </div>
                 </div>
 
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-200 space-y-3">
-                    <h4 class="font-bold text-sm text-gray-800">📢 شريط الأخبار المتحرك (أسفل تشكيلة الموسم)</h4>
-                    <div class="flex flex-wrap items-center gap-3 text-xs">
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border cursor-pointer">
-                            <span>لون الشريط:</span>
-                            <input type="color" id="tickerBgColor" value="#ec4899" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
-                        </label>
-                        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border cursor-pointer">
-                            <span>لون النقطة الفاصلة:</span>
-                            <input type="color" id="tickerDotColor" value="#fde047" class="w-6 h-6 border-0 bg-transparent cursor-pointer">
-                        </label>
+                <!-- ج: الصور الدعائية -->
+                <div id="effectsSubPromo" class="space-y-4 hidden">
+                    <!-- الصورة الدعائية (1) -->
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
+                        <h4 class="font-bold text-sm text-gray-700">🎞️ الصورة الدعائية (1)</h4>
+                        <input type="file" id="promoFilesInput" accept="image/*" multiple onchange="updatePromo1Preview()" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 cursor-pointer block">
+                        <select id="promo1LinkSelect" class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300"></select>
+
+                        <div class="bg-white p-2.5 rounded-xl border border-pink-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-gray-700">اسحب الصورة بالإصبع لتحديد الوضعية:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="promo1PosLabel" class="text-[11px] font-mono bg-pink-50 text-pink-700 px-2 py-0.5 rounded border border-pink-200">50% 50%</span>
+                                    <button type="button" onclick="resetPromoPos('promo1')" class="text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-0.5 rounded">توسيط</button>
+                                </div>
+                            </div>
+                            <div id="promo1PreviewBox" class="relative h-32 rounded-xl overflow-hidden border border-pink-100 bg-pink-100 touch-none cursor-grab active:cursor-grabbing select-none">
+                                <img id="promo1PreviewImg" src="" alt="معاينة الصورة الدعائية 1" draggable="false" class="w-full h-full object-cover hidden pointer-events-none">
+                                <div id="promo1PreviewEmpty" class="w-full h-full flex items-center justify-center text-xs text-pink-600 font-bold">اختر صورة أو اضغط على صورة قائمة لمعاينتها وسحبها</div>
+                            </div>
+                        </div>
+
+                        <button onclick="uploadPromoSlidesToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع وإضافة صور دعائية</button>
+                        <div id="adminPromoList" class="space-y-1.5"></div>
                     </div>
-                    <label class="flex items-center gap-2 bg-white p-2.5 rounded-lg border border-pink-100 cursor-pointer">
-                        <input type="checkbox" id="tickerStickyCheckbox" class="accent-pink-600 w-4 h-4">
-                        <span class="text-xs font-bold text-gray-700">تثبيت شريط الأخبار أثناء نزول الصفحة (اختياري)</span>
-                    </label>
-                    <div class="flex gap-2">
-                        <input type="text" id="newTickerPhraseInput" placeholder="أضف جملة لشريط الأخبار (حتى 10 جمل)..." class="flex-1 p-2 bg-white border border-gray-200 rounded-lg text-xs">
-                        <button onclick="addTickerPhrase()" class="bg-pink-600 text-white text-xs font-bold px-3 rounded-lg">إضافة</button>
+
+                    <!-- الصورة الدعائية (2) -->
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
+                        <h4 class="font-bold text-sm text-gray-700">🖼️ الصورة الدعائية (2)</h4>
+                        <input type="file" id="promo2FilesInput" accept="image/*" onchange="updatePromo2Preview()" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 cursor-pointer block">
+                        <select id="promo2LinkSelect" class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300"></select>
+
+                        <div class="bg-white p-2.5 rounded-xl border border-pink-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-gray-700">اسحب الصورة بالإصبع لتحديد الوضعية:</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="promo2PosLabel" class="text-[11px] font-mono bg-pink-50 text-pink-700 px-2 py-0.5 rounded border border-pink-200">50% 50%</span>
+                                    <button type="button" onclick="resetPromoPos('promo2')" class="text-[11px] font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 px-2 py-0.5 rounded">توسيط</button>
+                                </div>
+                            </div>
+                            <div id="promo2PreviewBox" class="relative h-32 rounded-xl overflow-hidden border border-pink-100 bg-pink-100 touch-none cursor-grab active:cursor-grabbing select-none">
+                                <img id="promo2PreviewImg" src="" alt="معاينة الصورة الدعائية 2" draggable="false" class="w-full h-full object-cover hidden pointer-events-none">
+                                <div id="promo2PreviewEmpty" class="w-full h-full flex items-center justify-center text-xs text-pink-600 font-bold">اختر صورة أو اضغط على صورة قائمة لمعاينتها وسحبها</div>
+                            </div>
+                        </div>
+
+                        <button onclick="uploadPromo2SlideToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع وإضافة صورة للمساحة الثانية</button>
+                        <div id="adminPromo2List" class="space-y-1.5"></div>
                     </div>
-                    <div id="adminTickerPhrasesList" class="space-y-1"></div>
-                    <button onclick="saveNewsTickerSettings()" class="w-full bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2 rounded-lg">حفظ ونشر شريط الأخبار</button>
+
+                    <!-- مربع النص الدعائي -->
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
+                        <h4 class="font-bold text-sm text-gray-700">✏️ مربع النص الدعائي</h4>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">عنوان تشكيلة الموسم</label>
+                            <input type="text" id="adminBannerTitle" placeholder="عنوان المربع" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">وصف تشكيلة الموسم</label>
+                            <textarea id="adminBannerDesc" placeholder="النص داخل المربع" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">عبارة التوصيل</label>
+                            <input type="text" id="adminBannerDeliveryText" placeholder="مثال: توصيل لكل فلسطين ( التوصيل مجاني في نابلس )" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">الكلمات المتساقطة</label>
+                            <input type="text" id="adminBannerFallingWord" placeholder="مثال: تشكيلة شتوية" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border border-pink-100 space-y-2">
+                            <div class="text-xs font-bold text-gray-700">ألوان خلفية المربع:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setSeasonBgPreset('#ec4899','#db2777')" class="w-6 h-6 rounded-full bg-pink-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#f43f5e','#e11d48')" class="w-6 h-6 rounded-full bg-rose-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#a855f7','#7e22ce')" class="w-6 h-6 rounded-full bg-purple-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#ec4899','#8b5cf6')" class="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-violet-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#f59e0b','#ec4899')" class="w-6 h-6 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#0ea5e9','#6366f1')" class="w-6 h-6 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 border"></button>
+                                <button type="button" onclick="setSeasonBgPreset('#10b981','#0d9488')" class="w-6 h-6 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 border"></button>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs">
+                                <label class="flex items-center gap-1.5"><span>بداية:</span><input type="color" id="seasonBgFrom" value="#f472b6" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
+                                <label class="flex items-center gap-1.5"><span>نهاية:</span><input type="color" id="seasonBgTo" value="#ec4899" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
+                            </div>
+                        </div>
+                        <button onclick="saveBanner()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ ونشر التعديل</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع الإعدادات -->
+            <div id="adminTabSettings" class="space-y-5 hidden">
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
+                    <h4 class="font-bold text-sm text-gray-700">🎨 لون خلفية الموقع (ألوان الطيف - 64 لوناً)</h4>
+                    <div id="bgColorGrid64" class="grid grid-cols-8 gap-1.5 p-2 bg-white rounded-xl border"></div>
+                    <button onclick="saveBgColor()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ لون الخلفية</button>
                 </div>
 
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
+                    <h4 class="font-bold text-sm text-gray-700">🚚 حد التوصيل المجاني / الخصم (بالشيقل)</h4>
+                    <p class="text-[11px] text-gray-500">المبلغ المطلوب لتفعيل التوصيل المجاني في الضفة الغربية وخصم 30 شيقل على توصيل الداخل.</p>
+                    <div class="flex gap-2 items-center">
+                        <input type="number" id="adminFreeDeliveryThreshold" min="0" step="1" placeholder="200" class="flex-1 p-2.5 bg-white border border-gray-200 rounded-lg text-sm font-bold">
+                        <button onclick="saveFreeDeliveryThreshold()" class="bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg">حفظ المبلغ</button>
+                    </div>
+                </div>
+
+                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
+                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎀 صورة الفئات الفارغة (قريباً ..)</h4>
+                    <p class="text-[11px] text-gray-500 mb-2">صورة مستطيلة تظهر مع جملة (قريباً .. 🎀🥰) عندما لا تحتوي الفئة على منتجات.</p>
+                    <input type="file" id="emptyCatFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="uploadEmptyCatImage()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد صورة (قريباً)</button>
+                        <button id="deleteEmptyCatBtn" onclick="deleteEmptyCatImage()" class="hidden bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold py-2 px-4 rounded-lg">حذف الصورة</button>
+                    </div>
+                </div>
+
+                <!-- المنقول من قطاع المناسبات والقسائم: إدارة كودات قسيمة كندة الشّرائية -->
                 <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-3">
                     <h4 class="font-bold text-sm text-gray-800">🎟️ إدارة كودات قسيمة كندة الشّرائية (مرتبطة بـ Google Sheet)</h4>
                     <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
@@ -513,6 +671,7 @@
                     <div id="adminVouchersList" class="space-y-1.5"></div>
                 </div>
 
+                <!-- المنقول من قطاع المناسبات والقسائم: روابط صفحات كندة -->
                 <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-3">
                     <h4 class="font-bold text-sm text-gray-800">🌐 روابط صفحات كندة (آخر الصفحة)</h4>
                     <div id="adminSocialLinksList" class="space-y-2"></div>
@@ -538,74 +697,6 @@
                             <button id="cancelSocialEditBtn" onclick="resetSocialForm()" class="hidden bg-gray-200 text-gray-700 text-xs font-bold py-2 px-3 rounded-lg">إلغاء</button>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div id="adminTabSettings" class="space-y-5 hidden">
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
-                    <h4 class="font-bold text-sm text-gray-700">🎨 لون خلفية الموقع (ألوان الطيف - 64 لوناً)</h4>
-                    <div id="bgColorGrid64" class="grid grid-cols-8 gap-1.5 p-2 bg-white rounded-xl border"></div>
-                    <button onclick="saveBgColor()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ لون الخلفية</button>
-                </div>
-
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
-                    <h4 class="font-bold text-sm text-gray-700">🚚 حد التوصيل المجاني / الخصم (بالشيقل)</h4>
-                    <p class="text-[11px] text-gray-500">المبلغ المطلوب لتفعيل التوصيل المجاني في الضفة الغربية وخصم 30 شيقل على توصيل الداخل.</p>
-                    <div class="flex gap-2 items-center">
-                        <input type="number" id="adminFreeDeliveryThreshold" min="0" step="1" placeholder="200" class="flex-1 p-2.5 bg-white border border-gray-200 rounded-lg text-sm font-bold">
-                        <button onclick="saveFreeDeliveryThreshold()" class="bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 px-4 rounded-lg">حفظ المبلغ</button>
-                    </div>
-                </div>
-
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎞️ المساحة الدعائية العلوية (الأولى - مع ثلج هادئ وربط بمنتج)</h4>
-                    <input type="file" id="promoFilesInput" accept="image/*" multiple class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <select id="promo1ProductLinkSelect" class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300 mb-2"></select>
-                    <button onclick="uploadPromoSlidesToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg mb-3">رفع وإضافة صور دعائية</button>
-                    <div id="adminPromoList" class="space-y-1.5"></div>
-                </div>
-
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-1">🖼️ المساحة الدعائية الثانية (أسفل الأولى - مع ربط بمنتج)</h4>
-                    <input type="file" id="promo2FilesInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <select id="promo2ProductLinkSelect" class="w-full text-xs bg-white p-2 rounded-lg border border-gray-300 mb-2"></select>
-                    <button onclick="uploadPromo2SlideToGithub()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg mb-3">رفع وإضافة صورة للمساحة الثانية</button>
-                    <div id="adminPromo2List" class="space-y-1.5"></div>
-                </div>
-
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100">
-                    <h4 class="font-bold text-sm text-gray-700 mb-1">🎀 صورة الفئات الفارغة (قريباً ..)</h4>
-                    <p class="text-[11px] text-gray-500 mb-2">صورة مستطيلة تظهر مع جملة (قريباً .. 🎀🥰) عندما لا تحتوي الفئة على منتجات.</p>
-                    <input type="file" id="emptyCatFileInput" accept="image/*" class="w-full text-xs bg-white p-2.5 rounded-lg border border-gray-300 mb-2 cursor-pointer block">
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="uploadEmptyCatImage()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">رفع واعتماد صورة (قريباً)</button>
-                        <button id="deleteEmptyCatBtn" onclick="deleteEmptyCatImage()" class="hidden bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold py-2 px-4 rounded-lg">حذف الصورة</button>
-                    </div>
-                </div>
-
-                <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2.5">
-                    <h4 class="font-bold text-sm text-gray-700">✏️ مربع تشكيلة الموسم + عبارة التوصيل + الألوان + الكلمات المتساقطة</h4>
-                    <input type="text" id="adminBannerTitle" placeholder="عنوان المربع" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
-                    <textarea id="adminBannerDesc" placeholder="النص داخل المربع" rows="2" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm"></textarea>
-                    <input type="text" id="adminBannerDeliveryText" placeholder="عبارة التوصيل (مثال: توصيل لكل فلسطين ( التوصيل مجاني في نابلس ))" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
-                    <input type="text" id="adminBannerFallingWord" placeholder="كلمة أو كلمتان للتساقط الهادئ (مثال: تشكيلة شتوية)" class="w-full p-2.5 bg-white border border-gray-200 rounded-lg text-sm">
-                    <div class="bg-white p-2.5 rounded-lg border border-pink-100 space-y-2">
-                        <div class="text-xs font-bold text-gray-700">ألوان خلفية المربع:</div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="setSeasonBgPreset('#ec4899','#db2777')" class="w-6 h-6 rounded-full bg-pink-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#f43f5e','#e11d48')" class="w-6 h-6 rounded-full bg-rose-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#a855f7','#7e22ce')" class="w-6 h-6 rounded-full bg-purple-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#ec4899','#8b5cf6')" class="w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-violet-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#f59e0b','#ec4899')" class="w-6 h-6 rounded-full bg-gradient-to-r from-amber-500 to-pink-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#0ea5e9','#6366f1')" class="w-6 h-6 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 border"></button>
-                            <button type="button" onclick="setSeasonBgPreset('#10b981','#0d9488')" class="w-6 h-6 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 border"></button>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs">
-                            <label class="flex items-center gap-1.5"><span>بداية:</span><input type="color" id="seasonBgFrom" value="#f472b6" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
-                            <label class="flex items-center gap-1.5"><span>نهاية:</span><input type="color" id="seasonBgTo" value="#ec4899" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
-                        </div>
-                    </div>
-                    <button onclick="saveBanner()" class="bg-pink-600 text-white text-xs font-bold py-2 px-4 rounded-lg">حفظ ونشر التعديل</button>
                 </div>
 
                 <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
@@ -786,6 +877,14 @@
         const ALL_SIZES = [...SIZE_ROWS.letters, ...SIZE_ROWS.num0_4, ...SIZE_ROWS.num52_60];
         const PAGE_SIZE = 40;
 
+        const POS_MAP = {
+            left: 'object-left',
+            right: 'object-right',
+            top: 'object-top',
+            bottom: 'object-bottom',
+            center: 'object-center'
+        };
+
         const SPECTRUM_64 = [
             '#fdf2f8','#fce7f3','#fbcfe8','#f9a8d4','#f472b6','#ec4899','#db2777','#be185d',
             '#fff1f2','#ffe4e6','#fecdd3','#fda4af','#fb7185','#f43f5e','#e11d48','#be123c',
@@ -857,6 +956,10 @@
         let promoIndex = 0, promoTimer = null;
         let promo2Index = 0, promo2Timer = null;
         let tempBgColor = '#fdf2f8';
+        let promo1DraftPos = '50% 50%';
+        let promo2DraftPos = '50% 50%';
+        let promo1EditingIdx = -1;
+        let promo2EditingIdx = -1;
 
         let lbImages = [];
         let lbIndex = 0;
@@ -867,10 +970,41 @@
             return Number.isFinite(val) && val >= 0 ? val : 200;
         }
 
+        function normalizePromoSlide(s) {
+            if (!s) return null;
+            if (typeof s === 'string') return { image: s, linkType: 'product', linkValue: '', productId: '', pos: '50% 50%' };
+            const linkType = s.linkType || 'category_all_or_product';
+            let linkValue = s.linkValue || '';
+            if (!linkValue && s.productId) {
+                return { ...s, linkType: 'product', linkValue: String(s.productId), pos: normalizePosValue(s.pos || '50% 50%') };
+            }
+            return { ...s, linkType, linkValue, pos: normalizePosValue(s.pos || '50% 50%') };
+        }
+
         function normalizePromo1Slides() {
-            return (storeState.promoSlides || [])
-                .map(s => typeof s === 'string' ? { image: s, productId: '' } : s)
-                .filter(s => s && s.image);
+            return (storeState.promoSlides || []).map(normalizePromoSlide).filter(s => s && s.image);
+        }
+
+        function normalizePromo2Slides() {
+            return (storeState.promoSlides2 || []).map(normalizePromoSlide).filter(s => s && s.image);
+        }
+
+        function normalizePosValue(pos) {
+            const legacy = {
+                left: '0% 50%',
+                right: '100% 50%',
+                top: '50% 0%',
+                bottom: '50% 100%',
+                center: '50% 50%'
+            };
+            if (!pos) return '50% 50%';
+            return legacy[pos] || pos;
+        }
+
+        function applyObjectPosition(imgEl, pos) {
+            if (!imgEl) return;
+            Object.values(POS_MAP).forEach(cls => imgEl.classList.remove(cls));
+            imgEl.style.objectPosition = normalizePosValue(pos);
         }
 
         function getProductImages(p) {
@@ -939,6 +1073,7 @@
             else favorites.splice(idx, 1);
             saveFavorites();
             renderProducts();
+            if (lbProduct && lbProduct.id === prodId) updateLightboxFavButton();
             if (!document.getElementById('favoritesModal').classList.contains('hidden')) renderFavoritesModal();
         }
         function openFavoritesModal() { renderFavoritesModal(); document.getElementById('favoritesModal').classList.remove('hidden'); }
@@ -1228,73 +1363,31 @@
                     if (effectSpawnTimer % 42 === 0 && effectFloating.length < 28) {
                         const kind = Math.random();
                         if (kind < 0.45) {
-                            effectFloating.push({
-                                shape: 'verse',
-                                text: 'سورة الكهف',
-                                x: Math.random() * effectsCanvas.width,
-                                y: -24,
-                                vy: 0.32 + Math.random() * 0.24,
-                                vx: (Math.random() - 0.5) * 0.2,
-                                phase: Math.random() * Math.PI * 2,
-                                size: 13 + Math.random() * 5,
-                                alpha: 0.55
-                            });
+                            effectFloating.push({ shape: 'verse', text: 'سورة الكهف', x: Math.random() * effectsCanvas.width, y: -24, vy: 0.32 + Math.random() * 0.24, vx: (Math.random() - 0.5) * 0.2, phase: Math.random() * Math.PI * 2, size: 13 + Math.random() * 5, alpha: 0.55 });
                         } else {
                             const isLantern = kind < 0.7;
-                            effectFloating.push({
-                                shape: isLantern ? 'lantern' : 'spark',
-                                x: Math.random() * effectsCanvas.width,
-                                y: effectsCanvas.height + 24,
-                                vy: 0.38 + Math.random() * 0.32,
-                                vx: (Math.random() - 0.5) * 0.25,
-                                phase: Math.random() * Math.PI * 2,
-                                size: isLantern ? (9 + Math.random() * 5) : (2.5 + Math.random() * 3.5),
-                                color: isLantern ? '#10b981' : (Math.random() < 0.5 ? '#fde047' : '#a7f3d0'),
-                                alpha: 0.65
-                            });
+                            effectFloating.push({ shape: isLantern ? 'lantern' : 'spark', x: Math.random() * effectsCanvas.width, y: effectsCanvas.height + 24, vy: 0.38 + Math.random() * 0.32, vx: (Math.random() - 0.5) * 0.25, phase: Math.random() * Math.PI * 2, size: isLantern ? (9 + Math.random() * 5) : (2.5 + Math.random() * 3.5), color: isLantern ? '#10b981' : (Math.random() < 0.5 ? '#fde047' : '#a7f3d0'), alpha: 0.65 });
                         }
                     }
                     for (let i = effectFloating.length - 1; i >= 0; i--) {
                         const f = effectFloating[i];
                         if (f.shape === 'verse') {
-                            f.y += f.vy;
-                            f.x += Math.sin(effectSpawnTimer * 0.015 + f.phase) * 0.45 + f.vx;
+                            f.y += f.vy; f.x += Math.sin(effectSpawnTimer * 0.015 + f.phase) * 0.45 + f.vx;
                             if (f.y > effectsCanvas.height + 35) { effectFloating.splice(i, 1); continue; }
                             const fade = 0.35 + 0.25 * Math.sin(effectSpawnTimer * 0.025 + f.phase);
-                            ectx.save();
-                            ectx.globalAlpha = fade;
-                            ectx.font = `800 ${f.size}px Tajawal, sans-serif`;
-                            ectx.textAlign = 'center';
-                            ectx.fillStyle = '#047857';
-                            ectx.shadowColor = 'rgba(253, 224, 71, 0.85)';
-                            ectx.shadowBlur = 8;
-                            ectx.fillText(f.text, f.x, f.y);
-                            ectx.restore();
+                            ectx.save(); ectx.globalAlpha = fade; ectx.font = `800 ${f.size}px Tajawal, sans-serif`; ectx.textAlign = 'center'; ectx.fillStyle = '#047857'; ectx.shadowColor = 'rgba(253, 224, 71, 0.85)'; ectx.shadowBlur = 8; ectx.fillText(f.text, f.x, f.y); ectx.restore();
                         } else {
-                            f.y -= f.vy;
-                            f.x += Math.sin(effectSpawnTimer * 0.02 + f.phase) * 0.35 + f.vx;
+                            f.y -= f.vy; f.x += Math.sin(effectSpawnTimer * 0.02 + f.phase) * 0.35 + f.vx;
                             if (f.y < -35) { effectFloating.splice(i, 1); continue; }
                             const pulse = 0.45 + 0.35 * Math.sin(effectSpawnTimer * 0.04 + f.phase);
-                            ectx.save();
-                            ectx.globalAlpha = pulse;
+                            ectx.save(); ectx.globalAlpha = pulse;
                             if (f.shape === 'lantern') {
                                 const grad = ectx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.size * 2.2);
-                                grad.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
-                                grad.addColorStop(0.55, 'rgba(16, 185, 129, 0.45)');
-                                grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
-                                ectx.fillStyle = grad;
-                                ectx.beginPath();
-                                ectx.arc(f.x, f.y, f.size * 2.2, 0, Math.PI * 2);
-                                ectx.fill();
-                                ectx.fillStyle = '#059669';
-                                ectx.beginPath();
-                                ectx.ellipse(f.x, f.y, f.size * 0.55, f.size * 0.72, 0, 0, Math.PI * 2);
-                                ectx.fill();
+                                grad.addColorStop(0, 'rgba(253, 224, 71, 0.85)'); grad.addColorStop(0.55, 'rgba(16, 185, 129, 0.45)'); grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                                ectx.fillStyle = grad; ectx.beginPath(); ectx.arc(f.x, f.y, f.size * 2.2, 0, Math.PI * 2); ectx.fill();
+                                ectx.fillStyle = '#059669'; ectx.beginPath(); ectx.ellipse(f.x, f.y, f.size * 0.55, f.size * 0.72, 0, 0, Math.PI * 2); ectx.fill();
                             } else {
-                                ectx.fillStyle = f.color;
-                                ectx.beginPath();
-                                ectx.arc(f.x, f.y, f.size * 0.55, 0, Math.PI * 2);
-                                ectx.fill();
+                                ectx.fillStyle = f.color; ectx.beginPath(); ectx.arc(f.x, f.y, f.size * 0.55, 0, Math.PI * 2); ectx.fill();
                             }
                             ectx.restore();
                         }
@@ -1302,18 +1395,7 @@
                 } else if (mode === 'newyear') {
                     if (effectSpawnTimer % 26 === 0 && effectFloating.length < 32) {
                         const colors = ['#f43f5e', '#fbbf24', '#ec4899', '#a855f7', '#38bdf8', '#34d399'];
-                        effectFloating.push({
-                            shape: Math.random() < 0.5 ? 'confetti' : 'star',
-                            x: Math.random() * effectsCanvas.width,
-                            y: -15,
-                            vy: 0.65 + Math.random() * 0.55,
-                            vx: Math.sin(effectSpawnTimer) * 0.4,
-                            size: 5 + Math.random() * 5,
-                            color: colors[Math.floor(Math.random() * colors.length)],
-                            rot: Math.random() * 6,
-                            vrot: (Math.random() - 0.5) * 0.03,
-                            alpha: 0.85
-                        });
+                        effectFloating.push({ shape: Math.random() < 0.5 ? 'confetti' : 'star', x: Math.random() * effectsCanvas.width, y: -15, vy: 0.65 + Math.random() * 0.55, vx: Math.sin(effectSpawnTimer) * 0.4, size: 5 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.03, alpha: 0.85 });
                     }
                     for (let i = effectFloating.length - 1; i >= 0; i--) {
                         const f = effectFloating[i];
@@ -1341,7 +1423,7 @@
         function renderAdminTopPhrases() {
             const list = storeState.effects?.topPhrases || [];
             document.getElementById('adminTopPhrasesList').innerHTML = list.map((t, i) => `
-                <div class="flex justify-between items-center bg-pink-50/70 px-2.5 py-1.5 rounded-lg text-xs gap-2">
+                <div class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border text-xs gap-2">
                     <span class="truncate">${t}</span>
                     <button onclick="deleteTopPhrase(${i})" class="text-red-500 font-bold">حذف</button>
                 </div>
@@ -1450,17 +1532,8 @@
         }
 
         async function redeemVoucherInSheet(code, customerInfo) {
-            const payload = JSON.stringify({
-                action: 'redeem',
-                code: code.toUpperCase(),
-                customer: customerInfo || ''
-            });
-            await fetch(VOUCHER_API_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: payload
-            });
+            const payload = JSON.stringify({ action: 'redeem', code: code.toUpperCase(), customer: customerInfo || '' });
+            await fetch(VOUCHER_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload });
         }
 
         async function applyVoucherCode() {
@@ -1468,20 +1541,8 @@
             const btn = document.getElementById('applyVoucherBtn');
             const msg = document.getElementById('voucherStatusMsg');
             const code = input.value.trim().toUpperCase();
-
-            if (!code) {
-                appliedVoucher = null;
-                msg.innerText = '⚠️ الرجاء إدخال كود القسيمة';
-                msg.className = 'text-[11px] font-bold text-red-600 block';
-                renderCart();
-                return;
-            }
-
-            btn.disabled = true;
-            btn.innerText = '...';
-            msg.innerText = 'جاري التحقق من القسيمة...';
-            msg.className = 'text-[11px] font-bold text-gray-600 block';
-
+            if (!code) { appliedVoucher = null; msg.innerText = '⚠️ الرجاء إدخال كود القسيمة'; msg.className = 'text-[11px] font-bold text-red-600 block'; renderCart(); return; }
+            btn.disabled = true; btn.innerText = '...'; msg.innerText = 'جاري التحقق من القسيمة...'; msg.className = 'text-[11px] font-bold text-gray-600 block';
             try {
                 const data = await checkVoucherFromSheet(code);
                 if (!data || !data.ok) {
@@ -1490,28 +1551,16 @@
                     msg.innerText = isUsed ? '❌ تم إستخدام هذه القسيمة مسبقاً' : `❌ ${data?.message || 'كود القسيمة غير صحيح'}`;
                     msg.className = 'text-[11px] font-bold text-red-600 block';
                     document.getElementById('removeVoucherBtn').classList.add('hidden');
-                    renderCart();
-                    return;
+                    renderCart(); return;
                 }
-
-                appliedVoucher = {
-                    code: data.code || code,
-                    amount: Number(data.amount) || 0,
-                    expiry: data.expiry || ''
-                };
+                appliedVoucher = { code: data.code || code, amount: Number(data.amount) || 0, expiry: data.expiry || '' };
                 msg.innerText = `✅ تم تطبيق قسيمة بقيمة ${appliedVoucher.amount} شيقل`;
                 msg.className = 'text-[11px] font-bold text-emerald-600 block';
                 document.getElementById('removeVoucherBtn').classList.remove('hidden');
                 renderCart();
             } catch (err) {
-                appliedVoucher = null;
-                msg.innerText = '⚠️ تعذر التحقق من القسيمة حالياً، حاول مرة أخرى';
-                msg.className = 'text-[11px] font-bold text-red-600 block';
-                renderCart();
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'تطبيق';
-            }
+                appliedVoucher = null; msg.innerText = '⚠️ تعذر التحقق من القسيمة حالياً، حاول مرة أخرى'; msg.className = 'text-[11px] font-bold text-red-600 block'; renderCart();
+            } finally { btn.disabled = false; btn.innerText = 'تطبيق'; }
         }
 
         function removeVoucherCode() {
@@ -1599,6 +1648,36 @@
         }
         async function deleteSocialLinkItem(idx) { if (!confirm('حذف هذا الرابط؟')) return; storeState.socialLinks.splice(idx, 1); await syncStateToGithub(); }
 
+        function handlePromoSlideClick(slide) {
+            if (!slide) return;
+            const raw = slide.linkValue || (slide.productId ? `prod:${slide.productId}` : '');
+            if (!raw) return;
+            if (raw.startsWith('cat:')) {
+                const cat = raw.slice(4);
+                selectedCategory = cat || 'ALL';
+                currentPage = 1;
+                renderCategoryChips();
+                renderProducts();
+                document.getElementById('productsSectionHeader')?.scrollIntoView({ behavior: 'smooth' });
+            } else if (raw.startsWith('prod:')) {
+                openLightbox(Number(raw.slice(5)));
+            } else {
+                openLightbox(Number(raw));
+            }
+        }
+
+        function getPromoLinkLabel(slide) {
+            const raw = slide.linkValue || (slide.productId ? `prod:${slide.productId}` : '');
+            if (!raw) return 'بدون ربط';
+            if (raw.startsWith('cat:')) {
+                const cat = raw.slice(4);
+                return `فئة: ${cat === 'ALL' ? 'الكل' : cat}`;
+            }
+            const pid = raw.startsWith('prod:') ? raw.slice(5) : raw;
+            const prod = storeState.products.find(p => String(p.id) === String(pid));
+            return prod ? `منتج: ${prod.name}` : 'بدون ربط';
+        }
+
         function setupPromoSlider() {
             clearInterval(promoTimer);
             const slides = normalizePromo1Slides();
@@ -1610,7 +1689,9 @@
             const render = () => {
                 const s = slides[promoIndex];
                 imgEl.src = s.image + (s.image.includes('?') ? '&' : '?') + 't=' + Date.now();
-                imgEl.style.cursor = s.productId ? 'pointer' : 'default';
+                applyObjectPosition(imgEl, s.pos || '50% 50%');
+                const hasLink = Boolean(s.linkValue || s.productId);
+                imgEl.style.cursor = hasLink ? 'pointer' : 'default';
                 dotsEl.innerHTML = slides.map((_, i) => `<button onclick="promoIndex=${i}; setupPromoSlider();" class="w-2.5 h-2.5 rounded-full ${i === promoIndex ? 'bg-pink-600' : 'bg-white/80'}"></button>`).join('');
             };
             render();
@@ -1618,14 +1699,13 @@
         }
         function handlePromo1Click() {
             const slides = normalizePromo1Slides();
-            const cur = slides[promoIndex];
-            if (cur && cur.productId) openLightbox(Number(cur.productId));
+            handlePromoSlideClick(slides[promoIndex]);
         }
 
         function setupPromoSlider2() {
             clearInterval(promo2Timer);
             const wrap = document.getElementById('promoSlider2Wrap');
-            const slides = (storeState.promoSlides2 || []).filter(s => s && s.image);
+            const slides = normalizePromo2Slides();
             const imgEl = document.getElementById('promoSlider2Img');
             const dotsEl = document.getElementById('promoDots2');
             if (!slides.length) { wrap.classList.add('hidden'); return; }
@@ -1635,17 +1715,138 @@
             const render = () => {
                 const s = slides[promo2Index];
                 imgEl.src = s.image + (s.image.includes('?') ? '&' : '?') + 't=' + Date.now();
-                imgEl.style.cursor = s.productId ? 'pointer' : 'default';
+                applyObjectPosition(imgEl, s.pos || '50% 50%');
+                const hasLink = Boolean(s.linkValue || s.productId);
+                imgEl.style.cursor = hasLink ? 'pointer' : 'default';
                 dotsEl.innerHTML = slides.map((_, i) => `<button onclick="promo2Index=${i}; setupPromoSlider2();" class="w-2.5 h-2.5 rounded-full ${i === promo2Index ? 'bg-pink-600' : 'bg-white/80'}"></button>`).join('');
             };
             render();
             if (slides.length > 1) promo2Timer = setInterval(() => { promo2Index = (promo2Index + 1) % slides.length; render(); }, 4500);
         }
         function handlePromo2Click() {
-            const slides = (storeState.promoSlides2 || []).filter(s => s && s.image);
-            const cur = slides[promo2Index];
-            if (cur && cur.productId) openLightbox(Number(cur.productId));
+            const slides = normalizePromo2Slides();
+            handlePromoSlideClick(slides[promo2Index]);
         }
+
+        function updatePromo1Preview(customSrc, pos, idx = promo1EditingIdx) {
+            promo1EditingIdx = idx;
+            if (pos) promo1DraftPos = normalizePosValue(pos);
+            const file = document.getElementById('promoFilesInput')?.files?.[0];
+            const img = document.getElementById('promo1PreviewImg');
+            const empty = document.getElementById('promo1PreviewEmpty');
+            const lbl = document.getElementById('promo1PosLabel');
+            if (lbl) lbl.innerText = promo1DraftPos;
+            if (!img || !empty) return;
+            if (file) {
+                const r = new FileReader();
+                r.onload = () => { img.src = r.result; img.classList.remove('hidden'); empty.classList.add('hidden'); applyObjectPosition(img, promo1DraftPos); };
+                r.readAsDataURL(file);
+            } else if (customSrc) {
+                img.src = customSrc; img.classList.remove('hidden'); empty.classList.add('hidden'); applyObjectPosition(img, promo1DraftPos);
+            }
+        }
+
+        function updatePromo2Preview(customSrc, pos, idx = promo2EditingIdx) {
+            promo2EditingIdx = idx;
+            if (pos) promo2DraftPos = normalizePosValue(pos);
+            const file = document.getElementById('promo2FilesInput')?.files?.[0];
+            const img = document.getElementById('promo2PreviewImg');
+            const empty = document.getElementById('promo2PreviewEmpty');
+            const lbl = document.getElementById('promo2PosLabel');
+            if (lbl) lbl.innerText = promo2DraftPos;
+            if (!img || !empty) return;
+            if (file) {
+                const r = new FileReader();
+                r.onload = () => { img.src = r.result; img.classList.remove('hidden'); empty.classList.add('hidden'); applyObjectPosition(img, promo2DraftPos); };
+                r.readAsDataURL(file);
+            } else if (customSrc) {
+                img.src = customSrc; img.classList.remove('hidden'); empty.classList.add('hidden'); applyObjectPosition(img, promo2DraftPos);
+            }
+        }
+
+        let slidePosSaveTimer = null;
+        function persistSlidePos(listName, idx, pos) {
+            const slides = listName === 'promo1' ? normalizePromo1Slides() : normalizePromo2Slides();
+            if (!slides[idx]) return;
+            slides[idx].pos = pos;
+            if (listName === 'promo1') {
+                storeState.promoSlides = slides;
+                if (promoIndex === idx) applyObjectPosition(document.getElementById('promoSliderImg'), pos);
+            } else {
+                storeState.promoSlides2 = slides;
+                if (promo2Index === idx) applyObjectPosition(document.getElementById('promoSlider2Img'), pos);
+            }
+            clearTimeout(slidePosSaveTimer);
+            slidePosSaveTimer = setTimeout(() => {
+                if (localStorage.getItem('kinda_gh_token')) syncStateToGithub();
+            }, 600);
+        }
+
+        function resetPromoPos(target) {
+            if (target === 'promo1') {
+                promo1DraftPos = '50% 50%';
+                applyObjectPosition(document.getElementById('promo1PreviewImg'), promo1DraftPos);
+                document.getElementById('promo1PosLabel').innerText = promo1DraftPos;
+                if (promo1EditingIdx >= 0) persistSlidePos('promo1', promo1EditingIdx, promo1DraftPos);
+            } else {
+                promo2DraftPos = '50% 50%';
+                applyObjectPosition(document.getElementById('promo2PreviewImg'), promo2DraftPos);
+                document.getElementById('promo2PosLabel').innerText = promo2DraftPos;
+                if (promo2EditingIdx >= 0) persistSlidePos('promo2', promo2EditingIdx, promo2DraftPos);
+            }
+        }
+
+        function initPromoDrag(boxId, target) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            let dragging = false, startX = 0, startY = 0, curX = 50, curY = 50;
+
+            const parsePos = (p) => {
+                const parts = normalizePosValue(p).split(/\s+/);
+                return [parseFloat(parts[0]) || 50, parseFloat(parts[1]) || 50];
+            };
+
+            box.addEventListener('pointerdown', (e) => {
+                const img = document.getElementById(target === 'promo1' ? 'promo1PreviewImg' : 'promo2PreviewImg');
+                if (!img || img.classList.contains('hidden')) return;
+                dragging = true;
+                box.setPointerCapture(e.pointerId);
+                startX = e.clientX;
+                startY = e.clientY;
+                [curX, curY] = parsePos(target === 'promo1' ? promo1DraftPos : promo2DraftPos);
+            });
+
+            box.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const rect = box.getBoundingClientRect();
+                const dxPct = ((e.clientX - startX) / Math.max(1, rect.width)) * 100;
+                const dyPct = ((e.clientY - startY) / Math.max(1, rect.height)) * 100;
+                const nx = Math.max(0, Math.min(100, Math.round(curX - dxPct)));
+                const ny = Math.max(0, Math.min(100, Math.round(curY - dyPct)));
+                const nextPos = `${nx}% ${ny}%`;
+                if (target === 'promo1') {
+                    promo1DraftPos = nextPos;
+                    applyObjectPosition(document.getElementById('promo1PreviewImg'), nextPos);
+                    document.getElementById('promo1PosLabel').innerText = nextPos;
+                } else {
+                    promo2DraftPos = nextPos;
+                    applyObjectPosition(document.getElementById('promo2PreviewImg'), nextPos);
+                    document.getElementById('promo2PosLabel').innerText = nextPos;
+                }
+            });
+
+            const finishDrag = () => {
+                if (!dragging) return;
+                dragging = false;
+                if (target === 'promo1' && promo1EditingIdx >= 0) persistSlidePos('promo1', promo1EditingIdx, promo1DraftPos);
+                if (target === 'promo2' && promo2EditingIdx >= 0) persistSlidePos('promo2', promo2EditingIdx, promo2DraftPos);
+            };
+
+            box.addEventListener('pointerup', finishDrag);
+            box.addEventListener('pointercancel', finishDrag);
+        }
+        initPromoDrag('promo1PreviewBox', 'promo1');
+        initPromoDrag('promo2PreviewBox', 'promo2');
 
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
@@ -1685,11 +1886,22 @@
             const options = '<option value="">بدون فئة</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
             document.getElementById('newProdCategory').innerHTML = options;
             document.getElementById('editProdCategory').innerHTML = options;
-            const pOpts = '<option value="">بدون ربط بمنتج (اختياري)</option>' + storeState.products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-            const p1sel = document.getElementById('promo1ProductLinkSelect');
-            if (p1sel) p1sel.innerHTML = pOpts;
-            const p2sel = document.getElementById('promo2ProductLinkSelect');
-            if (p2sel) p2sel.innerHTML = pOpts;
+
+            const linkOptions = [
+                '<option value="">بدون ربط (اختياري)</option>',
+                '<optgroup label="الفئات">',
+                '<option value="cat:ALL">فئة: الكل</option>',
+                ...cats.map(c => `<option value="cat:${c}">فئة: ${c}</option>`),
+                '</optgroup>',
+                '<optgroup label="المنتجات">',
+                ...storeState.products.map(p => `<option value="prod:${p.id}">منتج: ${p.name}</option>`),
+                '</optgroup>'
+            ].join('');
+
+            const p1sel = document.getElementById('promo1LinkSelect');
+            if (p1sel) p1sel.innerHTML = linkOptions;
+            const p2sel = document.getElementById('promo2LinkSelect');
+            if (p2sel) p2sel.innerHTML = linkOptions;
         }
 
         function renderCategoryChips() {
@@ -1734,10 +1946,7 @@
                 renderAdminCategories();
             } catch (e) { console.error(e); } finally { showSync(false); }
         }
-        function deleteCategoryIcon(catKey) {
-            delete draftCategoryIcons[catKey];
-            renderAdminCategories();
-        }
+        function deleteCategoryIcon(catKey) { delete draftCategoryIcons[catKey]; renderAdminCategories(); }
         function deleteCategory(cat) {
             if (!confirm(`حذف الفئة "${cat}"؟ (سيتم تطبيق الحذف عند الضغط على زر حفظ الفئات)`)) return;
             draftCategories = draftCategories.filter(c => c !== cat);
@@ -1747,9 +1956,7 @@
         async function saveCategoriesChanges() {
             storeState.categories = [...draftCategories];
             storeState.categoryIcons = { ...draftCategoryIcons };
-            if (selectedCategory !== 'ALL' && !storeState.categories.includes(selectedCategory)) {
-                selectedCategory = 'ALL';
-            }
+            if (selectedCategory !== 'ALL' && !storeState.categories.includes(selectedCategory)) selectedCategory = 'ALL';
             await syncStateToGithub();
         }
 
@@ -1811,7 +2018,7 @@
         async function uploadPromoSlidesToGithub() {
             const input = document.getElementById('promoFilesInput');
             if (!input.files.length) return alert('اختر صورة دعائية واحدة على الأقل');
-            const pid = document.getElementById('promo1ProductLinkSelect')?.value || '';
+            const linkValue = document.getElementById('promo1LinkSelect')?.value || '';
             showSync(true);
             try {
                 storeState.promoSlides = normalizePromo1Slides();
@@ -1821,7 +2028,8 @@
                     await githubUploadFile(fn, await fileToBase64(f), 'Add promo slide');
                     storeState.promoSlides.push({
                         image: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`,
-                        productId: pid
+                        linkValue,
+                        pos: promo1DraftPos
                     });
                 }
                 input.value = ''; await syncStateToGithub();
@@ -1830,15 +2038,22 @@
         async function removePromoSlide(idx) {
             storeState.promoSlides = normalizePromo1Slides();
             storeState.promoSlides.splice(idx, 1);
+            if (promo1EditingIdx === idx) promo1EditingIdx = -1;
             await syncStateToGithub();
         }
         function renderAdminPromoList() {
             const slides = normalizePromo1Slides();
             document.getElementById('adminPromoList').innerHTML = slides.map((s, idx) => {
-                const prod = storeState.products.find(p => String(p.id) === String(s.productId));
+                const posVal = normalizePosValue(s.pos || '50% 50%');
                 return `<div class="flex items-center justify-between bg-white p-1.5 rounded-lg border text-xs gap-2">
-                    <div class="flex items-center gap-2"><img src="${s.image}" class="w-16 h-10 rounded object-cover"><span>${prod ? 'مرتبط بـ: ' + prod.name : 'بدون رابط منتج'}</span></div>
-                    <button onclick="removePromoSlide(${idx})" class="bg-red-50 text-red-600 px-2 py-1 rounded font-bold">حذف</button>
+                    <div class="flex items-center gap-2 min-w-0 cursor-pointer flex-1" onclick="updatePromo1Preview('${s.image}', '${posVal}', ${idx});">
+                        <img src="${s.image}" class="w-16 h-10 rounded object-cover flex-shrink-0" style="object-position:${posVal};">
+                        <div class="truncate">
+                            <div class="font-bold truncate">${getPromoLinkLabel(s)}</div>
+                            <div class="text-[10px] text-gray-400 font-mono">الوضعية: ${posVal}</div>
+                        </div>
+                    </div>
+                    <button onclick="removePromoSlide(${idx})" class="bg-red-50 text-red-600 px-2 py-1 rounded font-bold flex-shrink-0">حذف</button>
                 </div>`;
             }).join('');
         }
@@ -1846,24 +2061,36 @@
         async function uploadPromo2SlideToGithub() {
             const f = document.getElementById('promo2FilesInput').files[0];
             if (!f) return alert('اختر صورة أولاً');
-            const pid = document.getElementById('promo2ProductLinkSelect').value || '';
+            const linkValue = document.getElementById('promo2LinkSelect').value || '';
             showSync(true);
             try {
                 const fn = `promo/slide2_${Date.now()}.${f.name.split('.').pop()}`;
                 await githubUploadFile(fn, await fileToBase64(f), 'Add promo slide 2');
-                storeState.promoSlides2 = storeState.promoSlides2 || [];
-                storeState.promoSlides2.push({ image: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`, productId: pid });
+                storeState.promoSlides2 = normalizePromo2Slides();
+                storeState.promoSlides2.push({ image: `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`, linkValue, pos: promo2DraftPos });
                 document.getElementById('promo2FilesInput').value = '';
                 await syncStateToGithub();
             } catch (e) { showSync(false); }
         }
-        async function removePromo2Slide(idx) { storeState.promoSlides2.splice(idx, 1); await syncStateToGithub(); }
+        async function removePromo2Slide(idx) {
+            storeState.promoSlides2 = normalizePromo2Slides();
+            storeState.promoSlides2.splice(idx, 1);
+            if (promo2EditingIdx === idx) promo2EditingIdx = -1;
+            await syncStateToGithub();
+        }
         function renderAdminPromo2List() {
-            document.getElementById('adminPromo2List').innerHTML = (storeState.promoSlides2 || []).map((s, idx) => {
-                const prod = storeState.products.find(p => String(p.id) === String(s.productId));
+            const slides = normalizePromo2Slides();
+            document.getElementById('adminPromo2List').innerHTML = slides.map((s, idx) => {
+                const posVal = normalizePosValue(s.pos || '50% 50%');
                 return `<div class="flex items-center justify-between bg-white p-1.5 rounded-lg border text-xs gap-2">
-                    <div class="flex items-center gap-2"><img src="${s.image}" class="w-16 h-10 rounded object-cover"><span>${prod ? 'مرتبط بـ: ' + prod.name : 'بدون رابط منتج'}</span></div>
-                    <button onclick="removePromo2Slide(${idx})" class="bg-red-50 text-red-600 px-2 py-1 rounded font-bold">حذف</button>
+                    <div class="flex items-center gap-2 min-w-0 cursor-pointer flex-1" onclick="updatePromo2Preview('${s.image}', '${posVal}', ${idx});">
+                        <img src="${s.image}" class="w-16 h-10 rounded object-cover flex-shrink-0" style="object-position:${posVal};">
+                        <div class="truncate">
+                            <div class="font-bold truncate">${getPromoLinkLabel(s)}</div>
+                            <div class="text-[10px] text-gray-400 font-mono">الوضعية: ${posVal}</div>
+                        </div>
+                    </div>
+                    <button onclick="removePromo2Slide(${idx})" class="bg-red-50 text-red-600 px-2 py-1 rounded font-bold flex-shrink-0">حذف</button>
                 </div>`;
             }).join('');
         }
@@ -1899,22 +2126,16 @@
             try { const fn = `app_icon.${f.name.split('.').pop()}`; await githubUploadFile(fn, await fileToBase64(f), 'Upload icon'); storeState.iconUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${fn}`; document.getElementById('iconFileInput').value = ''; await syncStateToGithub(); } catch (e) { showSync(false); }
         }
 
-        function toggleSaleInputs() {
-            document.getElementById('editSaleFields').classList.toggle('hidden', !document.getElementById('editProdSaleEnabled').checked);
-        }
+        function toggleSaleInputs() { document.getElementById('editSaleFields').classList.toggle('hidden', !document.getElementById('editProdSaleEnabled').checked); }
         function calcSaleFromDiscount() {
             const orig = parseFloat(document.getElementById('editProdPrice').value);
             const pct = parseFloat(document.getElementById('editProdDiscountPct').value);
-            if (!isNaN(orig) && !isNaN(pct) && pct >= 0 && pct < 100) {
-                document.getElementById('editProdSalePrice').value = Math.round(orig * (1 - pct / 100));
-            }
+            if (!isNaN(orig) && !isNaN(pct) && pct >= 0 && pct < 100) document.getElementById('editProdSalePrice').value = Math.round(orig * (1 - pct / 100));
         }
         function calcDiscountFromSale() {
             const orig = parseFloat(document.getElementById('editProdPrice').value);
             const sale = parseFloat(document.getElementById('editProdSalePrice').value);
-            if (!isNaN(orig) && orig > 0 && !isNaN(sale) && sale >= 0 && sale <= orig) {
-                document.getElementById('editProdDiscountPct').value = Math.round(((orig - sale) / orig) * 100);
-            }
+            if (!isNaN(orig) && orig > 0 && !isNaN(sale) && sale >= 0 && sale <= orig) document.getElementById('editProdDiscountPct').value = Math.round(((orig - sale) / orig) * 100);
         }
 
         async function addProductWithImage() {
@@ -2034,6 +2255,35 @@
             updateLightboxUI();
             document.getElementById('lightboxModal').classList.remove('hidden');
         }
+        function updateLightboxFavButton() {
+            if (!lbProduct) return;
+            const isOut = Boolean(lbProduct.outOfStock);
+            const isFav = favorites.includes(lbProduct.id);
+            const addBtn = document.getElementById('lightboxAddCartBtn');
+            const favBtn = document.getElementById('lightboxFavBtn');
+            const favIcon = document.getElementById('lightboxFavIcon');
+            const favText = document.getElementById('lightboxFavText');
+
+            addBtn.disabled = isOut;
+            addBtn.innerHTML = isOut ? '<span>انتهى المخزون</span>' : '<span>🛍️</span><span>إضافة للسلة</span>';
+
+            favBtn.disabled = isOut;
+            favIcon.setAttribute('fill', isFav ? 'currentColor' : 'none');
+            favText.innerText = isFav ? 'في المفضلة' : 'المفضلة';
+            favBtn.className = isFav
+                ? 'bg-rose-600 text-white border border-rose-600 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5'
+                : 'bg-white/95 hover:bg-white text-rose-600 border border-rose-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5';
+        }
+        function addLightboxProductToCart() {
+            if (!lbProduct || lbProduct.outOfStock) return;
+            addToCart(lbProduct.id);
+            closeLightbox();
+            openCartPage();
+        }
+        function toggleLightboxFavorite() {
+            if (!lbProduct || lbProduct.outOfStock) return;
+            toggleFavorite(lbProduct.id);
+        }
         function updateLightboxUI() {
             document.getElementById('lightboxImg').src = lbImages[lbIndex] || '';
             const multi = lbImages.length > 1;
@@ -2042,6 +2292,8 @@
             document.getElementById('lightboxThumbnails').innerHTML = multi
                 ? lbImages.map((img, i) => `<img src="${img}" class="w-14 h-14 object-cover rounded-lg cursor-pointer border-2 ${i === lbIndex ? 'border-pink-500' : 'border-white/70'}" onclick="lbIndex=${i}; updateLightboxUI();">`).join('')
                 : '';
+
+            updateLightboxFavButton();
 
             const descWrap = document.getElementById('lightboxDescWrap');
             const titleEl = document.getElementById('lightboxTitle');
@@ -2096,6 +2348,28 @@
         }
         function clearPin() { enteredPin = ''; document.getElementById('pinDisplay').innerText = ''; }
 
+        function switchProductsSubTab(sub) {
+            document.getElementById('productsSubCategories').classList.toggle('hidden', sub !== 'categories');
+            document.getElementById('productsSubProducts').classList.toggle('hidden', sub !== 'products');
+            document.getElementById('subCatCategoriesBtn').className = sub === 'categories'
+                ? 'bg-amber-600 text-white py-2 rounded-lg text-xs font-bold transition shadow-sm'
+                : 'text-amber-800 hover:bg-amber-100 py-2 rounded-lg text-xs font-bold transition';
+            document.getElementById('subCatProductsBtn').className = sub === 'products'
+                ? 'bg-amber-600 text-white py-2 rounded-lg text-xs font-bold transition shadow-sm'
+                : 'text-amber-800 hover:bg-amber-100 py-2 rounded-lg text-xs font-bold transition';
+        }
+
+        function switchEffectsSubTab(sub) {
+            document.getElementById('effectsSubOccasions').classList.toggle('hidden', sub !== 'occasions');
+            document.getElementById('effectsSubTicker').classList.toggle('hidden', sub !== 'ticker');
+            document.getElementById('effectsSubPromo').classList.toggle('hidden', sub !== 'promo');
+            const activeCls = 'bg-indigo-600 text-white py-2 rounded-lg text-[11px] font-bold transition shadow-sm';
+            const idleCls = 'text-indigo-800 hover:bg-indigo-100 py-2 rounded-lg text-[11px] font-bold transition';
+            document.getElementById('subEffOccasionsBtn').className = sub === 'occasions' ? activeCls : idleCls;
+            document.getElementById('subEffTickerBtn').className = sub === 'ticker' ? activeCls : idleCls;
+            document.getElementById('subEffPromoBtn').className = sub === 'promo' ? activeCls : idleCls;
+        }
+
         function switchAdminTab(tab) {
             ['products', 'effects', 'settings'].forEach(t => {
                 document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', tab !== t);
@@ -2124,6 +2398,13 @@
             document.getElementById('tickerStickyCheckbox').checked = Boolean(storeState.newsTicker?.sticky);
             updateEmptyCatDeleteBtn();
             tempBgColor = storeState.bgColor || '#fdf2f8';
+
+            const s1 = normalizePromo1Slides();
+            if (s1[0]?.image) updatePromo1Preview(s1[0].image, s1[0].pos || '50% 50%', 0);
+
+            const s2 = normalizePromo2Slides();
+            if (s2[0]?.image) updatePromo2Preview(s2[0].image, s2[0].pos || '50% 50%', 0);
+
             renderBgColorGrid();
             renderAdminTopPhrases();
             renderAdminTickerPhrases();
@@ -2137,6 +2418,8 @@
             renderAdminPromo2List();
             drawFbOgCanvas();
             switchAdminTab('products');
+            switchProductsSubTab('categories');
+            switchEffectsSubTab('occasions');
             document.getElementById('adminModal').classList.remove('hidden');
         }
         function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
@@ -2228,13 +2511,9 @@
                 const availSizes = Array.isArray(p.sizes) ? p.sizes : [];
                 const isOneSize = availSizes.includes('One Size');
                 const isLowStock = !isOut && (isOneSize ? Boolean(p.lowStock) : availSizes.length === 1);
-                const activeRows = isOneSize
-                    ? ['letters']
-                    : (Array.isArray(p.sizeRows) && p.sizeRows.length ? p.sizeRows : inferSizeRowsFromSizes(availSizes));
+                const activeRows = isOneSize ? ['letters'] : (Array.isArray(p.sizeRows) && p.sizeRows.length ? p.sizeRows : inferSizeRowsFromSizes(availSizes));
                 const rowsHtml = activeRows.map(rowKey => {
-                    const rowSizes = rowKey === 'letters' && isOneSize
-                        ? ['One Size']
-                        : (SIZE_ROWS[rowKey] || SIZE_ROWS.letters);
+                    const rowSizes = rowKey === 'letters' && isOneSize ? ['One Size'] : (SIZE_ROWS[rowKey] || SIZE_ROWS.letters);
                     return `<div class="flex flex-wrap gap-1">${rowSizes.map(sz => {
                         const available = availSizes.includes(sz);
                         const active = available && (selectedSizes[p.id] ? selectedSizes[p.id] === sz : availSizes[0] === sz);
@@ -2297,14 +2576,11 @@
         function closeCartPage() {
             document.getElementById('cartPageModal').classList.add('hidden');
             if (orderSentPendingClear) {
-                cart = [];
-                appliedVoucher = null;
-                orderSentPendingClear = false;
+                cart = []; appliedVoucher = null; orderSentPendingClear = false;
                 document.getElementById('voucherCodeInput').value = '';
                 document.getElementById('voucherStatusMsg').classList.add('hidden');
                 document.getElementById('removeVoucherBtn').classList.add('hidden');
-                updateCartBadge();
-                renderCart();
+                updateCartBadge(); renderCart();
             }
         }
         function onRegionChange() {
@@ -2334,12 +2610,8 @@
             const reg = document.querySelector('input[name="regionChoice"]:checked')?.value || 'westbank';
             const cityChoice = document.querySelector('input[name="cityChoice"]:checked')?.value || 'nablus';
             let delivery = 0;
-            if (reg === 'interior') {
-                delivery = sub >= threshold ? 40 : 70;
-            } else {
-                if (cityChoice === 'other') delivery = sub >= threshold ? 0 : 20;
-                else delivery = 0;
-            }
+            if (reg === 'interior') delivery = sub >= threshold ? 40 : 70;
+            else delivery = (cityChoice === 'other') ? (sub >= threshold ? 0 : 20) : 0;
             const voucherAmt = appliedVoucher ? Math.min(sub, Number(appliedVoucher.amount)) : 0;
             const grand = Math.max(0, sub - voucherAmt) + delivery;
             return { sub, reg, cityChoice, delivery, voucherAmt, grand, threshold };
@@ -2347,48 +2619,30 @@
 
         function renderCart() {
             const container = document.getElementById('cartItems');
-            const { sub, reg, cityChoice, delivery, voucherAmt, grand, threshold } = computeTotals();
-
+            const { sub, reg, delivery, voucherAmt, grand, threshold } = computeTotals();
             const pct = threshold > 0 ? Math.min(100, Math.round((sub / threshold) * 100)) : 100;
             const rem = Math.max(0, threshold - sub);
             document.getElementById('deliveryProgressBar').style.width = pct + '%';
-            if (reg === 'interior') {
-                document.getElementById('deliveryProgressText').innerText = rem > 0
-                    ? `أضف منتجات بقيمة ${rem} شيقل للحصول على خصم 30 شيقل على توصيل الداخل!`
-                    : '🎉 مبروك! حصلت على خصم 30 شيقل على توصيل الداخل (التوصيل 40 شيقل بدلاً من 70)';
-            } else {
-                document.getElementById('deliveryProgressText').innerText = rem > 0
-                    ? `أضف منتجات بقيمة ${rem} شيقل للحصول على توصيل مجاني في الضفة الغربية!`
-                    : '🎉 مبروك! توصيلك الآن مجاني بالكامل في الضفة الغربية';
-            }
+            document.getElementById('deliveryProgressText').innerText = reg === 'interior'
+                ? (rem > 0 ? `أضف منتجات بقيمة ${rem} شيقل للحصول على خصم 30 شيقل على توصيل الداخل!` : '🎉 مبروك! حصلت على خصم 30 شيقل على توصيل الداخل (التوصيل 40 شيقل بدلاً من 70)')
+                : (rem > 0 ? `أضف منتجات بقيمة ${rem} شيقل للحصول على توصيل مجاني في الضفة الغربية!` : '🎉 مبروك! توصيلك الآن مجاني بالكامل في الضفة الغربية');
 
             if (!cart.length) {
                 container.innerHTML = '<p class="text-gray-400 text-sm py-4 text-center">السلة فارغة حالياً</p>';
-                document.getElementById('subTotal').innerText = '0 شيقل';
-                document.getElementById('deliveryCost').innerText = '0 شيقل';
-                document.getElementById('grandTotal').innerText = '0 شيقل';
-                document.getElementById('voucherDiscountRow').classList.add('hidden');
+                document.getElementById('subTotal').innerText = '0 شيقل'; document.getElementById('deliveryCost').innerText = '0 شيقل'; document.getElementById('grandTotal').innerText = '0 شيقل'; document.getElementById('voucherDiscountRow').classList.add('hidden');
                 return;
             }
-
             container.innerHTML = cart.map(item => `
                 <div class="flex justify-between items-start py-2.5 text-sm gap-2">
                     <div>
                         <span class="font-bold">${item.name}</span>
                         ${item.size ? `<span class="bg-pink-100 text-pink-700 text-[10px] px-1.5 py-0.5 rounded mr-1">مقاس: ${item.size}</span>` : ''}
                         <span class="text-gray-500 text-xs mr-2">× ${item.qty}</span>
-                        <div class="text-[11px] text-gray-500 mt-0.5">
-                            ${item.category ? `<span>الفئة: ${item.category}</span>` : ''}
-                            ${item.color ? `<span class="mr-2">• اللون: ${item.color}</span>` : ''}
-                        </div>
+                        <div class="text-[11px] text-gray-500 mt-0.5">${item.category ? `<span>الفئة: ${item.category}</span>` : ''}${item.color ? `<span class="mr-2">• اللون: ${item.color}</span>` : ''}</div>
                     </div>
-                    <div class="flex items-center gap-3 flex-shrink-0">
-                        <span class="font-bold text-pink-600">${item.price * item.qty} شيقل</span>
-                        <button onclick="removeFromCart('${item.key}')" class="text-red-500 text-xs font-bold">✕</button>
-                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0"><span class="font-bold text-pink-600">${item.price * item.qty} شيقل</span><button onclick="removeFromCart('${item.key}')" class="text-red-500 text-xs font-bold">✕</button></div>
                 </div>
             `).join('');
-
             document.getElementById('subTotal').innerText = sub + ' شيقل';
             document.getElementById('voucherDiscountRow').classList.toggle('hidden', voucherAmt <= 0);
             document.getElementById('voucherDiscountAmount').innerText = '-' + voucherAmt + ' شيقل';
@@ -2398,61 +2652,40 @@
 
         async function sendOrderWhatsApp() {
             if (isSubmittingOrder) return;
-
             const name = document.getElementById('customerName').value.trim();
             const phone = document.getElementById('customerPhone').value.trim();
             const address = document.getElementById('customerAddress').value.trim();
             const notes = document.getElementById('orderNotes').value.trim();
             const { sub, reg, cityChoice, delivery, voucherAmt, grand } = computeTotals();
             const town = document.getElementById('interiorTown')?.value.trim() || '';
-
             if (!name || !phone || !address) return alert('الرجاء إدخال الاسم، رقم الهاتف، وعنوان التوصيل');
             if (!cart.length) return alert('السلة فارغة');
 
             const btn = document.getElementById('sendOrderBtn');
             const msg = document.getElementById('voucherStatusMsg');
-
-            isSubmittingOrder = true;
-            btn.disabled = true;
-            const origBtnText = btn.innerText;
-            btn.innerText = 'جاري تأكيد الطلب...';
-
+            isSubmittingOrder = true; btn.disabled = true; const origBtnText = btn.innerText; btn.innerText = 'جاري تأكيد الطلب...';
             try {
                 if (appliedVoucher) {
                     const check = await checkVoucherFromSheet(appliedVoucher.code);
                     if (!check || !check.ok) {
                         const isUsed = check?.reason === 'used' || (check?.message && check.message.includes('مسبقاً'));
                         const errText = isUsed ? 'تم إستخدام هذه القسيمة مسبقاً' : (check?.message || 'كود القسيمة غير صالح');
-                        msg.innerText = '❌ ' + errText;
-                        msg.className = 'text-[11px] font-bold text-red-600 block';
-                        appliedVoucher = null;
-                        document.getElementById('removeVoucherBtn').classList.add('hidden');
-                        renderCart();
-                        alert(errText);
-                        return;
+                        msg.innerText = '❌ ' + errText; msg.className = 'text-[11px] font-bold text-red-600 block';
+                        appliedVoucher = null; document.getElementById('removeVoucherBtn').classList.add('hidden'); renderCart(); alert(errText); return;
                     }
-
                     await redeemVoucherInSheet(appliedVoucher.code, `${name} (${phone})`);
                 }
-
                 const areaText = reg === 'interior'
                     ? `الداخل (${town || 'غير محدد'}) - توصيل ${delivery} شيقل`
                     : (cityChoice === 'nablus' ? 'الضفة الغربية - نابلس (مجاني)' : `الضفة الغربية - بقية المدن (${delivery === 0 ? 'مجاني' : delivery + ' شيقل'})`);
 
-                let text = `🛍️ *طلب جديد من متجر Kinda for women*%0A%0A`;
-                text += `👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A🏙️ *المنطقة:* ${areaText}%0A📍 *العنوان:* ${address}%0A`;
+                let text = `🛍️ *طلب جديد من متجر Kinda for women*%0A%0A👤 *الاسم:* ${name}%0A📞 *الهاتف:* ${phone}%0A🏙️ *المنطقة:* ${areaText}%0A📍 *العنوان:* ${address}%0A`;
                 if (notes) text += `📝 *ملاحظات:* ${notes}%0A`;
                 if (appliedVoucher) text += `🎟️ *قسيمة كندة الشّرائية:* ${appliedVoucher.code} (خصم ${voucherAmt} شيقل)%0A`;
                 text += `%0A📦 *المنتجات:*%0A`;
                 cart.forEach(item => {
-                    const details = [
-                        item.category ? `الفئة: ${item.category}` : '',
-                        item.size ? `المقاس: ${item.size}` : '',
-                        item.color ? `اللون: ${item.color}` : ''
-                    ].filter(Boolean).join(' | ');
-                    text += `- *${item.name}* × ${item.qty} = ${item.price * item.qty} شيقل`;
-                    if (details) text += ` (${details})`;
-                    text += `%0A`;
+                    const details = [item.category ? `الفئة: ${item.category}` : '', item.size ? `المقاس: ${item.size}` : '', item.color ? `اللون: ${item.color}` : ''].filter(Boolean).join(' | ');
+                    text += `- *${item.name}* × ${item.qty} = ${item.price * item.qty} شيقل${details ? ` (${details})` : ''}%0A`;
                 });
                 text += `%0A💰 *المجموع الفرعي:* ${sub} شيقل%0A`;
                 if (appliedVoucher) text += `🎟️ *خصم قسيمة كندة الشّرائية (${appliedVoucher.code}):* -${voucherAmt} شيقل%0A`;
@@ -2460,22 +2693,14 @@
 
                 window.open(`https://wa.me/${storeState.whatsapp}?text=${text}`, '_blank');
                 orderSentPendingClear = true;
-
                 if (appliedVoucher) {
-                    appliedVoucher = null;
-                    document.getElementById('voucherCodeInput').value = '';
+                    appliedVoucher = null; document.getElementById('voucherCodeInput').value = '';
                     document.getElementById('removeVoucherBtn').classList.add('hidden');
-                    msg.innerText = '✅ تم تسجيل استخدام القسيمة وإرسال الطلب';
-                    msg.className = 'text-[11px] font-bold text-emerald-600 block';
-                    renderCart();
+                    msg.innerText = '✅ تم تسجيل استخدام القسيمة وإرسال الطلب'; msg.className = 'text-[11px] font-bold text-emerald-600 block'; renderCart();
                 }
             } catch (err) {
                 alert('تعذر التحقق من القسيمة حالياً، حاول مرة أخرى.');
-            } finally {
-                isSubmittingOrder = false;
-                btn.disabled = false;
-                btn.innerText = origBtnText;
-            }
+            } finally { isSubmittingOrder = false; btn.disabled = false; btn.innerText = origBtnText; }
         }
 
         loadStoreData();
